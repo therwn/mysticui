@@ -1,11 +1,11 @@
 /**
  * Brings this repository to what mysticui.com hands out right now: the source of every free component,
- * its guide, and the list in the README. Everything it writes can be read there by anyone.
+ * and its guide. Everything it writes can be read there by anyone.
  *
  * Nothing is written before all of it has arrived, so a site that answers only half leaves no gap.
  */
 import { execFileSync } from "node:child_process"
-import { appendFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { appendFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, posix } from "node:path"
 
 const SITE = process.env.SITE ?? "https://mysticui.com"
@@ -45,28 +45,19 @@ await Promise.all(
 )
 keep("docs/guidelines.md", await get("docs/guidelines.md"))
 
-const list = [...(await get("llms.txt")).matchAll(/^- \[(.+?)\]\(\S+\/docs\/([a-z0-9-]+)\.md\): (.+)$/gm)]
-  .filter(([, , name]) => name !== "guidelines")
-  .map(([, title, name, text]) => ({ title, name, text }))
-  .sort((one, other) => one.name.localeCompare(other.name))
-if (!list.length) throw new Error("llms.txt names no components")
-
-const table = `${list.length} components, all with the MIT license.
-
-| Component | What it does | |
-|---|---|---|
-${list.map(({ title, name, text }) => `| [${title}](${SITE}/${name}) | ${text.replaceAll("|", "\\|")} | [Code](registry/mystic/ui/${name}.tsx) · [Guide](docs/${name}.md) |`).join("\n")}`
-
-const readme = readFileSync("README.md", "utf8")
-const marks = /(<!-- components -->\n)[\s\S]*?(<!-- \/components -->)/
-if (!marks.test(readme)) throw new Error("README.md has no place for the list")
+/* Only the components themselves are named in a commit, not the parts they share */
+const titles = new Map(
+  [...(await get("llms.txt")).matchAll(/^- \[(.+?)\]\(\S+\/docs\/([a-z0-9-]+)\.md\)/gm)].map(
+    ([, title, name]) => [name, title],
+  ),
+)
+if (titles.size < 2) throw new Error("llms.txt names no components")
 
 for (const place of PLACES) rmSync(place, { recursive: true, force: true })
 for (const [path, content] of files) {
   mkdirSync(dirname(path), { recursive: true })
   writeFileSync(path, content)
 }
-writeFileSync("README.md", readme.replace(marks, (_, start, end) => `${start}${table}\n${end}`))
 writeFileSync(
   "registry.json",
   `${JSON.stringify(registry, (key, value) => (key === "path" ? placeOf(value) : value), 2)}\n`,
@@ -75,7 +66,6 @@ writeFileSync(
 /* What to call the change: the components it is about, new ones first */
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" })
 git("add", "--all")
-const titles = new Map(list.map(({ name, title }) => [name, title]))
 const about = { A: [], M: [], D: [] }
 for (const line of git("diff", "--cached", "--name-status", "--no-renames").split("\n")) {
   const [, how, name] = /^([AMD])\tregistry\/mystic\/ui\/(.+)\.tsx?$/.exec(line) ?? []

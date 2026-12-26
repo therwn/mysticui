@@ -14,6 +14,6 @@ npm run build
 
 Read [the design rules](docs/guidelines.md) before you change how something looks or moves.
 
-`registry/mystic`, `docs`, `registry.json` and the list in the README are copied from mysticui.com. A pull request that changes them is taken over there first and then comes back here with the next copy, so it is closed rather than merged.
+`registry/mystic`, `docs` and `registry.json` are copied from mysticui.com. A pull request that changes them is taken over there first and then comes back here with the next copy, so it is closed rather than merged.
 
 By sending a change you agree that it is published under the [MIT license](LICENSE).
