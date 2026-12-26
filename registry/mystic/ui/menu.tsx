@@ -254,6 +254,8 @@ type MenuItemProps = Omit<
     variant?: "default" | "danger"
     /** Shown at the end of the row. Reacting to the keys is up to you. */
     shortcut?: string
+    /** An icon at the end, where the keys of the other rows stand. For a menu whose rows have no icons before them. */
+    endIcon?: React.ReactNode
   }
 
 /** Does something, then the menu closes. */
@@ -262,6 +264,7 @@ function MenuItem({
   description,
   variant = "default",
   shortcut,
+  endIcon,
   className,
   children,
   ...props
@@ -282,7 +285,9 @@ function MenuItem({
             <kbd className="ps-3 font-sans text-[0.8125rem]/5 text-mystic-mute">
               {shortcut}
             </kbd>
-          ) : null
+          ) : (
+            endIcon
+          )
         }
       >
         {children}
@@ -291,12 +296,17 @@ function MenuItem({
   )
 }
 
-type MenuLinkProps = Omit<MenuPrimitive.LinkItem.Props, "className"> & RowProps
+type MenuLinkProps = Omit<MenuPrimitive.LinkItem.Props, "className"> &
+  RowProps & {
+    /** This is the page that is open. It gets the check. */
+    current?: boolean
+  }
 
 /** Goes to another page. A native link, or the Link of a framework as `render`. */
 function MenuLink({
   icon,
   description,
+  current,
   className,
   children,
   ...props
@@ -304,10 +314,16 @@ function MenuLink({
   return (
     <MenuPrimitive.LinkItem
       closeOnClick
+      aria-current={current ? "page" : undefined}
+      data-checked={current ? "" : undefined}
       {...rowProps({ icon, description, className })}
       {...props}
     >
-      <RowFace icon={icon} description={description}>
+      <RowFace
+        icon={icon}
+        description={description}
+        end={current === undefined ? null : <Tick />}
+      >
         {children}
       </RowFace>
     </MenuPrimitive.LinkItem>

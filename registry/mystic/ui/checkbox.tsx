@@ -17,7 +17,7 @@ import {
   type ChoiceOption,
   type ChoiceStatus,
 } from "@/components/mystic/choice"
-import { useFormReset } from "@/components/mystic/field"
+import { useFieldState, useFormReset } from "@/components/mystic/field"
 
 type CheckboxProps = Omit<
   React.ComponentProps<typeof CheckboxPrimitive.Root>,
@@ -37,8 +37,8 @@ type CheckboxProps = Omit<
 function Checkbox({
   label,
   description,
-  message,
-  status = "idle",
+  message: ownMessage,
+  status: ownStatus = "idle",
   name,
   disabled,
   className,
@@ -47,6 +47,7 @@ function Checkbox({
   onCheckedChange,
   ...props
 }: CheckboxProps) {
+  const { status, message } = useFieldState(name, ownStatus, ownMessage)
   const root = React.useRef<HTMLDivElement>(null)
   const [inner, setInner] = React.useState(defaultChecked)
   useFormReset(root, () => setInner(defaultChecked))
@@ -102,8 +103,8 @@ function CheckboxGroup<Value extends string>({
   value,
   defaultValue,
   onValueChange,
-  message,
-  status = "idle",
+  message: ownMessage,
+  status: ownStatus = "idle",
   name,
   disabled,
   id,
@@ -111,6 +112,7 @@ function CheckboxGroup<Value extends string>({
   onBlur,
   className,
 }: CheckboxGroupProps<Value>) {
+  const { status, message } = useFieldState(name, ownStatus, ownMessage)
   const root = React.useRef<HTMLDivElement>(null)
   const start = defaultValue ?? []
   const [inner, setInner] = React.useState(start)

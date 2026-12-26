@@ -8,6 +8,7 @@ import {
   FieldControl,
   fieldLabel,
   FieldMessage,
+  useFieldState,
   type FieldStatus,
 } from "@/components/mystic/field"
 import { StatusIcon } from "@/components/mystic/status-icon"
@@ -29,14 +30,15 @@ type InputProps = Omit<
 
 function Input({
   label,
-  message,
-  status = "idle",
+  message: ownMessage,
+  status: ownStatus = "idle",
   className,
   disabled,
   name,
   placeholder,
   ...props
 }: InputProps) {
+  const { status, message } = useFieldState(name, ownStatus, ownMessage)
   return (
     <Field.Root
       data-slot="input"

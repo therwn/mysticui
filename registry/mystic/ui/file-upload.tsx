@@ -17,6 +17,7 @@ import { prefersReducedMotion, shake, springTo } from "@/lib/mystic-motion"
 import { Button } from "@/components/mystic/button"
 import {
   FieldMessage,
+  useFieldState,
   useFormReset,
   type FieldStatus,
 } from "@/components/mystic/field"
@@ -100,8 +101,8 @@ function FileUpload({
   removeLabel = (name) => `Remove ${name}`,
   retryLabel = (name) => `Try ${name} again`,
   locale: givenLocale,
-  message,
-  status = "idle",
+  message: ownMessage,
+  status: ownStatus = "idle",
   name,
   required,
   disabled = false,
@@ -109,6 +110,7 @@ function FileUpload({
   ref,
   className,
 }: FileUploadProps) {
+  const { status, message } = useFieldState(name, ownStatus, ownMessage)
   const locale = useLanguage(givenLocale)
   const root = React.useRef<HTMLDivElement>(null)
   const zone = React.useRef<HTMLLabelElement>(null)

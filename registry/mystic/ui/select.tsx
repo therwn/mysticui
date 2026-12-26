@@ -11,6 +11,7 @@ import {
   FieldControl,
   fieldLabel,
   FieldMessage,
+  useFieldState,
   useFormReset,
   type FieldStatus,
 } from "@/components/mystic/field"
@@ -56,8 +57,8 @@ function Select<Value extends string>({
   value,
   defaultValue = null,
   onValueChange,
-  message,
-  status = "idle",
+  message: ownMessage,
+  status: ownStatus = "idle",
   name,
   required,
   disabled,
@@ -65,6 +66,7 @@ function Select<Value extends string>({
   onBlur,
   ...props
 }: SelectProps<Value>) {
+  const { status, message } = useFieldState(name, ownStatus, ownMessage)
   const root = React.useRef<HTMLDivElement>(null)
   const popup = React.useRef<HTMLDivElement>(null)
   const actions = React.useRef<SelectPrimitive.Root.Actions>(null)

@@ -12,7 +12,7 @@ import {
   choiceLegend,
   type ChoiceStatus,
 } from "@/components/mystic/choice"
-import { useFormReset } from "@/components/mystic/field"
+import { useFieldState, useFormReset } from "@/components/mystic/field"
 import { StarMark } from "@/components/mystic/marks"
 import { useLanguage } from "@/lib/mystic-language"
 import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
@@ -52,8 +52,8 @@ function Rating({
   count = 5,
   words,
   starLabel = (stars) => (stars === 1 ? "1 star" : `${stars} stars`),
-  message,
-  status = "idle",
+  message: ownMessage,
+  status: ownStatus = "idle",
   name,
   required,
   disabled,
@@ -62,6 +62,7 @@ function Rating({
   onBlur,
   className,
 }: RatingProps) {
+  const { status, message } = useFieldState(name, ownStatus, ownMessage)
   const [inner, setInner] = React.useState(defaultValue)
   const [pointed, setPointed] = React.useState<number | null>(null)
   const current = value === undefined ? inner : value

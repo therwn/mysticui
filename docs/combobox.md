@@ -13,7 +13,7 @@ import { Combobox, type ComboboxOption } from "@/components/mystic/combobox"
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `label` | `ReactNode` | required | Rests inside the field, moves up when something is chosen |
-| `options` | `ComboboxOption[]` | required | `{ value: string, label: string, description?: ReactNode, keywords?: string, disabled?: boolean }`. `keywords` are not shown, they only help to find the option |
+| `options` | `ComboboxOption[]` | required | `{ value: string, label: string, description?: ReactNode, keywords?: string, icon?: ReactNode, disabled?: boolean }`. `keywords` are not shown, they only help to find the option. `icon` stands before the label in the row and in the field, up to 20px wide |
 | `value` | `string \| null` | | The chosen `value`. `null` or `""` means nothing is chosen. With `multiple` a `string[]` |
 | `defaultValue` | `string \| null` | `null` | For when the field keeps the choice itself. With `multiple` a `string[]` |
 | `onValueChange` | `(value \| null) => void` | | Gets the value, not an event. `null` only comes from the clear button. With `multiple` it gets a `string[]`, in the order they were chosen |

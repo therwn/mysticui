@@ -424,6 +424,19 @@ const HeartIcon = icon(
   ],
   { scale: [1.18, 1.18], waves: 2 }
 )
+const PictureIcon = icon([
+  "M7 5h10a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 17 19H7a2.5 2.5 0 0 1-2.5-2.5v-9A2.5 2.5 0 0 1 7 5",
+  [
+    "m4.7 16.6 3.7-3.7a1.5 1.5 0 0 1 2.1 0l5.9 5.9M13.6 16l1.7-1.7a1.5 1.5 0 0 1 2.1 0l2.1 2.1",
+    { y: -1 },
+  ],
+  ["M14.8 9.2h.01", { y: -1.5 }],
+])
+const SmileIcon = icon([
+  "M19.5 12a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0",
+  ["M9 13.75c.6 1.2 1.7 1.9 3 1.9s2.4-.7 3-1.9", { draw: true }],
+  ["M9.5 9.75h.01M14.5 9.75h.01", { scale: [1, 0.2], from: [12, 9.75] }],
+])
 const StarIcon = icon(
   [
     "M12.00 4.00L14.41 9.28L20.18 9.94L15.90 13.87L17.05 19.56L12.00 16.70L6.95 19.56L8.10 13.87L3.82 9.94L9.59 9.28Z",
@@ -599,6 +612,7 @@ export {
   PanelIcon,
   PencilIcon,
   PersonIcon,
+  PictureIcon,
   PipetteIcon,
   PlusIcon,
   RetryIcon,
@@ -606,6 +620,7 @@ export {
   SearchIcon,
   SettingsIcon,
   ShareIcon,
+  SmileIcon,
   StarIcon,
   StopIcon,
   SuccessIcon,

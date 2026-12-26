@@ -8,6 +8,7 @@ import {
   FieldControl,
   fieldLabel,
   FieldMessage,
+  useFieldState,
   type FieldStatus,
 } from "@/components/mystic/field"
 import { StatusIcon } from "@/components/mystic/status-icon"
@@ -38,8 +39,8 @@ type TextareaProps = Omit<
 
 function Textarea({
   label,
-  message,
-  status = "idle",
+  message: ownMessage,
+  status: ownStatus = "idle",
   value,
   defaultValue = "",
   onValueChange,
@@ -55,6 +56,7 @@ function Textarea({
   className,
   ...props
 }: TextareaProps) {
+  const { status, message } = useFieldState(name, ownStatus, ownMessage)
   const field = React.useRef<HTMLTextAreaElement>(null)
   const [inner, setInner] = React.useState(defaultValue)
   const text = value ?? inner

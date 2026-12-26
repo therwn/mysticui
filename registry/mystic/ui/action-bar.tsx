@@ -116,7 +116,7 @@ function ActionBar({
       className={cn(
         "pointer-events-none @container inset-x-0 z-40 flex justify-center px-4",
         inWindow
-          ? "fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] text-mystic-ink"
+          ? "fixed bottom-[max(1.25rem,env(safe-area-inset-bottom),calc(var(--mystic-below,0px)+0.5rem))] text-mystic-ink"
           : "absolute bottom-4",
         inWindow && scope.theme
       )}

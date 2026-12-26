@@ -310,13 +310,20 @@
 
     /* Skeleton: stands where something is still on its way, and the light that passes over it */
     --mystic-bone: light-dark(rgb(20 22 30 / 0.07), rgb(255 255 255 / 0.065));
-    --mystic-bone-light: light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.09));
+    --mystic-bone-light: light-dark(
+      rgb(255 255 255 / 0.75),
+      rgb(255 255 255 / 0.09)
+    );
 
     /* Code. Quiet colors: names and words lead, signs step back */
     --mystic-code-word: light-dark(#7c4d96, #c8a9e4);
     --mystic-code-name: light-dark(#2f6390, #95bfe6);
     --mystic-code-prop: light-dark(#80591c, #dcc08f);
     --mystic-code-text: light-dark(#2c6e50, #93cfb1);
+
+    /* QR code. The same in both themes, because cameras want it dark on light */
+    --mystic-qr-ink: #141519;
+    --mystic-qr-paper: #ffffff;
 
     /* Success */
     --mystic-success: light-dark(oklch(0.5 0.13 155), #5fd3a2);
@@ -818,7 +825,8 @@
     --tray-line: var(--mystic-error-line);
   }
 
-  &:has(:focus-visible):not([data-pointer]) {
+  /* A small button in the field with data-inner has a line of its own. Two around each other would be one too many */
+  &:has(:focus-visible:not([data-inner])):not([data-pointer]) {
     --field-edge: var(--mystic-field-edge-keyboard);
     outline: 2px solid var(--mystic-ring);
     outline-offset: 2px;
@@ -917,6 +925,12 @@
 }
 
 /* The soft patch behind the highlighted row of a list. One patch that slides, not one per row */
+/* Emojis come from the device, also where the font of the page has a plain sign for one */
+@utility mystic-emoji {
+  font-family:
+    "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
 @utility mystic-highlight {
   background-color: var(--mystic-highlight);
   box-shadow:
@@ -1240,6 +1254,58 @@
   }
 }
 
+/* What was looked for, in a text. The patch draws itself along the words, and the words keep their place */
+@utility mystic-lit {
+  margin-inline: -2px;
+  padding: 0.0625rem 2px;
+  border-radius: 5px;
+  color: inherit;
+  background: linear-gradient(in srgb, var(--patch), var(--patch)) no-repeat;
+  background-size: 100% 100%;
+  box-decoration-break: clone;
+  animation: mystic-lit var(--mystic-duration-fast) ease-out;
+
+  --patch: light-dark(rgb(20 22 30 / 0.13), rgb(255 255 255 / 0.2));
+
+  &[data-tone="accent"] {
+    --patch: color-mix(in srgb, var(--mystic-accent) 20%, transparent);
+  }
+
+  @media (forced-colors: active) {
+    background: Mark;
+    color: MarkText;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes mystic-lit {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+/* The squares of a code that changes. The old ones are gone before a camera would mix the two up */
+@utility mystic-qr-in {
+  animation: mystic-qr-show 0.32s 0.1s ease both;
+}
+
+@utility mystic-qr-out {
+  animation: mystic-qr-show 0.2s ease reverse both;
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+@keyframes mystic-qr-show {
+  from {
+    opacity: 0;
+  }
+}
+
 /* A color someone can choose, set in --mystic-swatch. What shines through it lies on squares */
 @utility mystic-swatch {
   background:
@@ -1292,6 +1358,19 @@
   @media (prefers-reduced-motion: reduce) {
     display: none;
   }
+}
+
+/* An icon that gives its place to another one: the old one shrinks away, the new one grows where it was */
+@utility mystic-sign-in {
+  animation:
+    mystic-sign-grow calc(var(--mystic-duration) * var(--mystic-icons, 1))
+      var(--mystic-ease) backwards,
+    mystic-sign-show calc(0.2s * var(--mystic-icons, 1)) ease-out backwards;
+}
+
+@utility mystic-sign-out {
+  opacity: 0;
+  animation: mystic-sign-leave calc(0.18s * var(--mystic-icons, 1)) ease-out;
 }
 
 /* How much of the ring is missing: how far it is open, times what is still ahead */
@@ -1400,6 +1479,28 @@
   }
 }
 
+@keyframes mystic-sign-grow {
+  from {
+    scale: 0.4;
+  }
+}
+
+@keyframes mystic-sign-show {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes mystic-sign-leave {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
 @keyframes mystic-roll-rise {
   from {
     transform: translateY(0.8em);
@@ -1478,6 +1579,156 @@
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
+}
+
+/* Three stones of a Spinner. They go to the left side by side, and the first one jumps back over the others. All of
+   them are on the same closed way, a third of a round apart, so none of them ever waits */
+@utility mystic-relay {
+  position: absolute;
+  inset: 0;
+  top: 30%;
+  margin: auto;
+  width: 23%;
+  height: 23%;
+  border-radius: 9999px;
+  background-color: currentColor;
+  animation: mystic-relay 1.5s linear calc(var(--turn) * -0.5s) infinite;
+
+  [dir="rtl"] & {
+    animation-direction: reverse;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: mystic-breathe 2s ease-in-out calc(var(--turn) * -0.5s) infinite;
+    transform: translateX(calc((var(--turn) - 1) * 135%));
+  }
+
+  @media (forced-colors: active) {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+@keyframes mystic-relay {
+  0% {
+    transform: translate(135%, 0%);
+  }
+  3.333% {
+    transform: translate(121.5%, 0%);
+  }
+  6.667% {
+    transform: translate(108%, 0%);
+  }
+  10% {
+    transform: translate(94.5%, 0%);
+  }
+  13.33% {
+    transform: translate(81%, 0%);
+  }
+  16.67% {
+    transform: translate(67.5%, 0%);
+  }
+  20% {
+    transform: translate(54%, 0%);
+  }
+  23.33% {
+    transform: translate(40.5%, 0%);
+  }
+  26.67% {
+    transform: translate(27%, 0%);
+  }
+  30% {
+    transform: translate(13.5%, 0%);
+  }
+  33.33% {
+    transform: translate(0%, 0%);
+  }
+  36.67% {
+    transform: translate(-13.5%, 0%);
+  }
+  40% {
+    transform: translate(-27%, 0%);
+  }
+  43.33% {
+    transform: translate(-40.5%, 0%);
+  }
+  46.67% {
+    transform: translate(-54%, 0%);
+  }
+  50% {
+    transform: translate(-67.5%, 0%);
+  }
+  53.33% {
+    transform: translate(-81%, 0%);
+  }
+  56.67% {
+    transform: translate(-94.5%, 0%);
+  }
+  60% {
+    transform: translate(-108%, 0%);
+  }
+  63.33% {
+    transform: translate(-121.5%, 0%);
+  }
+  66.67% {
+    transform: translate(-135%, 0%);
+  }
+  70% {
+    transform: translate(-137.2%, -17.7%);
+  }
+  73.33% {
+    transform: translate(-119.9%, -63.9%);
+  }
+  76.67% {
+    transform: translate(-88%, -121.1%);
+  }
+  80% {
+    transform: translate(-46.4%, -167.3%);
+  }
+  83.33% {
+    transform: translate(0%, -185%);
+  }
+  86.67% {
+    transform: translate(46.4%, -167.3%);
+  }
+  90% {
+    transform: translate(88%, -121.1%);
+  }
+  93.33% {
+    transform: translate(119.9%, -63.9%);
+  }
+  96.67% {
+    transform: translate(137.2%, -17.7%);
+  }
+  100% {
+    transform: translate(135%, -0%);
+  }
+}
+
+/* Shows up after --late, for a wait that may be over before anyone needs a sign */
+@utility mystic-late {
+  animation: mystic-late 0.25s ease-out var(--late) backwards;
+}
+
+@keyframes mystic-late {
+  from {
+    opacity: 0;
+  }
+}
+
+/* While a new theme grows out of the button that was pressed, see lib/mystic-theme.ts. The colors must not fade on
+   their own meanwhile: the new page has to be finished when it comes out */
+[data-mystic-flipping] {
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  &,
+  & * {
+    transition: none !important;
+  }
 }
 
 /* How far the three stones of Thinking are from the middle */
@@ -1786,6 +2037,8 @@
   }
 
   .mystic-swap-in,
+  .mystic-sign-in,
+  .mystic-sign-out,
   .mystic-roll-in {
     animation: none;
   }

@@ -71,9 +71,11 @@ function OneOf<Value extends string>({
   defaultValue = null,
   onValueChange,
   className,
+  ref,
   ...props
 }: Extract<ToggleGroupProps<Value>, { multiple?: false }>) {
   const well = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => well.current!)
   const knob = React.useRef<HTMLSpanElement>(null)
   const [inner, setInner] = React.useState(defaultValue)
   const current = value === undefined ? inner : value

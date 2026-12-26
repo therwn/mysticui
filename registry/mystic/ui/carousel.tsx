@@ -7,6 +7,7 @@ import { follow, type Part } from "@/lib/mystic-glide"
 import { prefersReducedMotion } from "@/lib/mystic-motion"
 import { Button } from "@/components/mystic/button"
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/mystic/icons"
+import { DotRow, paintDots } from "@/components/mystic/page-dots"
 
 type CarouselProps = Omit<React.ComponentProps<"div">, "aria-label"> & {
   /** Names it for screen readers, such as "Photos of the room". */
@@ -149,7 +150,7 @@ function Carousel({
             {placeText(current + 1, places)}
           </span>
           {controls === "dots" ? (
-            <Dots
+            <DotRow
               count={places}
               current={current}
               strip={strip}
@@ -182,89 +183,6 @@ function Carousel({
       ) : null}
     </div>
   )
-}
-
-/** So many dots are seen at once. With more places, the strip moves on below the mark. */
-const seenDots = 7
-
-/** One dot for each place. The mark stretches from one to the next. With the keyboard, the arrow keys on the slides do the same. */
-function Dots({
-  count,
-  current,
-  strip,
-  nameOf,
-  onPick,
-}: {
-  count: number
-  current: number
-  strip: React.RefObject<HTMLDivElement | null>
-  nameOf: (place: number) => string
-  onPick: (place: number) => void
-}) {
-  // More or fewer places than before, and the first paint
-  React.useLayoutEffect(() => {
-    const element = strip.current
-    if (element) paintDots(element, Number(element.dataset.at ?? current))
-  }, [count, current, strip])
-
-  return (
-    <div
-      className="flex h-(--mystic-height-small) items-center overflow-x-clip [--dot:1.125rem] pointer-coarse:[--dot:1.5rem]"
-      style={{ width: `calc(var(--dot) * ${Math.min(count, seenDots)})` }}
-    >
-      <div
-        ref={strip}
-        data-slot="carousel-dots"
-        className="relative flex shrink-0 translate-x-[calc(var(--shift,0)*var(--dot)*-1)] items-center rtl:translate-x-[calc(var(--shift,0)*var(--dot))]"
-      >
-        {Array.from({ length: count }, (_, place) => (
-          <button
-            key={place}
-            type="button"
-            tabIndex={-1}
-            aria-label={nameOf(place)}
-            aria-current={place === current || undefined}
-            onClick={() => onPick(place)}
-            className="group/dot relative grid h-6 w-(--dot) shrink-0 cursor-pointer place-items-center outline-none [-webkit-tap-highlight-color:transparent] pointer-coarse:after:absolute pointer-coarse:after:-inset-y-2.5 pointer-coarse:after:inset-x-0"
-          >
-            <span className="size-1.5 scale-(--near,1) rounded-full bg-mystic-ink/25 transition-colors duration-200 group-hover/dot:bg-mystic-ink/55" />
-          </button>
-        ))}
-        <span
-          aria-hidden="true"
-          data-slot="carousel-mark"
-          className="pointer-events-none absolute start-[calc((var(--dot)-.375rem)/2+var(--from,0)*var(--dot))] h-1.5 w-[calc(.375rem+(var(--to,0)-var(--from,0))*var(--dot))] rounded-full bg-mystic-ink forced-colors:bg-[Highlight]"
-        />
-      </div>
-    </div>
-  )
-}
-
-/** Puts the mark where the slides are, also between two dots. */
-function paintDots(strip: HTMLElement, at: number) {
-  strip.dataset.at = String(at)
-  // The front end goes ahead to the next dot, and the back end is pulled along
-  const whole = Math.floor(at)
-  const part = at - whole
-  strip.style.setProperty("--from", String(whole + Math.max(part * 2 - 1, 0)))
-  strip.style.setProperty("--to", String(whole + Math.min(part * 2, 1)))
-  const dots = strip.querySelectorAll<HTMLElement>("button")
-  const over = dots.length - seenDots
-  if (over <= 0) return strip.style.removeProperty("--shift")
-  const shift = Math.min(Math.max(at - (seenDots - 1) / 2, 0), over)
-  strip.style.setProperty("--shift", shift.toFixed(3))
-  // Where there are more, the last dots get smaller and are gone before they leave the strip
-  dots.forEach((dot, place) => {
-    const from = place - shift
-    const edge = (inside: number, more: number) =>
-      1 - (1 - Math.min(Math.max((inside + 1) / 2, 0), 1)) * Math.min(more, 1)
-    const near = Math.min(
-      edge(from, shift),
-      edge(seenDots - 1 - from, over - shift)
-    )
-    dot.style.setProperty("--near", near.toFixed(3))
-    dot.style.visibility = near < 0.05 ? "hidden" : ""
-  })
 }
 
 const sideOf = (track: Element) =>

@@ -11,6 +11,7 @@ import { CipherCharacter } from "@/components/mystic/code-cipher"
 import {
   FieldControl,
   FieldMessage,
+  useFieldState,
   useFormReset,
   type FieldStatus,
 } from "@/components/mystic/field"
@@ -65,8 +66,8 @@ function CodeField({
   defaultValue = "",
   onValueChange,
   onComplete,
-  message,
-  status = "idle",
+  message: ownMessage,
+  status: ownStatus = "idle",
   placeLabel = (place, length) => `Character ${place} of ${length}`,
   name,
   required,
@@ -76,6 +77,7 @@ function CodeField({
   ref,
   className,
 }: CodeFieldProps) {
+  const { status, message } = useFieldState(name, ownStatus, ownMessage)
   const root = React.useRef<HTMLDivElement>(null)
   const [inner, setInner] = React.useState(defaultValue)
   const [active, setActive] = React.useState<number | null>(null)

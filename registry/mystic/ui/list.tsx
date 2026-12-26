@@ -319,7 +319,7 @@ function Tick({ className }: { className?: string }) {
       <path
         d="m5.5 12.5 4.2 4.2L18.5 8"
         pathLength={1}
-        className="opacity-0 [stroke-dasharray:1] [stroke-dashoffset:1] [transition:stroke-dashoffset_calc(.3s*var(--mystic-icons,1))_ease-out,opacity_.05s] group-data-checked/item:opacity-100 group-data-checked/item:[stroke-dashoffset:0] group-data-selected/item:opacity-100 group-data-selected/item:[stroke-dashoffset:0] motion-reduce:transition-none"
+        className="opacity-0 [stroke-dasharray:1] [stroke-dashoffset:1] [transition:stroke-dashoffset_calc(.2s*var(--mystic-icons,1))_ease-out,opacity_.05s_calc(.15s*var(--mystic-icons,1))] group-data-checked/item:[transition:stroke-dashoffset_calc(.3s*var(--mystic-icons,1))_ease-out,opacity_.05s] group-data-selected/item:[transition:stroke-dashoffset_calc(.3s*var(--mystic-icons,1))_ease-out,opacity_.05s] group-data-checked/item:opacity-100 group-data-checked/item:[stroke-dashoffset:0] group-data-selected/item:opacity-100 group-data-selected/item:[stroke-dashoffset:0] motion-reduce:transition-none"
       />
     </svg>
   )

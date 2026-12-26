@@ -5,29 +5,45 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { prefersReducedMotion, springOf, springTo } from "@/lib/mystic-motion"
 
-/* What PhoneField shows in place of the text of its input, which cannot move by itself. Not used on its own. */
+/*
+ * What PhoneField, MaskField and CurrencyField show in place of the text of their input, which cannot move by
+ * itself. Not used on its own.
+ */
 
-type Line = { text: string; signs: string[]; ids: number[]; next: number }
+type Line = { text: string; signs: string[]; ids: string[]; next: number }
 
 const signsOf = (text: string) => [...text].filter((sign) => sign !== " ")
+const typed = /[\p{L}\p{N}]/u
 
-/** Every digit keeps its name while others come and go before it, so it can glide to where it stands now. */
-function follow(was: Line, text: string): Line {
+/**
+ * Every digit keeps its name while others come and go before it, so it can glide to where it stands now. A comma or
+ * a slash comes by itself, and is only counted: from the start, or from the end where the groups are.
+ */
+function follow(was: Line, text: string, fromEnd: boolean): Line {
   const signs = signsOf(text)
-  const most = Math.min(signs.length, was.signs.length)
+  const now = signs.filter((sign) => typed.test(sign))
+  const before = was.signs.filter((sign) => typed.test(sign))
+  const names = was.ids.filter((_, index) => typed.test(was.signs[index]))
+  const most = Math.min(now.length, before.length)
   let start = 0
-  while (start < most && signs[start] === was.signs[start]) start++
+  while (start < most && now[start] === before[start]) start++
   let end = 0
   while (
     end < most - start &&
-    signs[signs.length - 1 - end] === was.signs[was.signs.length - 1 - end]
+    now[now.length - 1 - end] === before[before.length - 1 - end]
   )
     end++
   let { next } = was
-  const ids = signs.map((_, index) => {
-    if (index < start) return was.ids[index]
-    const left = signs.length - index
-    return left <= end ? was.ids[was.ids.length - left] : next++
+  let at = 0
+  const ids = signs.map((sign, index) => {
+    if (!typed.test(sign)) {
+      const others = fromEnd ? signs.slice(index + 1) : signs.slice(0, index)
+      return `${sign}${others.filter((other) => other === sign).length}`
+    }
+    const place = at++
+    if (place < start) return names[place]
+    const left = now.length - place
+    return left <= end ? names[names.length - left] : `${next++}`
   })
   return { text, signs, ids, next }
 }
@@ -38,13 +54,22 @@ type Place = { sign: string; left: number }
  * The digits as they are seen. One that is typed rises into its place, and those behind it make room. One that is
  * taken back falls. Those of one paste follow each other.
  */
-function PhoneDigits({
+function TypedText({
   text,
   input,
+  lead,
+  rest,
+  fromEnd = false,
   className,
 }: {
   text: string
   input: React.RefObject<HTMLInputElement | null>
+  /** What stands before the text and is not typed. */
+  lead?: React.ReactNode
+  /** What follows the text and is not typed: the places that are still empty, or a currency. */
+  rest?: React.ReactNode
+  /** The signs between the digits are counted from the end, as in 1,234,567. */
+  fromEnd?: boolean
   /** The padding of the input, so both stand in the same place. */
   className?: string
 }) {
@@ -52,9 +77,9 @@ function PhoneDigits({
   const gone = React.useRef<HTMLSpanElement>(null)
   const last = React.useRef<Map<string, Place>>(null)
   const [line, setLine] = React.useState<Line>(() =>
-    follow({ text: "", signs: [], ids: [], next: 0 }, text)
+    follow({ text: "", signs: [], ids: [], next: 0 }, text, fromEnd)
   )
-  if (line.text !== text) setLine(follow(line, text))
+  if (line.text !== text) setLine(follow(line, text, fromEnd))
 
   React.useLayoutEffect(() => {
     const fallen = gone.current
@@ -130,9 +155,9 @@ function PhoneDigits({
   return (
     <span
       aria-hidden="true"
-      // A number runs from left to right in every language
+      // A number and a code run from left to right in every language
       dir="ltr"
-      data-slot="phone-field-digits"
+      data-slot="typed-text"
       className={cn(
         "pointer-events-none absolute inset-0 flex items-center forced-colors:hidden",
         className
@@ -141,6 +166,7 @@ function PhoneDigits({
       {/* An input puts its text in the middle too, in a line as high as the font asks for */}
       <span className="min-w-0 flex-1 overflow-x-clip leading-[normal]">
         <span ref={row} className="relative block whitespace-pre">
+          {lead}
           {[...line.text].map((sign, index) => {
             if (sign === " ") return <span key={`gap-${index}`}> </span>
             const id = line.ids[at++]
@@ -151,10 +177,11 @@ function PhoneDigits({
             )
           })}
           <span ref={gone} />
+          {rest}
         </span>
       </span>
     </span>
   )
 }
 
-export { PhoneDigits }
+export { TypedText }

@@ -89,13 +89,21 @@ function Button({
     [ref]
   )
 
-  const leadingIcon = current === "idle" ? icon : <StatusIcon status={current} />
+  const iconOf = (state: ButtonStatus) =>
+    state === "idle" ? icon : <StatusIcon status={state} />
+  const leadingIcon = iconOf(current)
+  // Between two statuses it is one icon that draws itself. From and to that of the button, two pass each other
+  const swaps =
+    leaving !== null && (leaving === "idle") !== (current === "idle")
+  const oldIcon = swaps ? iconOf(leaving) : null
+  const leavesWithIcon = oldIcon && !leadingIcon
 
   return (
     <>
       <ButtonPrimitive
         data-slot="button"
         data-tone={variant}
+        data-size={size}
         data-pressable=""
         data-status={current === "idle" ? undefined : current}
         data-icon={leadingIcon ? "" : undefined}
@@ -114,8 +122,26 @@ function Button({
         ref={setRef}
       >
         {leadingIcon ? (
-          <span data-slot="button-icon" className="flex shrink-0">
-            {leadingIcon}
+          <span data-slot="button-icon" className="relative flex shrink-0">
+            <span
+              key={current === "idle" ? "own" : "status"}
+              className={cn("flex", oldIcon && "mystic-sign-in")}
+            >
+              {leadingIcon}
+            </span>
+            {oldIcon ? (
+              <span
+                key={`leaving-${leaving}`}
+                aria-hidden="true"
+                className="mystic-sign-out absolute inset-0 flex"
+                onAnimationEnd={() => {
+                  // Words need longer, and they say so themselves
+                  if (!rolls) setLeaving(null)
+                }}
+              >
+                {oldIcon}
+              </span>
+            ) : null}
           </span>
         ) : null}
         <span
@@ -141,10 +167,15 @@ function Button({
             className={cn(
               "pointer-events-none absolute top-1/2 left-1/2 -translate-1/2",
               // An icon beside the old label had pushed it 11px off center
-              (leaving !== "idle" || icon) && "ml-2.75 rtl:-ml-2.75"
+              leadingIcon && iconOf(leaving) && "ml-2.75 rtl:-ml-2.75",
+              // Where no icon comes after it, the old one leaves with its label
+              leavesWithIcon && "-ml-0.5 rtl:ml-0.5"
             )}
           >
-            <span className="mystic-roll-out block">{labels[leaving]}</span>
+            <span className="mystic-roll-out flex items-center gap-2">
+              {leavesWithIcon ? iconOf(leaving) : null}
+              {labels[leaving]}
+            </span>
           </span>
         ) : null}
       </ButtonPrimitive>

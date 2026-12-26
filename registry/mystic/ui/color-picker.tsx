@@ -19,6 +19,7 @@ import {
   FieldControl,
   fieldLabel,
   FieldMessage,
+  useFieldState,
   useFormReset,
   type FieldStatus,
 } from "@/components/mystic/field"
@@ -63,8 +64,8 @@ function ColorPicker({
   onValueChange,
   onValueCommitted,
   opacity = false,
-  message,
-  status = "idle",
+  message: ownMessage,
+  status: ownStatus = "idle",
   name,
   required,
   disabled,
@@ -74,6 +75,7 @@ function ColorPicker({
   className,
   ...tools
 }: ColorPickerProps) {
+  const { status, message } = useFieldState(name, ownStatus, ownMessage)
   const root = React.useRef<HTMLDivElement>(null)
   const popup = React.useRef<HTMLDivElement>(null)
   const trigger = React.useRef<HTMLButtonElement>(null)

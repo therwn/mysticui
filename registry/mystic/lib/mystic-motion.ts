@@ -30,6 +30,40 @@ export function springTo(
   })
 }
 
+/**
+ * The same spring for what no keyframe can follow, such as a place that is still being scrolled. Calls `paint` in
+ * every frame with how far it is: 0 at the start, 1 at the end, and a little more where it swings over. Gives a
+ * function that stops it.
+ */
+export function springAlong(
+  element: Element,
+  paint: (at: number) => void,
+  done?: () => void
+) {
+  if (prefersReducedMotion()) {
+    paint(1)
+    done?.()
+    return () => {}
+  }
+  const clock = element.animate(null, springOf(element))
+  let frame = 0
+  const run = () => {
+    const at = clock.effect?.getComputedTiming().progress
+    if (at === null || at === undefined) {
+      paint(1)
+      done?.()
+      return
+    }
+    paint(at)
+    frame = requestAnimationFrame(run)
+  }
+  run()
+  return () => {
+    cancelAnimationFrame(frame)
+    clock.cancel()
+  }
+}
+
 /** A short sideways shake. It says no without a word. */
 export function shake(element: Element) {
   return element.animate(

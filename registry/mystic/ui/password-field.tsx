@@ -10,6 +10,7 @@ import {
   FieldControl,
   fieldLabel,
   FieldMessage,
+  useFieldState,
   useFormReset,
   type FieldStatus,
 } from "@/components/mystic/field"
@@ -62,8 +63,8 @@ function PasswordField({
   strengthLabel = "Password strength",
   showLabel = "Show password",
   capsLockLabel = "Caps Lock is on",
-  message,
-  status = "idle",
+  message: ownMessage,
+  status: ownStatus = "idle",
   autoComplete = strength ? "new-password" : "current-password",
   className,
   name,
@@ -76,6 +77,7 @@ function PasswordField({
   ref,
   ...props
 }: PasswordFieldProps) {
+  const { status, message } = useFieldState(name, ownStatus, ownMessage)
   const root = React.useRef<HTMLDivElement>(null)
   const input = React.useRef<HTMLInputElement>(null)
   const letters = React.useRef<HTMLSpanElement>(null)
@@ -202,6 +204,7 @@ function PasswordField({
           // The cursor stays in the field
           onPointerDown={(event) => event.preventDefault()}
           onMouseDown={(event) => event.preventDefault()}
+          data-inner=""
           className="absolute end-2 top-2 grid size-(--mystic-height-small) cursor-pointer place-items-center rounded-(--mystic-radius-small) text-mystic-mute outline-0 outline-(--mystic-ring) transition-colors duration-200 select-none [-webkit-tap-highlight-color:transparent] hover:text-mystic-ink focus-visible:outline-2 disabled:cursor-not-allowed disabled:hover:text-mystic-mute aria-pressed:text-mystic-ink pointer-coarse:after:absolute pointer-coarse:after:-inset-2"
         >
           <EyeMark shut={!revealed} />

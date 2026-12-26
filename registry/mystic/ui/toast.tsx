@@ -136,7 +136,7 @@ function Toaster({
         <ToastPrimitive.Viewport
           data-slot="toaster"
           aria-label={label}
-          className="fixed inset-x-0 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-60 mx-auto grid w-[calc(100%-2rem)] max-w-96 rounded-(--mystic-radius-toast) outline-offset-[calc(var(--mystic-tray-gap)+2px)] outline-(--mystic-ring) transition-[translate] duration-(--mystic-duration) ease-mystic focus-visible:outline-2 motion-reduce:transition-none [:root:has([data-slot=action-bar-place][data-over=window][data-open])_&]:-translate-y-[calc(var(--mystic-height-control)+0.75rem)]"
+          className="fixed inset-x-0 bottom-[max(1.25rem,env(safe-area-inset-bottom),calc(var(--mystic-below,0px)+0.5rem))] z-60 mx-auto grid w-[calc(100%-2rem)] max-w-96 rounded-(--mystic-radius-toast) outline-offset-[calc(var(--mystic-tray-gap)+2px)] outline-(--mystic-ring) transition-[translate] duration-(--mystic-duration) ease-mystic focus-visible:outline-2 motion-reduce:transition-none [:root:has([data-slot=action-bar-place][data-over=window][data-open])_&]:-translate-y-[calc(var(--mystic-height-control)+0.75rem)]"
         >
           <Toasts closeLabel={closeLabel} />
         </ToastPrimitive.Viewport>

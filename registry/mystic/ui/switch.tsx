@@ -6,7 +6,7 @@ import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 
 import { cn } from "@/lib/utils"
 import { Check, Choice, ChoiceRow, markFill } from "@/components/mystic/choice"
-import { useFormReset } from "@/components/mystic/field"
+import { useFieldState, useFormReset } from "@/components/mystic/field"
 import { StatusIcon } from "@/components/mystic/status-icon"
 
 type SwitchStatus = "idle" | "loading" | "error"
@@ -32,8 +32,8 @@ type SwitchProps = Omit<
 function Switch({
   label,
   description,
-  message,
-  status = "idle",
+  message: ownMessage,
+  status: ownStatus = "idle",
   tick = false,
   name,
   disabled,
@@ -44,6 +44,7 @@ function Switch({
   onCheckedChange,
   ...props
 }: SwitchProps) {
+  const { status, message } = useFieldState(name, ownStatus, ownMessage)
   const root = React.useRef<HTMLDivElement>(null)
   const [inner, setInner] = React.useState(defaultChecked)
   useFormReset(root, () => setInner(defaultChecked))
@@ -95,7 +96,10 @@ function Switch({
                 <span {...thumb}>
                   {tick ? <Check drawn={state.checked && !loading} /> : null}
                   {loading ? (
-                    <StatusIcon status="loading" className="absolute size-3.5" />
+                    <StatusIcon
+                      status="loading"
+                      className="absolute size-3.5"
+                    />
                   ) : null}
                 </span>
               )}

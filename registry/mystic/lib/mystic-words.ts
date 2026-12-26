@@ -32,8 +32,8 @@ export function fitOf(words: string[], label: string, more = "") {
   return fit / words.length
 }
 
-/** Cuts a label into the pieces that were typed and those that were not. */
-export function litPieces(words: string[], label: string) {
+/** Cuts a label into the pieces that were typed and those that were not. With `all`, wherever they are in it. */
+export function litPieces(words: string[], label: string, all = false) {
   const signs = [...label]
   // A sign can become shorter or longer without its accent, so each one remembers where it came from
   const places: number[] = []
@@ -46,9 +46,11 @@ export function litPieces(words: string[], label: string) {
   })
   const lit = new Set<number>()
   for (const word of words) {
-    const at = text.indexOf(word)
-    if (at < 0) continue
-    for (let unit = at; unit < at + word.length; unit++) lit.add(places[unit])
+    let at = text.indexOf(word)
+    while (word && at >= 0) {
+      for (let unit = at; unit < at + word.length; unit++) lit.add(places[unit])
+      at = all ? text.indexOf(word, at + word.length) : -1
+    }
   }
   const pieces: { text: string; lit: boolean }[] = []
   signs.forEach((sign, index) => {

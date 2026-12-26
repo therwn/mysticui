@@ -11,6 +11,7 @@ import {
   FieldControl,
   fieldLabel,
   FieldMessage,
+  useFieldState,
   useFormReset,
   type FieldStatus,
 } from "@/components/mystic/field"
@@ -74,8 +75,8 @@ function NumberField({
   locale,
   increaseLabel = "Increase",
   decreaseLabel = "Decrease",
-  message,
-  status = "idle",
+  message: ownMessage,
+  status: ownStatus = "idle",
   className,
   name,
   id,
@@ -86,6 +87,7 @@ function NumberField({
   onKeyDown,
   ...props
 }: NumberFieldProps) {
+  const { status, message } = useFieldState(name, ownStatus, ownMessage)
   const root = React.useRef<HTMLDivElement>(null)
   const [inner, setInner] = React.useState(defaultValue)
   const [rolling, setRolling] = React.useState(0)

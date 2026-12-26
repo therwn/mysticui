@@ -77,7 +77,12 @@ export function sizes(bytes: number, locale: string | undefined, all?: number) {
       maximumFractionDigits: unit > 1 ? 1 : 0,
       ...style,
     }).format(value / 1000 ** unit)
-  const whole = say(all ?? bytes, { style: "unit", unit: units[unit] })
+  const whole = say(all ?? bytes, {
+    style: "unit",
+    unit: units[unit],
+    // "820 byte" would be the short form
+    unitDisplay: unit ? "short" : "long",
+  })
   return all === undefined ? whole : `${say(bytes)} / ${whole}`
 }
 

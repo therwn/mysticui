@@ -13,6 +13,7 @@ import {
   FieldControl,
   fieldLabel,
   FieldMessage,
+  useFieldState,
   useFormReset,
   type FieldStatus,
 } from "@/components/mystic/field"
@@ -34,6 +35,8 @@ type ComboboxStatus = FieldStatus
 type ComboboxOption<Value extends string = string> = FieldOption<Value> & {
   /** Other words that find it, such as a short name. Not shown. */
   keywords?: string
+  /** Stands before the label, in the row and in the closed field. Up to 20px wide. */
+  icon?: React.ReactNode
 }
 
 type SharedProps<Value extends string> = Omit<
@@ -97,8 +100,8 @@ function Combobox<Value extends string>({
   placeholder,
   empty = "Nothing found",
   clearLabel,
-  message,
-  status = "idle",
+  message: ownMessage,
+  status: ownStatus = "idle",
   name,
   required,
   disabled,
@@ -108,6 +111,7 @@ function Combobox<Value extends string>({
   onKeyDown,
   ...props
 }: ComboboxProps<Value>) {
+  const { status, message } = useFieldState(name, ownStatus, ownMessage)
   const root = React.useRef<HTMLDivElement>(null)
   const popup = React.useRef<HTMLDivElement>(null)
   const trigger = React.useRef<HTMLButtonElement>(null)
@@ -193,13 +197,19 @@ function Combobox<Value extends string>({
             roomToClear &&
             "end-[calc(5.875rem+var(--mystic-half))]",
           open && !multiple && "text-mystic-mute",
-          open && query && (!multiple || !chosen.length) && "invisible"
+          // What stands before the words keeps its place, and so do they
+          open &&
+            query &&
+            (!multiple || !chosen.length) &&
+            (selected?.icon ? "text-transparent" : "invisible")
         )}
       >
         {multiple && chosen.length ? (
           <Chosen options={chosen} onTaken={setTaken} />
         ) : (
-          (selected?.label ?? (open ? placeholder : null))
+          <WithIcon icon={selected?.icon}>
+            {selected?.label ?? (open ? placeholder : null)}
+          </WithIcon>
         )}
       </span>
       {status === "idle" ? null : (
@@ -313,6 +323,7 @@ function Combobox<Value extends string>({
             <button
               type="button"
               aria-label={clearLabel}
+              data-inner=""
               className="absolute top-2 end-8.5 grid size-(--mystic-height-small) cursor-pointer place-items-center rounded-lg text-mystic-mute outline-0 outline-(--mystic-ring) transition-colors duration-200 hover:text-mystic-ink focus-visible:outline-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-y-1.5 pointer-coarse:after:-start-3 pointer-coarse:after:end-0 starting:opacity-0"
               onClick={() => {
                 clear()
@@ -407,7 +418,12 @@ function Combobox<Value extends string>({
                   style={
                     multiple && chosen.length
                       ? { paddingInlineStart: `${taken + 22}px` }
-                      : undefined
+                      : selected?.icon
+                        ? {
+                            paddingInlineStart:
+                              "calc(var(--mystic-pad) + 2rem)",
+                          }
+                        : undefined
                   }
                   onKeyDown={(event) => {
                     if (
@@ -548,6 +564,9 @@ const chip =
 /** Only what matches is here. */
 function Rows({ startAt }: { startAt?: string }) {
   const shown = ComboboxPrimitive.useFilteredItems<ComboboxOption>()
+  // Hundreds of rows would be drawn before the sheet can move. Those out of sight wait, at the height of one line
+  const many =
+    shown.length > 60 && !shown.some(({ description }) => description)
   return shown.map((option) => (
     <ComboboxPrimitive.Item
       key={option.value}
@@ -556,13 +575,17 @@ function Rows({ startAt }: { startAt?: string }) {
       data-start={option.value === startAt ? "" : undefined}
       value={option.value}
       disabled={option.disabled}
-      className={optionRow(option)}
+      className={cn(
+        optionRow(option),
+        many &&
+          "[contain-intrinsic-height:auto_1.25rem] [content-visibility:auto]"
+      )}
     >
       <span
         data-slot="combobox-item-text"
         className="max-w-full justify-self-start truncate"
       >
-        {option.label}
+        <WithIcon icon={option.icon}>{option.label}</WithIcon>
       </span>
       {option.description ? (
         <span className={optionHint}>{option.description}</span>
@@ -575,6 +598,26 @@ function Rows({ startAt }: { startAt?: string }) {
       />
     </ComboboxPrimitive.Item>
   ))
+}
+
+/** The same in the row and in the field, so one can travel to the other. */
+function WithIcon({
+  icon,
+  children,
+}: {
+  icon?: React.ReactNode
+  children: React.ReactNode
+}) {
+  if (!icon) return children
+  return (
+    <span className="flex items-center gap-3">
+      <span className="grid w-5 shrink-0 place-items-center">{icon}</span>
+      {/* The server may call a country by another name than the browser */}
+      <span className="min-w-0 truncate" suppressHydrationWarning>
+        {children}
+      </span>
+    </span>
+  )
 }
 
 /** Every word that was typed has to be somewhere in the option. */

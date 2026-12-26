@@ -273,6 +273,7 @@ function Prompt({
             {attach ? (
               <>
                 <Button
+                  data-inner=""
                   size="sm"
                   variant="ghost"
                   disabled={disabled}
@@ -299,6 +300,7 @@ function Prompt({
             </div>
             {end}
             <Button
+              data-inner=""
               size="sm"
               type={stops ? "button" : "submit"}
               className="ms-1"
@@ -440,6 +442,7 @@ function Files({
                 </span>
               </span>
               <Button
+                data-inner=""
                 size="sm"
                 variant="ghost"
                 data-remove=""

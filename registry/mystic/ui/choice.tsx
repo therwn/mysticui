@@ -4,9 +4,10 @@ import * as React from "react"
 import { Field } from "@base-ui/react/field"
 
 import { cn } from "@/lib/utils"
+import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
 import { FieldMessage, useStatusMotion } from "@/components/mystic/field"
 
-/* What Checkbox, RadioGroup and Switch share. Not used on its own. */
+/* What Checkbox, RadioGroup, ChoiceCards and Switch share. Not used on its own. */
 
 type ChoiceStatus = "idle" | "error"
 
@@ -135,6 +136,45 @@ function Check({
   )
 }
 
+/**
+ * There is one peg for the whole group. It moves from hole to hole, and springs in the first time.
+ */
+function usePeg(
+  group: React.RefObject<HTMLDivElement | null>,
+  value: string | null
+) {
+  const last = React.useRef({ value, hole: null as Element | null })
+  const seen = React.useRef<DOMRect>(null)
+  const find = () =>
+    group.current?.querySelector("[data-slot=radio-peg]") ?? null
+
+  React.useLayoutEffect(() => {
+    const peg = group.current?.querySelector("[data-slot=radio-peg]")
+    const from = last.current
+    const start = seen.current ?? from.hole?.getBoundingClientRect()
+    last.current = { value, hole: peg?.parentElement ?? null }
+    seen.current = null
+    if (!peg || from.value === value || prefersReducedMotion()) return
+
+    if (from.value !== null && start) {
+      const to = peg.getBoundingClientRect()
+      springTo(peg, {
+        translate: [`${start.x - to.x}px ${start.y - to.y}px`, "0px 0px"],
+      })
+    } else {
+      springTo(peg, {
+        scale: [0.5, 1],
+        opacity: [0, 1],
+      })
+    }
+  }, [group, value])
+
+  /** Call it right before the value changes: the peg may still be on its way from the last change. */
+  return () => {
+    seen.current = find()?.getBoundingClientRect() ?? null
+  }
+}
+
 export {
   Check,
   Choice,
@@ -142,6 +182,7 @@ export {
   ChoiceRow,
   markFill,
   markLine,
+  usePeg,
   type ChoiceOption,
   type ChoiceStatus,
 }

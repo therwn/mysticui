@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { useMemory } from "@/lib/mystic-memory"
 import {
   CloseIcon,
   ErrorIcon,
@@ -52,7 +53,7 @@ function Banner({
     setWasAsked(asked)
     if (!remember) setClosed(false)
   }
-  const [forgotten, forget] = useMemory(remember)
+  const [forgotten, forget] = useMemory(remember && PREFIX + remember)
   const open = asked && !closed && !forgotten
   // On the server nobody knows who has closed it. The page asks before it paints, so it does not jump
   const fresh = React.useSyncExternalStore(
@@ -140,29 +141,5 @@ const signs = {
 }
 
 const PREFIX = "mystic-banner:"
-
-/** Whether this news was closed in this browser before. */
-function useMemory(name: string | undefined) {
-  const read = () => {
-    try {
-      return Boolean(name && localStorage.getItem(PREFIX + name))
-    } catch {
-      return false
-    }
-  }
-  const known = React.useSyncExternalStore(
-    () => () => {},
-    read,
-    () => false
-  )
-  const forget = () => {
-    try {
-      if (name) localStorage.setItem(PREFIX + name, "1")
-    } catch {
-      // Without storage it is only gone until the next visit
-    }
-  }
-  return [known, forget] as const
-}
 
 export { Banner, type BannerProps, type BannerTone }

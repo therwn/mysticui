@@ -1,5 +1,6 @@
 import { Button } from "@/components/mystic/button"
 import { Card, CardActions, CardText } from "@/components/mystic/card"
+import { DetailsList } from "@/components/mystic/details-list"
 
 /** One card with facts and buttons, and two that are links. */
 export default function CardDemo() {
@@ -7,12 +8,12 @@ export default function CardDemo() {
     <div className="grid gap-6">
       <Card title="Team plan" description="Renews on March 12.">
         <CardText>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
-            <dt className="text-mystic-mute">People</dt>
-            <dd>8 of 10</dd>
-            <dt className="text-mystic-mute">Price</dt>
-            <dd>$96 a month</dd>
-          </dl>
+          <DetailsList
+            items={[
+              { label: "People", value: "8 of 10" },
+              { label: "Price", value: "$96 a month" },
+            ]}
+          />
         </CardText>
         <CardActions>
           <Button variant="secondary">See invoices</Button>

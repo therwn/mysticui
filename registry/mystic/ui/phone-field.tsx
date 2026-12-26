@@ -20,16 +20,17 @@ import {
   FieldControl,
   fieldLabel,
   FieldMessage,
+  useFieldState,
   useFormReset,
   type FieldStatus,
 } from "@/components/mystic/field"
 import { ChevronDownIcon } from "@/components/mystic/icons"
 import { Highlight, ScrollBar, Tick } from "@/components/mystic/list"
 import { SearchMark } from "@/components/mystic/marks"
-import { PhoneDigits } from "@/components/mystic/phone-digits"
 import { GrowingSheet, usePlace } from "@/components/mystic/popup"
 import { RollingNumber } from "@/components/mystic/rolling-number"
 import { StatusIcon } from "@/components/mystic/status-icon"
+import { TypedText } from "@/components/mystic/typed-text"
 
 type PhoneFieldProps = Omit<
   React.ComponentProps<"input">,
@@ -75,8 +76,8 @@ function PhoneField({
   countryLabel = "Country",
   searchLabel = "Search countries",
   empty = "No country found",
-  message,
-  status = "idle",
+  message: ownMessage,
+  status: ownStatus = "idle",
   name,
   disabled,
   className,
@@ -84,6 +85,7 @@ function PhoneField({
   onKeyDown,
   ...props
 }: PhoneFieldProps) {
+  const { status, message } = useFieldState(name, ownStatus, ownMessage)
   const root = React.useRef<HTMLDivElement>(null)
   const input = React.useRef<HTMLInputElement>(null)
   React.useImperativeHandle(ref, () => input.current!)
@@ -217,7 +219,7 @@ function PhoneField({
                   )
                 }}
               />
-              <PhoneDigits text={shown} input={input} className={numberPlace} />
+              <TypedText text={shown} input={input} className={numberPlace} />
             </div>
             <Field.Label
               className={cn(

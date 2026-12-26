@@ -7,16 +7,16 @@ import { Radio } from "@base-ui/react/radio"
 import { RadioGroup as GroupPrimitive } from "@base-ui/react/radio-group"
 
 import { cn } from "@/lib/utils"
-import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
 import {
   Choice,
   choiceLegend,
   ChoiceRow,
   markFill,
+  usePeg,
   type ChoiceOption,
   type ChoiceStatus,
 } from "@/components/mystic/choice"
-import { useFormReset } from "@/components/mystic/field"
+import { useFieldState, useFormReset } from "@/components/mystic/field"
 
 type RadioGroupProps<Value extends string> = {
   /** Names the group. */
@@ -46,8 +46,8 @@ function RadioGroup<Value extends string>({
   value,
   defaultValue = null,
   onValueChange,
-  message,
-  status = "idle",
+  message: ownMessage,
+  status: ownStatus = "idle",
   name,
   required,
   disabled,
@@ -56,6 +56,7 @@ function RadioGroup<Value extends string>({
   onBlur,
   className,
 }: RadioGroupProps<Value>) {
+  const { status, message } = useFieldState(name, ownStatus, ownMessage)
   const [inner, setInner] = React.useState(defaultValue)
   const current = (value === undefined ? inner : value) || null
   const group = React.useRef<HTMLDivElement>(null)
@@ -119,43 +120,4 @@ function RadioGroup<Value extends string>({
   )
 }
 
-const pegIn = (group: HTMLElement | null) =>
-  group?.querySelector("[data-slot=radio-peg]") ?? null
-
-/** There is one peg for the whole group. It moves from hole to hole, and springs in the first time. */
-function usePeg(
-  group: React.RefObject<HTMLDivElement | null>,
-  value: string | null
-) {
-  const last = React.useRef({ value, hole: null as Element | null })
-  const seen = React.useRef<DOMRect>(null)
-
-  React.useLayoutEffect(() => {
-    const peg = pegIn(group.current)
-    const from = last.current
-    const start = seen.current ?? from.hole?.getBoundingClientRect()
-    last.current = { value, hole: peg?.parentElement ?? null }
-    seen.current = null
-    if (!peg || from.value === value || prefersReducedMotion()) return
-
-    if (from.value !== null && start) {
-      const to = peg.getBoundingClientRect()
-      springTo(peg, {
-        translate: [`${start.x - to.x}px ${start.y - to.y}px`, "0px 0px"],
-      })
-    } else {
-      springTo(peg, { scale: [0.5, 1], opacity: [0, 1] })
-    }
-  }, [group, value])
-
-  /** Call it right before the value changes: the peg may still be on its way from the last change. */
-  return () => {
-    seen.current = pegIn(group.current)?.getBoundingClientRect() ?? null
-  }
-}
-
-export {
-  RadioGroup,
-  type ChoiceOption as RadioOption,
-  type RadioGroupProps,
-}
+export { RadioGroup, type ChoiceOption as RadioOption, type RadioGroupProps }

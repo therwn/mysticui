@@ -39,6 +39,21 @@ type FieldControlProps = React.ComponentProps<"div"> & {
   disabled?: boolean
 }
 
+/** What a Form has found wrong, by the names of its fields. */
+const FieldErrors = React.createContext<Record<string, string | undefined>>({})
+
+/** What the field shows: its own status, or what the Form around it says about its name. */
+function useFieldState<Status extends FieldStatus>(
+  name: string | undefined,
+  status: Status,
+  message: React.ReactNode
+): { status: Status | "error"; message: React.ReactNode } {
+  const error = React.useContext(FieldErrors)[name ?? ""]
+  return error && status !== "loading" && status !== "error"
+    ? { status: "error", message: error }
+    : { status, message }
+}
+
 /** The surface that the native control lies on. */
 function FieldControl({
   status,
@@ -239,8 +254,10 @@ function useFormReset(
 
 export {
   FieldControl,
+  FieldErrors,
   FieldMessage,
   fieldLabel,
+  useFieldState,
   useFormReset,
   useStatusMotion,
   type FieldStatus,

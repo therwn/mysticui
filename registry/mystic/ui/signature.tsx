@@ -9,6 +9,7 @@ import {
   FieldControl,
   fieldLabel,
   FieldMessage,
+  useFieldState,
   useFormReset,
   type FieldStatus,
 } from "@/components/mystic/field"
@@ -57,14 +58,15 @@ function Signature({
   clearLabel = "Clear",
   signedText = "Signed",
   emptyText = "Not signed yet",
-  message,
-  status = "idle",
+  message: ownMessage,
+  status: ownStatus = "idle",
   name,
   required,
   disabled,
   id,
   className,
 }: SignatureProps) {
+  const { status, message } = useFieldState(name, ownStatus, ownMessage)
   const ids = React.useId()
   const root = React.useRef<HTMLDivElement>(null)
   const pad = React.useRef<HTMLDivElement>(null)
@@ -286,6 +288,7 @@ function Signature({
         >
           <button
             type="button"
+            data-inner=""
             aria-label={undoLabel}
             onClick={undo}
             className={button}
@@ -294,6 +297,7 @@ function Signature({
           </button>
           <button
             type="button"
+            data-inner=""
             aria-label={clearLabel}
             onClick={clear}
             className={button}

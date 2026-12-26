@@ -21,6 +21,7 @@ import {
   FieldControl,
   fieldLabel,
   FieldMessage,
+  useFieldState,
   useFormReset,
   type FieldStatus,
 } from "@/components/mystic/field"
@@ -73,8 +74,8 @@ function DatePicker<Range extends boolean = false>({
   format,
   placeholder,
   clearLabel,
-  message,
-  status = "idle",
+  message: ownMessage,
+  status: ownStatus = "idle",
   name,
   required,
   disabled,
@@ -85,6 +86,7 @@ function DatePicker<Range extends boolean = false>({
   locale: givenLocale,
   ...options
 }: DatePickerProps<Range>) {
+  const { status, message } = useFieldState(name, ownStatus, ownMessage)
   const root = React.useRef<HTMLDivElement>(null)
   const popup = React.useRef<HTMLDivElement>(null)
   const trigger = React.useRef<HTMLButtonElement>(null)
@@ -277,6 +279,7 @@ function DatePicker<Range extends boolean = false>({
             <button
               type="button"
               aria-label={clearLabel}
+              data-inner=""
               className="absolute top-2 end-8.5 grid size-(--mystic-height-small) cursor-pointer place-items-center rounded-lg text-mystic-mute outline-0 outline-(--mystic-ring) transition-colors duration-200 hover:text-mystic-ink focus-visible:outline-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-y-1.5 pointer-coarse:after:-start-3 pointer-coarse:after:end-0 starting:opacity-0"
               onClick={() => {
                 change(null)

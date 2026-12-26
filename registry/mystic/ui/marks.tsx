@@ -5,7 +5,8 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 /* Signs with two states. One turns into the other, so nobody has to look for it again. Where data-icons is
-   "static" they change at once. CopyButton, PasswordField, Rating, SearchField, TimePicker and Tree share them. */
+   "static" they change at once. CopyButton, PasswordField, Rating, SearchField, TimePicker, Tree, StatusDot,
+   OfflineNotice, ThemeSwitch and LikeButton share them. */
 
 type MarkProps = { className?: string }
 
@@ -28,19 +29,31 @@ const moves =
 /** A line that is drawn when it is on, and taken back when it is not. Needs pathLength={1}. */
 const drawn =
   "[stroke-dasharray:1] [transition:stroke-dashoffset_calc(.3s*var(--mystic-icons,1))_ease-out,opacity_.05s] motion-reduce:transition-none"
-const blank = "opacity-0 [stroke-dashoffset:1]"
+/** Taken back along its own way. It is only gone once nothing of it is left. */
+const blank =
+  "opacity-0 [stroke-dashoffset:1] [transition:stroke-dashoffset_calc(.18s*var(--mystic-icons,1))_ease-in,opacity_.04s_calc(.16s*var(--mystic-icons,1))]"
 
-/** The two sheets close up and are gone, and the check is drawn where they were. */
+/** Comes back once the line that was in its place has been taken back. */
+const returning =
+  "[transition:translate_calc(var(--mystic-duration)*var(--mystic-icons,1))_calc(.14s*var(--mystic-icons,1))_var(--mystic-ease),opacity_calc(.16s*var(--mystic-icons,1))_calc(.14s*var(--mystic-icons,1))_ease-out] motion-reduce:transition-none"
+
+/** The two sheets close up and are gone, and the check is drawn where they were. Then it is taken back, and they part again. */
 function CopyMark({ done, className }: MarkProps & { done: boolean }) {
   return (
     <svg data-slot="mark" {...drawing} className={cn(size, className)}>
       <path
         d="M5.6 15.4A2.5 2.5 0 0 1 4.5 13V7A2.5 2.5 0 0 1 7 4.5h6c1 0 1.9.5 2.4 1.1"
-        className={cn(moves, done && "translate-[3.5px_3.5px] opacity-0")}
+        className={cn(
+          done ? moves : returning,
+          done && "translate-[3.5px_3.5px] opacity-0"
+        )}
       />
       <path
         d="M11 8.5h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6A2.5 2.5 0 0 1 8.5 17v-6A2.5 2.5 0 0 1 11 8.5"
-        className={cn(moves, done && "translate-[-2px_-2px] opacity-0")}
+        className={cn(
+          done ? moves : returning,
+          done && "translate-[-2px_-2px] opacity-0"
+        )}
       />
       <path
         d="m5.5 12.5 4.2 4.2L18.5 8"
@@ -241,4 +254,156 @@ function StarMark({
   )
 }
 
-export { ClockMark, CopyMark, EyeMark, FolderMark, SearchMark, StarMark }
+/* What is cut out of the disc: nothing, a circle at its upper corner, a bar, a circle in the middle */
+const cuts = {
+  online: { x: 6, y: 6, width: 0, height: 0, rx: 0 },
+  away: { x: -1.4, y: -1.4, width: 9, height: 9, rx: 4.5 },
+  busy: { x: 2.8, y: 5, width: 6.4, height: 2, rx: 1 },
+  offline: { x: 2.25, y: 2.25, width: 7.5, height: 7.5, rx: 3.75 },
+}
+
+/** Here, away, busy or gone: a disc, a moon, a disc with a bar, a ring. One cut that moves through it makes all of them. */
+function PresenceMark({
+  presence,
+  className,
+}: MarkProps & { presence: keyof typeof cuts }) {
+  const id = React.useId()
+  const { x, y, width, height, rx } = cuts[presence]
+  const move =
+    "calc(var(--mystic-duration) * var(--mystic-icons, 1)) var(--mystic-ease)"
+  return (
+    <svg
+      data-slot="mark"
+      viewBox="0 0 12 12"
+      aria-hidden="true"
+      className={cn(
+        "block size-full overflow-visible forced-colors:text-[CanvasText]",
+        className
+      )}
+    >
+      <mask
+        id={id}
+        maskUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width="12"
+        height="12"
+      >
+        <rect width="12" height="12" fill="#fff" />
+        <rect
+          fill="#000"
+          className="motion-reduce:transition-none!"
+          style={{
+            x,
+            y,
+            width,
+            height,
+            rx,
+            transition: ["x", "y", "width", "height", "rx"]
+              .map((side) => `${side} ${move}`)
+              .join(),
+          }}
+        />
+      </mask>
+      <circle cx="6" cy="6" r="6" fill="currentColor" mask={`url(#${id})`} />
+    </svg>
+  )
+}
+
+/** Three waves and the point they come from. Without a line they fade and are crossed out. They come back from the inside. */
+function SignalMark({ on, className }: MarkProps & { on: boolean }) {
+  return (
+    <svg data-slot="mark" {...drawing} className={cn(size, className)}>
+      {[
+        "M12 18.2h.01",
+        "M9 14.6a4.4 4.4 0 0 1 6 0",
+        "M6.2 11.2a8.6 8.6 0 0 1 11.6 0",
+        "M3.4 7.9a12.8 12.8 0 0 1 17.2 0",
+      ].map((d, wave) => (
+        <path
+          key={d}
+          d={d}
+          className="[transition:opacity_calc(.3s*var(--mystic-icons,1))_ease-out,scale_calc(var(--mystic-duration)*var(--mystic-icons,1))_var(--mystic-ease)] [transform-origin:12px_18.2px] motion-reduce:transition-none"
+          strokeWidth={wave ? 2 : 2.75}
+          style={{
+            opacity: on ? 1 : 0.35,
+            scale: on ? 1 : 0.94,
+            transitionDelay: `calc(${on ? wave * 0.09 : 0}s * var(--mystic-icons, 1))`,
+          }}
+        />
+      ))}
+      <path
+        d="m4.5 4.5 15 15"
+        pathLength={1}
+        className={cn(drawn, on && blank)}
+      />
+    </svg>
+  )
+}
+
+/** The sun draws in its rays and turns into the moon. */
+function ThemeMark({ night, className }: MarkProps & { night: boolean }) {
+  return (
+    <svg data-slot="mark" {...drawing} className={cn(size, className)}>
+      <path
+        d="M18.6 12h1.8M16.67 16.67l1.27 1.27M12 18.6v1.8M7.33 16.67l-1.27 1.27M5.4 12H3.6M7.33 7.33 6.06 6.06M12 5.4V3.6M16.67 7.33l1.27-1.27"
+        className={cn(
+          moves,
+          "[transform-origin:12px_12px]",
+          night && "scale-40 rotate-45 opacity-0"
+        )}
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="3.5"
+        className={cn(
+          moves,
+          "[transform-origin:12px_12px]",
+          night && "scale-190 opacity-0"
+        )}
+      />
+      <path
+        d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7"
+        className={cn(
+          moves,
+          "[transform-origin:12px_12px]",
+          !night && "scale-50 -rotate-60 opacity-0"
+        )}
+      />
+    </svg>
+  )
+}
+
+const heart =
+  "M12 19.5s-7.5-4.3-7.5-9.9A4.1 4.1 0 0 1 12 7.3a4.1 4.1 0 0 1 7.5 2.3c0 5.6-7.5 9.9-7.5 9.9Z"
+
+/** A heart that fills from its middle until it reaches the line around it. */
+function HeartMark({ full, className }: MarkProps & { full: boolean }) {
+  return (
+    <svg data-slot="mark" {...drawing} className={cn(size, className)}>
+      <path d={heart} />
+      <path
+        d={heart}
+        className={cn(
+          moves,
+          "[transform-origin:12px_12.5px] fill-current stroke-none",
+          !full && "scale-20 opacity-0"
+        )}
+      />
+    </svg>
+  )
+}
+
+export {
+  ClockMark,
+  CopyMark,
+  EyeMark,
+  FolderMark,
+  HeartMark,
+  PresenceMark,
+  SearchMark,
+  SignalMark,
+  StarMark,
+  ThemeMark,
+}

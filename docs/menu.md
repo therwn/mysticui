@@ -22,7 +22,7 @@ import {
 | `MenuTrigger` | Opens it. A secondary Button. For another one: `render={<Button variant="ghost" size="sm" icon={<DotsIcon />} aria-label="More" />}`. `ref`, `id`, `className`, `aria-*` and handlers go on `MenuTrigger` itself |
 | `MenuContent` | The menu. `side` (`"bottom"`), `align` (`"start"`), and `className` for its width. There is no `sideOffset`: the distance is right on both surfaces. Only when the button lies in a bar that the menu should clear, add the pixels to its edge with `away`, and for a button that is only a part of something, pass that as `anchor` |
 | `MenuItem` | Does something, then the menu closes. Use `onClick`, there is no `onSelect` |
-| `MenuLink` | Goes to a page. `href`, or `render={<Link href="/settings" />}` for the link of a framework |
+| `MenuLink` | Goes to a page. `href`, or `render={<Link href="/settings" />}` for the link of a framework. `current` marks the page that is open |
 | `MenuSeparator` | A faint line. Goes before what deletes something |
 | `MenuGroup` | Rows under a quiet heading, given as `label`. There is no `MenuLabel` |
 | `MenuCheckboxItem` | Turns something on or off: `checked` and `onCheckedChange`. The menu stays open |
@@ -35,12 +35,12 @@ import {
 
 | Prop | Type | Notes |
 |---|---|---|
-| `icon` | `ReactNode` | Before the label, 18px. Once one row has an icon, the labels of all rows line up. Give an icon to every row of a group or to none |
+| `icon` | `ReactNode` | Before the label, 18px. Once one row has an icon, the labels of all rows line up. Give one to every row or to none: a single icon would push all the other labels aside |
 | `description` | `ReactNode` | A second, quieter line. Only if the label alone is not clear |
 | `disabled` | `boolean` | Stays in view and cannot be picked. Not on `MenuLink` |
 | `closeOnClick` | `boolean` | Changes what is said above, for example `closeOnClick={false}` on a `MenuItem` |
 
-Only on `MenuItem`: `variant="danger"` for what destroys something, and `shortcut="F2"`, which is only shown. The keys have to work while the menu is closed, so listen for them on `window` or on the list that has the focus. Do not show keys that do nothing.
+Only on `MenuItem`: `variant="danger"` for what destroys something, `shortcut="F2"`, which is only shown, and `endIcon={<DownloadIcon />}`, for a single icon in a menu whose rows have none: it stands at the end, below the keys. The keys have to work while the menu is closed, so listen for them on `window` or on the list that has the focus. Do not show keys that do nothing.
 
 ## Behavior
 
