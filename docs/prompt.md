@@ -1,0 +1,96 @@
+# Prompt
+
+Install: `npx shadcn@latest add @mystic/prompt`
+
+Where a person writes to an assistant. It grows with the question, takes files, and its send button turns into one that stops the answer.
+
+```tsx
+import { Prompt } from "@/components/mystic/prompt"
+```
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | `string` | required | Its name for screen readers. It is not shown |
+| `placeholder` | `string` | `"Ask anything"` | |
+| `onSend` | `(text: string, files: File[]) => void \| boolean` | required | The text without the space around it. The field is empty afterwards. Return `false` to keep everything |
+| `busy` | `boolean` | `false` | An answer is on its way. The next question can be typed, but not sent |
+| `onStop` | `() => void` | | While busy, the send button calls it, and so does Escape. Without it the button only waits |
+| `value`, `onValueChange` | `string`, `(value: string) => void` | | To hold the text yourself. Or `defaultValue` |
+| `attach` | `boolean` | `false` | A button for files. They can also be dropped and pasted |
+| `accept` | `string` | | As for a native input: `"image/*,.pdf"` |
+| `maxSize`, `maxFiles` | `number` | | Bytes for each file, and how many |
+| `files`, `onFilesChange` | `File[]`, `(files: File[]) => void` | | To hold the files yourself |
+| `children` | `ReactNode` | | At the start of the lower row. Buttons with `size="sm" variant="ghost"` |
+| `end` | `ReactNode` | | Beside the send button, such as a Menu that picks the model |
+| `rows`, `maxRows` | `number` | `1`, `8` | How high it starts, and up to where it grows before it scrolls |
+| `status` | `"idle" \| "error"` | `"idle"` | |
+| `message` | `ReactNode` | | One line below. Makes its own room |
+| `disabled`, `autoFocus`, `id`, `ref`, `className` | | | `ref` is the textarea |
+| `sendLabel`, `stopLabel`, `attachLabel` | `string` | `"Send"`, `"Stop"`, `"Add files"` | Names of the buttons |
+| `removeLabel` | `(name: string) => string` | `"Remove …"` | |
+| `rejectText` | `(file: File, reason: "type" \| "size" \| "count") => string` | in English | Why a file was left out |
+| `locale` | `string` | the page's | For the sizes of the files |
+
+## Behavior
+
+- It draws no conversation and talks to no model. With the AI SDK: `onSend={(text) => sendMessage({ text })}`, `busy={status === "submitted" || status === "streaming"}` and `onStop={stop}`.
+- `onSend` does not wait for a promise. Set `busy` at once. If sending fails later, put the text back with `value` and say so with `status="error"` and `message`.
+- Enter sends, Shift and Enter makes a new line. On a phone, Enter makes a new line and the button sends. Words that are still being composed, in Japanese for example, are not sent. Do not add key handlers for any of this.
+- It is a form of its own. Do not put it inside another `<form>`, and do not add a second send button.
+- The `File`s come as they are. Upload them yourself. If each needs a progress of its own, use FileUpload.
+- A switch in the lower row, such as searching the web, is a small ghost Button with `aria-pressed` and `className="aria-pressed:bg-(--mystic-picked)"`. Two or three buttons at most: the row has to fit a phone.
+- Under a conversation it stays at the bottom of the window: `sticky bottom-4`, as wide as the text above it, usually `max-w-2xl`.
+- For a comment or a message in a form, use Textarea.
+
+## Examples
+
+```tsx
+"use client"
+
+import * as React from "react"
+
+import { Button } from "@/components/mystic/button"
+import { GlobeIcon } from "@/components/mystic/icons"
+import { Prompt } from "@/components/mystic/prompt"
+
+/** The timer stands for the answer. With the AI SDK, busy comes from its status and onStop is its stop. */
+export default function PromptDemo() {
+  const [busy, setBusy] = React.useState(false)
+  const [web, setWeb] = React.useState(false)
+  const answer = React.useRef(0)
+  React.useEffect(() => () => window.clearTimeout(answer.current), [])
+
+  return (
+    <Prompt
+      className="w-full max-w-xl"
+      label="Ask about this project"
+      placeholder="Ask about this project"
+      attach
+      accept="image/*,.pdf"
+      maxFiles={4}
+      busy={busy}
+      onSend={() => {
+        setBusy(true)
+        answer.current = window.setTimeout(() => setBusy(false), 4000)
+      }}
+      onStop={() => {
+        window.clearTimeout(answer.current)
+        setBusy(false)
+      }}
+    >
+      <Button
+        size="sm"
+        variant="ghost"
+        aria-pressed={web}
+        icon={<GlobeIcon />}
+        className="aria-pressed:bg-(--mystic-picked)"
+        onClick={() => setWeb(!web)}
+      >
+        Web
+      </Button>
+    </Prompt>
+  )
+}
+```

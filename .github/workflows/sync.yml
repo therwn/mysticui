@@ -1,0 +1,37 @@
+# Brings in what is new on mysticui.com. Runs by itself, and by hand after a release
+name: Sync
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - id: sync
+        run: node scripts/sync.mjs
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Commit
+        env:
+          TITLE: ${{ steps.sync.outputs.title }}
+        run: |
+          git diff --cached --quiet && echo "Nothing new" && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --message "$TITLE"
+          git push

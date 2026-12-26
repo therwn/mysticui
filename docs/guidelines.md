@@ -1,0 +1,263 @@
+# Set up Mystic UI
+
+Needs React 19, Tailwind CSS v4 and a project set up with shadcn (`npx shadcn@latest init`).
+
+1. Add the registry to `components.json`:
+
+```json
+"registries": { "@mystic": "https://mysticui.com/r/{name}.json" }
+```
+
+2. Install what you need. The theme comes along, and files go to `components/mystic`: `npx shadcn@latest add @mystic/button`
+3. The CLI adds `@import "../components/mystic/mystic.css"` to the main CSS file. That path fits Next.js. If the main CSS file is not inside `app/`, correct it
+4. Pick a surface on the root element: `<html data-surface="layered">` or `"deep"`. `data-density="compact"` or `"spacious"` beside it makes every control 4px lower or higher
+5. Use the `min-h-dvh bg-mystic-canvas text-mystic-ink` classes on `<body>`. Leave the base styles that shadcn wrote as they are, Mystic does not depend on them. If the text comes out with serifs, the font in the root layout has another name than the theme expects: load it with `variable: "--font-sans"`
+6. If you use Toast, render `<Toaster />` once in the root layout, after the page
+
+# Mystic UI
+
+React components on Base UI and Tailwind CSS v4, installed as source with the shadcn CLI. The look is quiet: soft depth, faint edges, one spring. Motion and spacing carry the interface, not color.
+
+## Before you write UI
+
+1. Check whether Mystic has the component. Install it instead of building your own: `npx shadcn@latest add @mystic/<name>`. It lands in `components/mystic`.
+2. Read the component's guide: `get_component` on the mystic-ui MCP server, or `references/<name>.md` beside this file. Do not guess props. They differ from shadcn/ui, see the table below.
+3. Import from `@/components/mystic/<name>`. A `components/ui/button` in the same project is a different button, from shadcn/ui. Do not mix the two on one screen.
+4. If Mystic does not have the component, build it from the tokens and utilities below, so it belongs with the rest.
+
+## Where it differs from shadcn/ui
+
+| Component | What to know |
+|---|---|
+| Button | `variant="danger"`, not `"destructive"`. No `asChild`, no `isLoading`: `status="loading"` |
+| ToggleGroup | A segmented control. Takes `options`, without `ToggleGroupItem`, and `multiple` instead of `type` |
+| SplitButton | What shadcn builds from ButtonGroup and DropdownMenu. `menu` takes the rows alone |
+| CopyButton | Takes the `text` and does the rest: no `navigator.clipboard` and no timer to write |
+| Checkbox, Switch | `label` is built in |
+| RadioGroup | Takes `label` and `options`, without `RadioGroupItem` |
+| Select | One component that takes `options`, without `SelectTrigger` or `SelectItem` |
+| Combobox | The same `options` as Select, without `ComboboxInput` or `ComboboxItem`. `multiple` makes it a multi-select, so there is no tag input to build |
+| PasswordField, SearchField | Fields of their own, not an Input with a `type`, an icon or a button laid over it |
+| CodeField | What shadcn calls InputOTP. One component without slots |
+| PhoneField | One field for the code and the number. Speaks in text such as `"+905321234567"` |
+| ColorPicker | A field that holds text such as `"#3b82f6"`. No Popover with a picker in it to build. `variant="detailed"` for editors, and `ColorPanel` has the tools without the field |
+| MentionField | A Textarea that takes `options`. Its value is plain text, without ids or HTML in it. `tone` colors the names, and `MentionText` shows the text later |
+| Signature | Gives a picture as text for an `<img>`, without a canvas or a `ref` to read it from |
+| Rating | Takes `label` and gives a number. `Stars` shows an average |
+| InlineEdit | Always a field, with `onSave`. No `editing` state, no Save and no Cancel |
+| NumberField | Takes and gives a `number`. Its `format` writes units and currencies |
+| Slider, Progress | `label` and value are built in |
+| Calendar, DatePicker | Speak in text such as `"2026-12-24"`, never in `Date`. `range`, not `mode` |
+| TimePicker | Speaks in text on 24 hours such as `"14:30"`, never in `Date`, and shows it as the language does |
+| FileUpload | Takes `files` with their progress |
+| Dialog | `title` and `description` are props of `DialogContent`, without `DialogHeader` or `DialogTitle` |
+| Drawer | The parts of Dialog and a `side`, without `Sheet`, `SheetContent` or `DrawerHeader` |
+| Popover | `title` and `description` like Dialog |
+| Menu | What shadcn calls DropdownMenu. `MenuSub` and groups take a `label`, rows take `icon` and `shortcut` as props |
+| ContextMenu | A trigger and a content of its own. Its rows are those of Menu |
+| Command | Takes `groups` as data, without `CommandInput` or `CommandItem` |
+| Tooltip, HoverCard | One component that takes `content` and wraps the button or the link, without a trigger or a content part |
+| Toast | `toast()` comes from `@/components/mystic/toast`, not from `sonner` |
+| Alert | Takes `title`, `tone` and `action`, without `AlertTitle` or `AlertDescription` |
+| Banner | Goes first in the root layout. `remember="name"` closes it for good, without a cookie or an effect |
+| Card | Takes `title`, `description` and `action` |
+| AccordionItem | Takes `title` |
+| Badge | Takes a `tone`, not a `variant` |
+| Avatar | Takes `name` and `src`, without `AvatarImage` or `AvatarFallback` |
+| Kbd | Takes `keys="mod+k"` for the whole combination, without `KbdGroup`, and listens with `onPress` |
+| Separator | Takes a word as its child. Decides nothing about the space around it |
+| ScrollArea | Takes a `label`, and its padding as `contentClassName`. Its bar is built in |
+| Table | Takes `columns` and `rows` as data, without `TableRow` or `TableCell`. Sorts and selects by itself |
+| ActionBar | Takes a `count` and `onClear`. Always rendered, it comes and goes by itself |
+| SortableList | Takes `items` and a function for a row, without `dnd-kit` |
+| Carousel | Takes the slides as children, without `CarouselContent` or `CarouselItem`. `controls` is `"dots"` or `"arrows"`, in the middle and never both. No autoplay and no loop |
+| Splitter | What shadcn calls Resizable. Two children, without a panel or a handle to write. `minStart` and `minEnd` are pixels |
+| LiveNumber | Takes a `value` and rolls to it. Does not count up from zero |
+| Tree | Takes `items` as data, without a component for a row |
+| Pagination | Takes `page` and `count` |
+| Breadcrumb | Takes `items` and folds them by itself |
+| Sidebar | A `SidebarFrame` around it and the page, and rows that are all `SidebarItem`, without `SidebarProvider`, `SidebarMenu` or `useSidebar` |
+| Header | What shadcn calls NavigationMenu, together with the bar around it and the drawer for phones |
+| Stepper | Takes `steps` as data and a `StepperContent` for each. You hold its `value` |
+| Skeleton | Goes into a `SkeletonGroup` together with what it stands for |
+| EmptyState | Takes `title`, `description` and `icon`. Its buttons are its children |
+| CodeBlock | Takes `code` and `language`, or `files`. Colors them itself, without Shiki |
+| Prompt | The whole field of an assistant, with its files and its send and stop button |
+| Answer | Takes the whole `text` so far as Markdown: no `react-markdown`, no typewriter effect |
+| Thinking | Takes `steps` or `text` and folds by itself |
+| Icons | From `@/components/mystic/icons`, such as `BellIcon`, not from `lucide-react` |
+
+## Theme and surface
+
+- Dark theme: put the `dark` class on `<html>`. For a dark part of a light page, put `dark` and `data-surface` on the same element. Colors use `light-dark()`, so no `dark:` variants are needed for Mystic tokens.
+- Surface: put `data-surface="deep"` or `data-surface="layered"` on `<html>`, or on any element to scope it. Without it, the surface is deep.
+  - `deep`: plates raised or carved with faint hairlines and inner shadows.
+  - `layered`: the same plates, each resting in a thin tray. State color goes to the tray.
+- Density: put `data-density="compact"`, `"medium"` or `"spacious"` on `<html>`, or on any element to scope it. Without it, it is medium. Compact makes every control 4px lower, spacious 4px higher, and corners, padding and gaps follow. Text, icons and marks such as a checkbox keep their size. Compact is for tools with a lot on one screen, spacious for a few calm steps such as a sign-up. Set it once per app or area: it is not a size for a single control. For one small button there is `size="sm"`.
+- The root layout sets the surface, `min-h-dvh`, `bg-mystic-canvas` and `text-mystic-ink` once, and renders one `<Toaster />` if the project uses toasts. Pages do not repeat them.
+- Icons: they move when what they are in is pointed at. `data-icons="static"` on `<html>`, or on any element, keeps them still, and `data-icons="animate"` turns them on again inside it.
+- Never branch on the surface, the density or the theme inside a component. Read the tokens. They already change.
+
+## Tokens
+
+| Use | Tailwind class | CSS variable |
+|---|---|---|
+| Page background | `bg-mystic-canvas` | `--mystic-canvas` |
+| Card background | `bg-mystic-card` | `--mystic-card` |
+| Text | `text-mystic-ink` | `--mystic-ink` |
+| Secondary text | `text-mystic-mute` | `--mystic-mute` |
+| Hairline around a card | `shadow-[inset_0_0_0_1px_var(--mystic-edge)]` | `--mystic-edge` |
+| Success and error | `text-mystic-success`, `text-mystic-error` | `--mystic-success`, `--mystic-error` |
+| Warning, only for a state such as "Pending" | `text-mystic-warning` | `--mystic-warning` |
+| Ground behind what has been picked, such as the chosen rows of a list | `bg-(--mystic-picked)` | `--mystic-picked` |
+| Space between neighbouring controls | `gap-(--mystic-gap)` | `--mystic-gap` |
+| The spring | `ease-mystic duration-(--mystic-duration)` | `--mystic-ease`, `--mystic-duration` |
+
+Sizes. The numbers here and in the guides are those of medium. They change with the density, so use the variable, not the number:
+
+| Variable | Compact, medium, spacious | For |
+|---|---|---|
+| `--mystic-height-small` | 28, 32, 36px | Small buttons, tabs |
+| `--mystic-height-button` | 36, 40, 44px | Buttons, rows of small controls |
+| `--mystic-height-control` | 44, 48, 52px | Fields, rows of a table |
+| `--mystic-pad` | 14, 16, 18px | Beside the text of a field or a button, and of text among fields |
+| `--mystic-pad-small` | 10, 12, 14px | Beside the text of a small button or a row, and inside a card |
+| `--mystic-pad-row` | 6, 8, 10px | Above and below the text of a row |
+| `--mystic-gap` | 8, 12, 16px on deep, 4px more on layered | Between neighbouring controls |
+| `--mystic-step`, `--mystic-half` | -4, 0, 4px and half of it | For a size of your own: `h-[calc(2.25rem+var(--mystic-step))]`. A height takes the step, a side or a corner the half |
+
+Corner variables, by the height of the control or the kind of surface, on medium:
+
+| Variable | Size | For |
+|---|---|---|
+| `--mystic-radius-key` | 6px | 20px marks such as a checkbox, the thumb of a slider, small badges |
+| `--mystic-radius-small` | 12px | 32px controls |
+| `--mystic-radius-button` | 16px | 40px controls, rows of a menu |
+| `--mystic-radius-control` | 20px | 48px controls, such as text fields. Menus |
+| `--mystic-radius-toast` | 24px | Toasts, 56px high |
+| `--mystic-radius-card` | 28px | Cards, dialogs and drawers |
+
+These utilities draw the surfaces. They set color, edges and transitions. Size, corner and padding are yours.
+
+- `mystic-plate`: raised. For anything that is pressed. `data-status="success"` or `"error"` colors it, `data-tone="primary"`, `"danger"` or `"ghost"` changes its role, and `data-pressable` adds hover, press and focus. In the light theme it stays white under the pointer, and its hairline gets firmer (deep) or its tray opens (layered). Do not add a gray hover or a shadow to it.
+- `mystic-field`: for anything that is typed in or picked from. Goes on a wrapper around the native control, and shows focus by itself. `data-status="success"` or `"error"` colors its edge or tray, `data-disabled` fades it.
+- `mystic-well`: carved. For tracks that hold something movable. `data-status="error"` colors its edge. The piece that moves in it is a `mystic-knob`: 4px inside the track, with a corner 4px smaller. Slider, Switch, Tabs and ToggleGroup are made of it.
+- `mystic-sheet`: lies above the page. For what opens over other content. A firmer hairline sets it apart, not a shadow. A list or a menu takes a 20px corner, 4px padding, and rows inside with a 16px corner, 36px high. `data-status="success"` or `"error"` colors its tray.
+- `mystic-inlay`: for a group of controls that lie on a `mystic-sheet`. The sheet already has a tray, so with this the controls inside do not get their own. `DialogActions`, `DrawerActions` and toasts have it built in.
+- `mystic-highlight`: the soft patch behind the row that a click or key would pick. One element that slides from row to row, not a hover color on each row.
+- `mystic-badge`: a flat patch behind a word or two that are only read. `data-tone="accent"`, `"success"`, `"warning"` or `"error"` colors it. The Badge component draws it.
+- `mystic-note`: a message that lies in the page. `data-tone` colors its tray or, for `"error"`, its line. The Alert component draws it.
+- `mystic-tip`: a few words about a button. Dark in both themes, 10px corner, `text-xs/5`.
+- `mystic-fade-sides`: for a row that scrolls sideways. Its content dissolves where the row goes on. Call `fadeSides(row)` from `ui/list.tsx` when it scrolls and when its size changes, and put its surface on an element around it.
+
+Two rules for color:
+
+- **An error never fills anything.** One soft red line around the field (deep) or its tray (layered), and the icon and the message in red. The ground, the label and what was typed keep their colors. Do not put a red background behind a field, a row or a form. Only an action that destroys something, `variant="danger"`, is tinted, and a small Badge.
+- **What is picked has no color of its own.** Chosen rows and days lie on `--mystic-picked`, a neutral tone of the theme. The mark, black in the light theme and white in the dark one, says that it is chosen. Do not use blue for a selection, for the focus or for a field that is typed in: those take the neutral tones of the theme, so nothing turns blue under a press. Text that is selected in a field is neutral too, which the fields do by themselves. The only blue is what is set to `tone="accent"`, such as a Badge that says New.
+
+A card is not a plate. It is `bg-mystic-card` with a hairline, and the Card component draws it. Only a card that is pressed as a whole is a plate.
+
+For a page that reads from right to left, `dir="rtl"` on `<html>` is not enough: also wrap the app in `<DirectionProvider direction="rtl">` from `@base-ui/react/direction-provider`, or thumbs, arrow keys and popups go the wrong way.
+
+One more utility belongs in the root layout, and is optional. `mystic-page` on the element around everything that is not `position: fixed` makes the page take one step back while a dialog or a drawer is open.
+
+## Building with it
+
+A card with a form, on both surfaces and in both themes:
+
+```tsx
+<Card title="Invite a teammate" description="They can join as soon as they open the link.">
+  <form noValidate className="grid gap-(--mystic-gap)">
+    <Input label="Work email" type="email" status={status} message={message} />
+    <Button type="submit" fullWidth>Send invite</Button>
+  </form>
+</Card>
+```
+
+Mystic does not have everything. Then build it from the tokens above. For example, a field that holds more than Input does, such as the fixed end of an address. It lines up with Input: as high as every field, a small label on top, the message below.
+
+```tsx
+<div>
+  <div
+    className="mystic-field flex h-(--mystic-height-control) items-center rounded-(--mystic-radius-control) pe-(--mystic-pad) text-sm/5"
+    data-status={error ? "error" : undefined}
+    // As in Input: the ring is for the keyboard, a click only makes the edge a little clearer
+    onPointerDown={(event) => { event.currentTarget.dataset.pointer = "" }}
+    onBlur={(event) => { delete event.currentTarget.dataset.pointer }}
+  >
+    <div className="min-w-0 flex-1">
+      <label htmlFor="address" className="block px-(--mystic-pad) pt-[calc(0.375rem+var(--mystic-half))] text-xs/4 text-mystic-mute">Address</label>
+      <input
+        id="address"
+        autoCapitalize="none"
+        aria-invalid={error ? true : undefined}
+        aria-describedby="address-message"
+        className="block w-full bg-transparent px-(--mystic-pad) pb-[calc(0.375rem+var(--mystic-half))] text-sm/5 outline-none pointer-coarse:text-base/5"
+      />
+    </div>
+    <span className="text-mystic-mute">.harbor.app</span>
+  </div>
+  <p id="address-message" aria-live="polite" className="px-(--mystic-pad) pt-[calc(var(--mystic-gap)-var(--mystic-half)-4px)] text-[0.8125rem]/5 text-mystic-error empty:p-0">{error}</p>
+</div>
+```
+
+To shake it on an error, call `shake(element)` from `@/lib/mystic-motion` on the `mystic-field` element. It is already there once any component is installed.
+
+- The card's 12px padding plus the button's 16px corner makes its 28px corner. The button is what sits in the card's corners, so it decides. Fields above it keep their own 20px. Text sits 28px from the edge, where the text of the fields starts too.
+- Heights, on medium: 40px for a button, 32px for a small one, 48px for a field, 36px for a row of a list or menu, 20px for a mark, 18px for an icon. Do not make controls larger to fill space, and not for touch either: rows grow to 44px there, and buttons, tabs and the like take presses on 44px without looking larger.
+- Text sizes: page title `text-2xl/8 font-semibold tracking-tight`, section title `text-xl/7 font-semibold tracking-tight`, card and dialog title `text-base/6 font-semibold`, everything in a control or a card `text-sm/5`, secondary lines `text-[0.8125rem]/5 text-mystic-mute`. Text to read on the page itself `text-base`. What is typed into is 16px on touch, `pointer-coarse:text-base`, or iOS zooms in.
+- Page: `px-4 sm:px-8` at the sides, `py-12` at the top and bottom, one column of `max-w-md` for a form, `max-w-2xl` for lists, for settings with several cards and for cards beside each other, `max-w-4xl` for a Table with five columns or more, and for a list with what is chosen beside it, `grid items-start gap-6 md:grid-cols-[18rem_minmax(0,1fr)]`, 12px between the way to the page, a Breadcrumb, and its title, 24px between cards, 48px between groups of cards or sections. Titles and buttons that lie on the page itself start at the edge of the cards, without padding of their own. 20px between a section title and what is below it, 32px below the page title. A card with a subject of its own, such as an import below a list, counts as a section.
+- The head of a page: the title at the start, its buttons at the end of the same row, `flex flex-wrap items-center justify-between gap-4`. A row of faces goes before the buttons, `gap-(--mystic-gap)` apart from them.
+
+## Rules
+
+- **Corners.** A control's corner is half its height minus 4px: 32px high takes 12px, 40px takes 16px, 48px takes 20px. When a surface hugs what is inside it, 12px or less apart, outer corner = inner corner + the space between them. With more space than that, keep the size from the table. Do not use `corner-shape`.
+- **Spacing.** Only 4, 8, 12, 16, 20, 24, 32, 48, 72px. The components and the examples have a few steps of their own between them, which are not a pattern to copy. The side of a control that holds an icon is 4px tighter than the side that holds text.
+- **Closer inside than outside.** What belongs together stands closer to each other than to what comes next, at least 4px, better half as far: 0 to 4px between a title and its line of text, 8px from a field to its message, 12px and more to the next field, 24px between cards, 48px between sections. If a gap inside a group is as large as the one around it, the group falls apart.
+- **One edge.** In a card everything starts on the same line: the title, the text, the rows and the text in the fields, 28px from the edge. A row of your own without a surface goes into `CardText` or takes `px-(--mystic-pad)`. The air above the first and below the last thing in a card is the same as at its sides. Cards beside each other have the same padding and the same height, with their buttons on one line.
+- **Middle.** What stands in a box stands in its middle. A grid stretches a short box to the height of the one beside it, and leaves its content at the top with a gap below. Give such a row `items-start`, or give the box `grid items-center`. A Card needs neither: beside a higher one it grows, its text stays below the title and its buttons at the bottom.
+- **Neighbouring controls.** Always `gap-(--mystic-gap)`. It is 12px on deep and 16px on layered, because the tray takes 4px, and follows the density. Ghost buttons in a toolbar have no surface and sit `gap-1` apart.
+- **Rows without a surface.** Checkbox, RadioGroup, Switch, Slider and Progress have no side padding. In a card, a dialog or among fields they take `className="px-(--mystic-pad)"`, so they start where the titles and the text of the fields start. A list of checkboxes or switches needs no gap.
+- **Which choice.** One setting that takes effect at once: Switch. Sent with a form: Checkbox. One of two to five: RadioGroup. One of more, or little room: Select. One of many, where typing is faster than looking: Combobox. Words that make a list below shorter: SearchField, above that list and as wide as it. Two to five short ones that change how something is shown, such as list or board: ToggleGroup, with `multiple` for the buttons of a toolbar. A number that only has to be about right, such as a price range: Slider. An exact amount: NumberField. A phone number: PhoneField. Other digits that are not an amount, such as a postcode: Input. How good something was: Rating. One text that is changed where it stands, such as the name of a project: InlineEdit. Several values that belong together stay a form. A code that was sent: CodeField, with `variant="cipher"` where a vault or a wallet is opened. A day, or a start and an end: DatePicker, one field with `range` for both. A time of day: TimePicker, beside the DatePicker if both are needed. A password: PasswordField, with `strength` only where a new one is made up. Files: FileUpload. Any color: ColorPicker, with `variant="detailed"` only where people work with colors, but one of a few fixed ones is a RadioGroup. A text in which people are mentioned: MentionField, every other long text: Textarea. A signature: Signature, with a way beside it for those who cannot draw. Not a value but a section to look at: Tabs.
+- **What opens.** Actions: Menu. One action that most people want, with other ways to do the same: SplitButton. The same actions on a right click, always besides a button that opens them: ContextMenu. A small task while the page stays usable: Popover. A decision or a short form: Dialog. Filters, details or a longer form that belong to what is on the page: Drawer. A few words about a button: Tooltip. Who or what is behind a link, to look at only: HoverCard. It never opens on touch, so nothing may be found only there. Details that most people skip, in place: Accordion. Everything the app can do, from the keyboard: one Command in the header.
+- **Finding the way.** Between the pages of an app: Sidebar. Between the pages of a public site: Header. Never both on one screen, and no third row of links. Where a page lies in something deeper: Breadcrumb. Sections of one page: Tabs. Things that lie inside each other over several levels, such as files or categories: Tree. Two levels of links are a Sidebar. A task in a fixed order, such as an order or a set-up: Stepper, with Back and Continue below it. In Sidebar and Header, one link is active: this page. A Sidebar needs a `SidebarToggle` in the head of the page as well, or it cannot be opened on a phone.
+- **Talking to an assistant.** One column of `max-w-2xl`. What the person said is a quiet patch at the end of the line, an Answer lies on the page without a bubble, and its Thinking stands above it and stays there. `gap-8` between the turns. Prompt, `sticky bottom-4` under the conversation and as wide as it. Text for a person, such as a comment or a note: Textarea.
+- **Motion.** One spring for movement and size. No other easing or bounce for them. Only Progress, Answer and Thinking move by their own rules, a flowing bar, words that settle in and stones that go round each other, because they show work that goes on by itself. Colors and opacity fade with a plain ease. Nothing jumps from one state to the next, nothing slows to a stop and starts again, and nothing moves because the page is scrolled. A color changes in place and all at once, it does not run across. Respect `prefers-reduced-motion`.
+- **Icons.** From `@/components/mystic/icons`, 18px, in the color of the text. They play once by themselves in buttons, links, tabs and rows, so no `group-hover` on them. Anything else plays them with `data-icon-trigger`. One set on a screen, and none that loops.
+- **Loading.** Whatever gets its size from the layout keeps it while loading. No control changes its height with its state, and nothing around it moves.
+- **Edges.** Hairlines stay faint. No strong borders, no glow. Nothing throws a shadow, not on hover and not when it opens over the page: no `shadow-md`, no `drop-shadow`. Only the faint inner shadows that the utilities draw.
+- **Focus.** A 2px line in `--mystic-ring`, 2px away from the control. `mystic-field` and `mystic-plate` with `data-pressable` have it built in. Everything else needs `outline-0 outline-offset-2 outline-(--mystic-ring) focus-visible:outline-2`. Do not fade the color. It is a neutral gray in both themes, above 3:1 contrast.
+- **Opening.** What opens grows out of the control that opened it and goes back into it. If the control stays in view, it comes out from behind it and never covers its label. The rest of the page keeps its place. A drawer comes from an edge of the window instead, and leaves to that edge. Only a dialog or a drawer may let the whole page step back a little, through `mystic-page`.
+- **Scrolling.** What scrolls up and down inside a surface shows that it does. Put `<ScrollBar />` from `ui/list.tsx` right after the part that scrolls, in the same `relative` box, and give that part `[scrollbar-width:none]`. It is only there when something is hidden. For a menu that stays on the page, pass `quiet`: then it comes with the pointer. Select, Combobox, Menu, Popover, Command, Drawer and Sidebar have it already. For a part of your own there is ScrollArea, which also dissolves the ends.
+- **A list.** Rows with one thing to say each: plain rows in a Card. Rows that are compared, sorted or chosen by columns: Table. More than about twenty: pages of ten to twenty with Pagination below, and `minRows` on the table. Numbers are aligned to the end. Rows that people put in order themselves: SortableList.
+- **Several at once.** What can be done with the chosen rows of a Table: its `actions`. With chosen cards, files or pictures: ActionBar, right after the list. With one row: a Menu on that row.
+- **Sharing the room.** A list and what is chosen in it, side by side, where people move the border often: Splitter. A menu beside the page: Sidebar.
+- **More than fits.** A few large things of the same kind, where nobody has to see all of them: Carousel. Small ones in a row: ScrollArea with `orientation="horizontal"`. What everybody has to see: a grid, never a Carousel.
+- **Numbers that change** while someone looks at them, such as a total or how many are online: LiveNumber. It stands there from the start and never counts up. In a sentence too, where it pushes the words.
+- **Code, links and keys.** Code to read: CodeBlock. When it shows how code changes step by step, keep one CodeBlock and change its `code`. A link or an id that people take along: the text itself with a CopyButton beside it, not a field that cannot be edited.
+- **Lines and keys.** Space sets parts apart first, a Separator only where they are close together or look alike. A shortcut is written with Kbd and `mod`, never as "Ctrl" or "⌘" in the text, and only if the keys do something.
+- **State in one or two words.** A Badge at the end of the row, before a button if there is one. The words say it and the color only helps, so never a dot or a color without words. Most badges are neutral.
+- **How long it takes.** Under a second: nothing. A few seconds: the button shows it. Longer, with a known end: Progress. Longer without one: Progress with `value={null}` and a message that says what is happening. Its `shape` follows the task: `"upload"` for what the person sends up, `"stones"` for the files of a list, the line for everything else.
+- **Content on its way.** Skeleton in the size of what comes, one `SkeletonGroup` for a whole area. For a list that is already there and only changes: `loading` on the Table, which keeps the rows. Never a spinner in the middle of a page.
+- **Telling the result.** In the button, if the person is still looking at it. In a toast, if the thing they pressed is gone or the news comes later. Next to the field, if they have to change something there. In an Alert above the content, if it is about the whole form or page and stays true for a while. In a Banner above the header, if it is the same news for everybody on every page.
+- **Focus after a removal.** If the button that was pressed disappears with its row, move the focus to the same button of the next row, after the last row to the one before it, and to the heading or the add button if no row is left. A heading takes focus with `tabIndex={-1}` and `outline-none`. The same goes for a row that a filter hides.
+- **Nothing to show.** In a Table, its `empty`. Anywhere else an EmptyState in place of the list, in the same Card and as high as the list was, or the page jumps. Its title says what is missing, "No projects yet", and its description how to go on. Where the first one is made, that button is primary. Where a search found nothing, the title names what was typed, and a secondary button clears it. One icon at most, never a drawing.
+- **Undo or ask.** If it can be undone, do it at once and offer Undo in a toast. If it cannot, ask first with a dialog.
+- **Overlays.** They render at the end of the page, outside a scoped `data-surface` or `.dark`. Copy both, and a scoped `data-density`, to the overlay. Mystic components do this themselves.
+- **Resetting a form.** A `type="reset"` button, and React itself after `<form action={…}>`, put every control back to its `defaultValue` or `defaultChecked`. A control whose `value` you hold keeps it, so reset your state there. `onValueChange` is not called.
+- **While saving.** The button that saves shows it with `status="loading"`. Disable a neighbour only if pressing it would do harm. A Cancel that really stops the save stays active.
+- **One primary button per form, card or dialog.** Everything next to it is secondary or ghost. If a page has several, only the one people come for is primary: on a page of settings "Save", and "Invite" beside its title is secondary. In a Dialog or a Drawer it starts again. A page that is only looked through, such as a list, has no primary button.
+- **Labels say what happens.** "Send invite", not "Submit". On success: what is now true, "Invite sent".
+
+## Before you say it is done
+
+Open the page and look at it. Reading the code does not show these:
+
+1. **In the middle.** What stands in a box is as far from its top as from its bottom. Boxes beside each other are the ones that go wrong.
+2. **Nothing left over.** No empty strip at the bottom of a box or on one side of a window, nothing cut off hard, no sideways scrolling of the page.
+3. **Every state.** Empty, filled, loading, success, error and disabled. No box changes its height between them, and nothing around it moves.
+4. **Both surfaces, both themes, three densities**, unless the project has settled on one.
+5. **A phone, 390px wide.** Everything that is pressed takes a press on 44px, and what opens fits on the screen.
+6. **The keyboard.** Tab reaches everything, the focus is visible and neutral, Esc closes, and the focus goes back to where it came from.
+7. **Reduced motion.** Everything still works, and nothing moves.
+8. **The rules that are broken most:** no shadow thrown, no glow, no blue on what is picked or in focus, no red fill on an error, no gray hover on a light plate, one primary button.

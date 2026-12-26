@@ -1,0 +1,22 @@
+name: Something is wrong
+description: A component does not do or look as it should
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      placeholder: Select
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what should happen
+      description: A few lines of code or a short recording help the most.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Browser and device
+      placeholder: Safari 26 on an iPhone

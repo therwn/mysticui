@@ -1,0 +1,30 @@
+{
+  "name": "mysticui",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://mysticui.com",
+  "repository": "github:therwn/mysticui",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "shadcn build --output r"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "marked": "^18.4.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "shadcn": "^4.24.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "6.0"
+  }
+}

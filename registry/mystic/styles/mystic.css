@@ -1,0 +1,1792 @@
+/* Mystic UI
+ *
+ * Two surfaces share one set of components:
+ *   deep     the base. Surfaces are carved in or raised with faint hairlines and inner shadows.
+ *   layered  the same plates, each resting in a thin tray. State color goes to the tray, the plate stays clean.
+ * Neither throws a shadow.
+ *
+ * Pick one with data-surface on <html>, or on any element to scope it. For a dark part of a light page,
+ * put the dark class on that same element.
+ * Components never check the surface. They only read the tokens below.
+ *
+ * Three sizes: data-density="compact", "medium" or "spacious", also on <html> or on any element. A control gets 4px
+ * lower or higher, and its corners, its padding and the space around it follow. The text keeps its size.
+ *
+ * Icons move when what they are in is pointed at. data-icons="static" on <html>, or on any element, keeps them still.
+ */
+
+@layer base {
+  /* Marks that are drawn and arrows that turn over multiply their time by this */
+  [data-icons="static"] {
+    --mystic-icons: 0;
+  }
+
+  [data-icons="animate"] {
+    --mystic-icons: 1;
+  }
+
+  /* The plate itself. A button that lies on another plate, as in a dialog or a toast, uses these
+     on both surfaces: a tray belongs to the outermost plate only, so state colors the plate */
+  :root,
+  [data-surface],
+  .mystic-inlay {
+    --mystic-fill: light-dark(#fff, rgb(255 255 255 / 0.085));
+    /* In the light theme a white plate stays white under the pointer, and its hairline gets firmer: any gray
+       would be darker than the card it lies on, and look switched off. In the dark theme it gets lighter */
+    --mystic-fill-hover: light-dark(#fff, rgb(255 255 255 / 0.125));
+    --mystic-edge-hover: light-dark(
+      rgb(20 22 30 / 0.14),
+      rgb(255 255 255 / 0.07)
+    );
+    --mystic-press-lo: transparent;
+
+    /* Tray: only the layered surface has one */
+    --mystic-tray: transparent;
+    --mystic-tray-line: transparent;
+    --mystic-tray-gap: 0px;
+    --mystic-tray-gap-hover: 0px;
+    --mystic-tray-gap-press: 0px;
+    --mystic-tray-focus: transparent;
+
+    --mystic-success-fill: light-dark(
+      oklch(0.965 0.026 160),
+      rgb(95 211 162 / 0.15)
+    );
+    --mystic-success-edge: light-dark(
+      color-mix(in srgb, oklch(0.5 0.13 155) 13%, transparent),
+      rgb(255 255 255 / 0.05)
+    );
+    --mystic-success-lo: light-dark(
+      color-mix(in srgb, oklch(0.5 0.13 155) 6%, transparent),
+      rgb(0 0 0 / 0.34)
+    );
+    --mystic-success-tray: transparent;
+    --mystic-success-line: transparent;
+    --mystic-success-ink: var(--mystic-success);
+
+    /* An error stays until it is fixed, so it never fills anything. One soft line around, and the icon and
+       the message carry the red */
+    --mystic-error-fill: var(--mystic-fill);
+    --mystic-error-edge: light-dark(oklch(0.86 0.062 20), oklch(0.44 0.07 22));
+    --mystic-error-lo: var(--mystic-lo);
+    --mystic-error-tray: transparent;
+    --mystic-error-line: transparent;
+    --mystic-error-ink: var(--mystic-error);
+
+    /* Danger: an action that destroys something, not a state */
+    --mystic-danger-fill: light-dark(
+      oklch(0.965 0.017 20),
+      rgb(255 138 126 / 0.13)
+    );
+    --mystic-danger-fill-hover: light-dark(
+      oklch(0.945 0.036 20),
+      rgb(255 138 126 / 0.2)
+    );
+    --mystic-danger-edge: light-dark(
+      color-mix(in srgb, oklch(0.53 0.2 27) 13%, transparent),
+      rgb(255 255 255 / 0.05)
+    );
+    --mystic-danger-lo: light-dark(
+      color-mix(in srgb, oklch(0.53 0.2 27) 6%, transparent),
+      rgb(0 0 0 / 0.34)
+    );
+  }
+
+  /* Every scope defines all of them again, layered too: build tools settle light-dark() where a
+     variable is defined, so a dark part of a light page would inherit the light ink */
+  :root,
+  [data-surface] {
+    /* Ground and text */
+    --mystic-canvas: light-dark(#f2f2f4, #121214);
+    --mystic-card: light-dark(#f9f9fa, #1a1a1d);
+    --mystic-ink: light-dark(#141518, #f5f5f7);
+    --mystic-mute: light-dark(#61636b, #a3a4ab);
+    --mystic-accent: light-dark(#2f66c8, #8db4f7);
+    /* Focus has no color of its own either: dark in the light theme, light in the dark one */
+    --mystic-ring: light-dark(oklch(0.6 0.008 275), oklch(0.62 0.008 275));
+
+    /* Plate: light falls from above, so the top edge is lit and the bottom is shaded */
+    --mystic-ghost-hover: light-dark(
+      rgb(20 22 30 / 0.045),
+      rgb(255 255 255 / 0.125)
+    );
+    --mystic-edge: light-dark(rgb(20 22 30 / 0.055), rgb(255 255 255 / 0.05));
+    --mystic-hi: light-dark(#fff, rgb(255 255 255 / 0.09));
+    --mystic-lo: light-dark(rgb(20 22 30 / 0.035), rgb(0 0 0 / 0.34));
+    --mystic-rim: light-dark(#fff, rgb(255 255 255 / 0.055));
+
+    /* Press: the plate sinks */
+    --mystic-press: light-dark(rgb(20 22 30 / 0.055), rgb(0 0 0 / 0.55));
+    --mystic-press-scale: 0.97;
+
+    /* Well: carved into the ground */
+    --mystic-well: light-dark(#eeeef1, #0c0c0e);
+    --mystic-well-edge: light-dark(
+      rgb(20 22 30 / 0.04),
+      rgb(255 255 255 / 0.035)
+    );
+    --mystic-well-shade: light-dark(rgb(20 22 30 / 0.055), rgb(0 0 0 / 0.55));
+    --mystic-well-error: light-dark(#fbfbfc, #0c0c0e);
+    --mystic-well-edge-error: light-dark(
+      oklch(0.86 0.062 20),
+      oklch(0.4 0.066 22)
+    );
+    /* While something is held over it, ready to fall in */
+    --mystic-well-near: light-dark(#fbfbfc, #202023);
+
+    /* Field: on deep it is carved in, and focus shows on its edge */
+    --mystic-field: var(--mystic-well);
+    /* Under the pointer it is already on its way to the focus color */
+    --mystic-field-hover: light-dark(#f1f1f3, #111113);
+    --mystic-field-focus: light-dark(#f1f1f3, #0a0a0c);
+    /* In the light theme a red line around a gray ground looks dirty, so the ground clears up */
+    --mystic-field-error: light-dark(#fff, #0c0c0e);
+    --mystic-field-edge: var(--mystic-well-edge);
+    --mystic-field-edge-focus: light-dark(
+      rgb(20 22 30 / 0.3),
+      rgb(255 255 255 / 0.28)
+    );
+    --mystic-field-edge-keyboard: light-dark(
+      rgb(20 22 30 / 0.06),
+      rgb(255 255 255 / 0.07)
+    );
+    --mystic-field-edge-error: light-dark(
+      oklch(0.86 0.062 20),
+      oklch(0.4 0.066 22)
+    );
+    --mystic-field-top: 0 2px 5px var(--mystic-well-shade);
+    --mystic-field-top-focus: 0 3px 9px var(--mystic-well-shade);
+    --mystic-field-top-error: 0 2px 5px
+      light-dark(rgb(20 22 30 / 0.02), rgb(0 0 0 / 0.55));
+    --mystic-field-lo: transparent;
+    --mystic-focus-tray: transparent;
+    --mystic-focus-line: transparent;
+    --mystic-accent-tray: transparent;
+    /* The same around something that is only read, and not in use */
+    --mystic-accent-soft-line: transparent;
+    --mystic-warning-tray: transparent;
+    --mystic-warning-line: transparent;
+
+    /* Mark: the small control of a checkbox or a radio. A little field, but it has to be found on its own,
+       without words inside it, so it stands out a bit more */
+    --mystic-mark: light-dark(#e5e5ea, #0c0c0e);
+    --mystic-mark-hover: light-dark(#eeeef2, #101012);
+    --mystic-mark-edge: light-dark(
+      rgb(20 22 30 / 0.06),
+      rgb(255 255 255 / 0.08)
+    );
+    --mystic-mark-edge-error: light-dark(
+      oklch(0.78 0.1 21),
+      oklch(0.5 0.09 22)
+    );
+    --mystic-mark-top: 0 1px 3px var(--mystic-well-shade);
+    --mystic-mark-gap: 0px;
+    --mystic-mark-gap-hover: 0px;
+
+    /* What slides in a well: the chosen tab, the thumb of a switch, the thumb of a slider */
+    --mystic-knob: light-dark(#fff, #323236);
+    --mystic-track: light-dark(#e2e2e7, #0c0c0e);
+    /* What is still ahead, drawn as dots. They have no edge as the track has, so in the dark they are light */
+    --mystic-ahead: light-dark(#dcdce2, #36363b);
+    --mystic-thumb: light-dark(#fff, #7b7c84);
+    --mystic-thumb-on: light-dark(#fff, #1d1d20);
+    --mystic-grip: light-dark(#fff, #3a3a3f);
+    --mystic-grip-edge: light-dark(
+      rgb(20 22 30 / 0.09),
+      rgb(255 255 255 / 0.12)
+    );
+
+    /* Below a name in a text */
+    --mystic-mention: light-dark(
+      rgb(20 22 30 / 0.075),
+      rgb(255 255 255 / 0.115)
+    );
+
+    /* Around a color that can be chosen, and what lies below one that is see-through */
+    --mystic-swatch-edge: light-dark(
+      rgb(20 22 30 / 0.12),
+      rgb(255 255 255 / 0.16)
+    );
+    --mystic-squares: repeating-conic-gradient(#d4d4d8 0 25%, #fff 0 50%) 0 0 /
+      0.5rem 0.5rem;
+
+    /* Badge: a few words that are only read, so it lies flat. See-through, to fit on any ground */
+    --mystic-badge: light-dark(rgb(20 22 30 / 0.05), rgb(255 255 255 / 0.085));
+    --mystic-badge-edge: light-dark(
+      rgb(20 22 30 / 0.03),
+      rgb(255 255 255 / 0.035)
+    );
+    --mystic-badge-accent: light-dark(
+      oklch(0.955 0.022 262),
+      rgb(141 180 247 / 0.14)
+    );
+    --mystic-badge-accent-edge: light-dark(
+      color-mix(in srgb, oklch(0.5 0.13 262) 6%, transparent),
+      rgb(255 255 255 / 0.035)
+    );
+    --mystic-badge-success: light-dark(
+      oklch(0.96 0.03 160),
+      rgb(95 211 162 / 0.14)
+    );
+    --mystic-badge-success-edge: light-dark(
+      color-mix(in srgb, oklch(0.5 0.13 155) 6%, transparent),
+      rgb(255 255 255 / 0.035)
+    );
+    --mystic-badge-warning: light-dark(
+      oklch(0.96 0.04 85),
+      rgb(233 187 116 / 0.14)
+    );
+    --mystic-badge-warning-edge: light-dark(
+      color-mix(in srgb, oklch(0.52 0.11 70) 7%, transparent),
+      rgb(255 255 255 / 0.035)
+    );
+    --mystic-badge-error: light-dark(
+      oklch(0.96 0.02 20),
+      rgb(255 138 126 / 0.13)
+    );
+    --mystic-badge-error-edge: light-dark(
+      color-mix(in srgb, oklch(0.53 0.2 27) 6%, transparent),
+      rgb(255 255 255 / 0.035)
+    );
+
+    /* Avatar: where there is no picture */
+    --mystic-avatar: light-dark(#e3e3e8, #36363a);
+
+    /* Sheet: lies above the page. Nothing in Mystic throws a shadow, so its hairline is firmer than that of a plate */
+    --mystic-sheet: light-dark(#fff, #28282b);
+    --mystic-sheet-edge: light-dark(
+      rgb(20 22 30 / 0.12),
+      rgb(255 255 255 / 0.1)
+    );
+    --mystic-sheet-top: 0 1px 1px var(--mystic-hi);
+    /* The same edge when the sheet has grown out of a field */
+    --mystic-list-edge: var(--mystic-sheet-edge);
+    --mystic-list-top: var(--mystic-sheet-top);
+    /* The bar beside what scrolls, and the handle between two parts, at rest and under the pointer */
+    --mystic-bar: light-dark(rgb(20 22 30 / 0.22), rgb(255 255 255 / 0.24));
+    --mystic-bar-held: light-dark(
+      rgb(20 22 30 / 0.42),
+      rgb(255 255 255 / 0.44)
+    );
+    /* The sign that a drawer can be pulled */
+    --mystic-grabber: light-dark(rgb(20 22 30 / 0.16), rgb(255 255 255 / 0.2));
+
+    /* Tip: a few words about a button. Dark in both themes, so it is never taken for a sheet */
+    --mystic-tip: light-dark(#26272c, #3a3a3e);
+    --mystic-tip-ink: #f5f5f7;
+    --mystic-tip-edge: light-dark(transparent, rgb(255 255 255 / 0.06));
+
+    /* What dims the page behind a dialog */
+    --mystic-backdrop: light-dark(rgb(20 22 30 / 0.28), rgb(0 0 0 / 0.55));
+    --mystic-canvas-dimmed: light-dark(
+      color-mix(in srgb, var(--mystic-canvas) 72%, rgb(20 22 30)),
+      color-mix(in srgb, var(--mystic-canvas) 45%, #000)
+    );
+
+    /* The row that a key press or click would pick */
+    --mystic-highlight: light-dark(
+      rgb(24 26 34 / 0.06),
+      rgb(255 255 255 / 0.09)
+    );
+    --mystic-highlight-edge: light-dark(
+      rgb(20 22 30 / 0.03),
+      rgb(255 255 255 / 0.03)
+    );
+    --mystic-highlight-shade: light-dark(
+      rgb(20 22 30 / 0.045),
+      rgb(0 0 0 / 0.3)
+    );
+
+    /* Picked: rows of a table and days of a calendar that belong together. No color of its own: a breath of the
+       ink in the light theme, a breath of light in the dark one. See-through, to fit on a card and on a sheet */
+    --mystic-picked: light-dark(rgb(20 22 30 / 0.04), rgb(255 255 255 / 0.07));
+
+    /* Tree: the line below an open folder, and below the one that what is chosen lies in */
+    --mystic-guide: light-dark(rgb(20 22 30 / 0.09), rgb(255 255 255 / 0.1));
+    --mystic-guide-picked: light-dark(
+      rgb(20 22 30 / 0.3),
+      rgb(255 255 255 / 0.32)
+    );
+
+    /* Skeleton: stands where something is still on its way, and the light that passes over it */
+    --mystic-bone: light-dark(rgb(20 22 30 / 0.07), rgb(255 255 255 / 0.065));
+    --mystic-bone-light: light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.09));
+
+    /* Code. Quiet colors: names and words lead, signs step back */
+    --mystic-code-word: light-dark(#7c4d96, #c8a9e4);
+    --mystic-code-name: light-dark(#2f6390, #95bfe6);
+    --mystic-code-prop: light-dark(#80591c, #dcc08f);
+    --mystic-code-text: light-dark(#2c6e50, #93cfb1);
+
+    /* Success */
+    --mystic-success: light-dark(oklch(0.5 0.13 155), #5fd3a2);
+
+    /* Warning: only for a Badge. A field or a button is right or wrong */
+    --mystic-warning: light-dark(oklch(0.5 0.105 68), #e9bb74);
+
+    /* Error */
+    --mystic-error: light-dark(oklch(0.53 0.2 27), #ff8a7e);
+
+    /* Danger: an action that destroys something, not a state */
+    --mystic-danger-ink: light-dark(oklch(0.53 0.2 27), #ff9f95);
+
+    /* Space between two neighbouring controls. The tray takes 4px, so layered opens up by the same amount */
+    --mystic-space: 0.75rem;
+  }
+
+  :root,
+  [data-surface],
+  [data-density] {
+    --mystic-gap: calc(var(--mystic-space) + var(--mystic-step));
+  }
+
+  [data-surface="layered"] {
+    --mystic-canvas: light-dark(#f7f7f8, #121214);
+    --mystic-card: light-dark(#fcfcfd, #1a1a1d);
+
+    --mystic-fill: light-dark(#fff, #2a2a2d);
+    --mystic-fill-hover: light-dark(#fff, #313135);
+    /* Here the tray opens up instead */
+    --mystic-edge-hover: var(--mystic-edge);
+    --mystic-ghost-hover: light-dark(
+      rgb(20 22 30 / 0.05),
+      rgb(255 255 255 / 0.07)
+    );
+    --mystic-edge: light-dark(rgb(20 22 30 / 0.05), rgb(255 255 255 / 0.055));
+    --mystic-lo: light-dark(rgb(20 22 30 / 0.025), rgb(0 0 0 / 0.3));
+    --mystic-rim: transparent;
+
+    /* Unset on purpose: the plate keeps its own shade while it settles into the tray */
+    --mystic-press-lo: initial;
+    --mystic-press-scale: 0.98;
+
+    --mystic-well: light-dark(#f2f2f4, #131315);
+    --mystic-well-edge: light-dark(#e7e7ea, #29292d);
+    --mystic-well-error: light-dark(#fff, #131315);
+    --mystic-well-edge-error: var(--mystic-error-line);
+    --mystic-well-shade: transparent;
+
+    --mystic-tray: light-dark(#f2f2f4, #131315);
+    --mystic-tray-line: light-dark(#e7e7ea, #29292d);
+    --mystic-tray-gap: 3px;
+    --mystic-tray-gap-hover: 4px;
+    --mystic-tray-gap-press: 2px;
+    --mystic-tray-focus: light-dark(#fff, #0b0b0c);
+
+    /* Field: a plate in its tray. Focus and state only color the tray */
+    --mystic-field: var(--mystic-fill);
+    --mystic-field-hover: var(--mystic-fill-hover);
+    --mystic-field-focus: var(--mystic-fill);
+    --mystic-field-error: var(--mystic-fill);
+    --mystic-field-edge: light-dark(
+      rgb(20 22 30 / 0.045),
+      rgb(255 255 255 / 0.04)
+    );
+    --mystic-field-edge-focus: var(--mystic-field-edge);
+    --mystic-field-edge-keyboard: var(--mystic-field-edge);
+    --mystic-field-edge-error: var(--mystic-field-edge);
+    --mystic-field-top: 0 1px 1px light-dark(#fff, rgb(255 255 255 / 0.045));
+    --mystic-field-top-focus: var(--mystic-field-top);
+    --mystic-field-top-error: var(--mystic-field-top);
+    --mystic-field-lo: var(--mystic-lo);
+    --mystic-focus-tray: light-dark(#fff, #0b0b0c);
+    --mystic-focus-line: light-dark(
+      rgb(20 22 30 / 0.3),
+      rgb(255 255 255 / 0.28)
+    );
+    --mystic-accent-tray: light-dark(
+      oklch(0.945 0.022 262),
+      oklch(0.3 0.035 262)
+    );
+    --mystic-accent-soft-line: light-dark(
+      oklch(0.89 0.036 262),
+      oklch(0.36 0.042 262)
+    );
+    --mystic-warning-tray: light-dark(
+      oklch(0.945 0.05 85),
+      oklch(0.33 0.04 75)
+    );
+    --mystic-warning-line: light-dark(
+      oklch(0.9 0.066 85),
+      oklch(0.375 0.046 75)
+    );
+
+    --mystic-mark: var(--mystic-fill);
+    --mystic-mark-hover: var(--mystic-fill-hover);
+    --mystic-mark-edge: light-dark(
+      rgb(20 22 30 / 0.09),
+      rgb(255 255 255 / 0.07)
+    );
+    --mystic-mark-edge-error: var(--mystic-mark-edge);
+    --mystic-mark-top: var(--mystic-field-top);
+    --mystic-mark-gap: 2px;
+    --mystic-mark-gap-hover: 3px;
+    --mystic-track: light-dark(#e6e6ea, #131315);
+    --mystic-ahead: light-dark(#dfdfe4, #3a3a40);
+
+    /* A badge is a tray without a plate */
+    --mystic-badge: var(--mystic-tray);
+    --mystic-badge-edge: var(--mystic-tray-line);
+    --mystic-badge-accent: var(--mystic-accent-tray);
+    --mystic-badge-accent-edge: var(--mystic-accent-soft-line);
+    --mystic-badge-success: var(--mystic-success-tray);
+    --mystic-badge-success-edge: var(--mystic-success-line);
+    --mystic-badge-warning: var(--mystic-warning-tray);
+    --mystic-badge-warning-edge: var(--mystic-warning-line);
+    --mystic-badge-error: var(--mystic-error-tray);
+    --mystic-badge-error-edge: var(--mystic-error-line);
+
+    --mystic-sheet: var(--mystic-fill);
+    --mystic-list-edge: var(--mystic-field-edge);
+    --mystic-list-top: var(--mystic-field-top);
+
+    --mystic-success-fill: var(--mystic-fill);
+    --mystic-success-ink: var(--mystic-ink);
+    --mystic-success-edge: var(--mystic-edge);
+    --mystic-success-lo: var(--mystic-lo);
+    --mystic-success-tray: light-dark(
+      oklch(0.935 0.038 160),
+      oklch(0.33 0.034 165)
+    );
+    --mystic-success-line: light-dark(
+      oklch(0.9 0.05 160),
+      oklch(0.375 0.038 165)
+    );
+
+    --mystic-error-fill: var(--mystic-fill);
+    --mystic-error-ink: var(--mystic-ink);
+    --mystic-error-edge: var(--mystic-edge);
+    --mystic-error-lo: var(--mystic-lo);
+    --mystic-error-tray: light-dark(oklch(0.93 0.032 20), oklch(0.33 0.05 22));
+    --mystic-error-line: light-dark(
+      oklch(0.895 0.045 20),
+      oklch(0.375 0.056 22)
+    );
+
+    --mystic-danger-fill: var(--mystic-fill);
+    --mystic-danger-fill-hover: var(--mystic-fill-hover);
+    --mystic-danger-edge: var(--mystic-edge);
+
+    --mystic-space: 1rem;
+  }
+
+  /* One step makes everything denser or roomier. A height takes the whole step, a side or a corner half of it.
+     Every scope counts all of them again: calc() is settled where a variable is defined */
+  :root,
+  [data-density] {
+    --mystic-step: 0rem;
+    --mystic-half: calc(var(--mystic-step) / 2);
+
+    --mystic-height-small: calc(2rem + var(--mystic-step));
+    --mystic-height-button: calc(2.5rem + var(--mystic-step));
+    --mystic-height-control: calc(3rem + var(--mystic-step));
+
+    /* Beside the text of a control, of a small one or a row, and above and below a row */
+    --mystic-pad: calc(1rem + var(--mystic-half));
+    --mystic-pad-small: calc(0.75rem + var(--mystic-half));
+    --mystic-pad-row: calc(0.5rem + var(--mystic-half));
+
+    /* Corners: half the height of the control minus 4px. Outer corner = inner corner + the space between.
+       No corner-shape: Chrome draws those curves with rough edges */
+    --mystic-radius-small: calc(0.75rem + var(--mystic-half));
+    --mystic-radius-button: calc(1rem + var(--mystic-half));
+    --mystic-radius-control: calc(1.25rem + var(--mystic-half));
+    --mystic-radius-toast: calc(1.5rem + var(--mystic-step));
+    --mystic-radius-card: calc(1.75rem + var(--mystic-step));
+  }
+
+  [data-density="compact"] {
+    --mystic-step: -0.25rem;
+  }
+
+  [data-density="spacious"] {
+    --mystic-step: 0.25rem;
+  }
+
+  :root {
+    /* A checkbox, a badge and other marks are as large as the text beside them, on every density */
+    --mystic-radius-key: 0.375rem;
+
+    /* One spring for everything: 0.5s with a 0.15 bounce. Overshoot stays under 2px */
+    --mystic-ease: linear(
+      0,
+      0.015,
+      0.0541,
+      0.1097,
+      0.1759,
+      0.2479,
+      0.3222,
+      0.396,
+      0.4674,
+      0.5349,
+      0.5977,
+      0.6552,
+      0.7072,
+      0.7537,
+      0.7949,
+      0.8309,
+      0.8621,
+      0.889,
+      0.9118,
+      0.9311,
+      0.9472,
+      0.9605,
+      0.9714,
+      0.9802,
+      0.9872,
+      0.9927,
+      0.997,
+      1.0002,
+      1.0025,
+      1.0042,
+      1.0053,
+      1.0059,
+      1.0062,
+      1.0063,
+      1.0061,
+      1.0059,
+      1.0055,
+      1.0051,
+      1.0046,
+      1.0041,
+      1
+    );
+    --mystic-duration: 580ms;
+    --mystic-duration-fast: 406ms;
+
+    color-scheme: light;
+  }
+
+  /* While a dialog or a drawer is open, the page does not scroll and its scrollbar leaves an empty strip.
+     Nothing can cover that strip, it shows the root. So the root dims along with the backdrop */
+  :root {
+    background-color: var(--mystic-canvas);
+
+    &:has([data-slot="dialog"], [data-slot="drawer"]) {
+      transition: background-color 0.35s ease;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    &:has([data-slot="dialog"][data-open], [data-slot="drawer"][data-open]) {
+      background-color: var(--mystic-canvas-dimmed);
+    }
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  .light {
+    color-scheme: light;
+  }
+}
+
+@theme inline {
+  --color-mystic-canvas: var(--mystic-canvas);
+  --color-mystic-card: var(--mystic-card);
+  --color-mystic-ink: var(--mystic-ink);
+  --color-mystic-mute: var(--mystic-mute);
+  --color-mystic-accent: var(--mystic-accent);
+  --color-mystic-success: var(--mystic-success);
+  --color-mystic-warning: var(--mystic-warning);
+  --color-mystic-error: var(--mystic-error);
+  --radius-mystic-key: var(--mystic-radius-key);
+  --radius-mystic-small: var(--mystic-radius-small);
+  --radius-mystic-button: var(--mystic-radius-button);
+  --radius-mystic-control: var(--mystic-radius-control);
+  --radius-mystic-toast: var(--mystic-radius-toast);
+  --radius-mystic-card: var(--mystic-radius-card);
+  --ease-mystic: var(--mystic-ease);
+}
+
+/* The raised surface. Add data-tone or data-status to color it, data-pressable to make it react */
+@utility mystic-plate {
+  --plate: var(--mystic-fill);
+  --plate-hover: var(--mystic-fill-hover);
+  --plate-ink: var(--mystic-ink);
+  --plate-edge: var(--mystic-edge);
+  --plate-hi: var(--mystic-hi);
+  --plate-lo: var(--mystic-lo);
+  --plate-press: var(--mystic-press);
+  --plate-edge-hover: var(--mystic-edge-hover);
+  --tray: var(--mystic-tray);
+  --tray-hover: var(--mystic-tray);
+  --tray-line: var(--mystic-tray-line);
+  --tray-line-hover: var(--mystic-tray-line);
+  --tray-gap: var(--mystic-tray-gap);
+
+  background-color: var(--plate);
+  color: var(--plate-ink);
+  box-shadow:
+    inset 0 0 0 1px var(--plate-edge),
+    inset 0 1px 1px var(--plate-hi),
+    inset 0 -12px 16px -14px var(--plate-lo),
+    0 1px 0 transparent,
+    0 0 0 var(--tray-gap) var(--tray),
+    0 0 0 calc(var(--tray-gap) + 1px) var(--tray-line);
+  transition:
+    scale var(--mystic-duration) var(--mystic-ease),
+    background-color 0.28s ease,
+    color 0.28s ease,
+    opacity 0.25s ease,
+    box-shadow 0.32s ease-out;
+
+  &[data-tone="primary"] {
+    --plate: var(--mystic-ink);
+    --plate-hover: color-mix(
+      in srgb,
+      var(--mystic-ink) 93%,
+      var(--mystic-canvas)
+    );
+    --plate-ink: var(--mystic-canvas);
+    --plate-edge: transparent;
+    --plate-edge-hover: transparent;
+    --plate-hi: light-dark(rgb(255 255 255 / 0.15), #fff);
+    --plate-lo: light-dark(rgb(0 0 0 / 0.38), rgb(20 22 30 / 0.26));
+    --plate-press: light-dark(rgb(0 0 0 / 0.5), rgb(20 22 30 / 0.32));
+  }
+
+  &[data-tone="danger"] {
+    --plate: var(--mystic-danger-fill);
+    --plate-hover: var(--mystic-danger-fill-hover);
+    --plate-ink: var(--mystic-danger-ink);
+    --plate-edge: var(--mystic-danger-edge);
+    --plate-edge-hover: var(--mystic-danger-edge);
+    --plate-lo: var(--mystic-danger-lo);
+    --tray-hover: var(--mystic-error-tray);
+    --tray-line-hover: var(--mystic-error-line);
+  }
+
+  &[data-tone="ghost"] {
+    --plate: transparent;
+    --plate-hover: var(--mystic-ghost-hover);
+    --plate-edge-hover: transparent;
+  }
+
+  /* While loading, a ghost shows its outline, so the spinner has a place to sit */
+  &[data-tone="ghost"]:not([data-status]) {
+    --plate-edge: transparent;
+    --plate-hi: transparent;
+    --plate-lo: transparent;
+    --tray: transparent;
+    --tray-hover: transparent;
+    --tray-line: transparent;
+    --tray-line-hover: transparent;
+  }
+
+  &[data-status="success"] {
+    --plate: var(--mystic-success-fill);
+    --plate-hover: var(--mystic-success-fill);
+    --plate-ink: var(--mystic-success-ink);
+    --plate-edge: var(--mystic-success-edge);
+    --plate-edge-hover: var(--mystic-success-edge);
+    --plate-hi: var(--mystic-hi);
+    --plate-lo: var(--mystic-success-lo);
+    --plate-press: var(--mystic-press);
+    --tray: var(--mystic-success-tray);
+    --tray-hover: var(--mystic-success-tray);
+    --tray-line: var(--mystic-success-line);
+    --tray-line-hover: var(--mystic-success-line);
+  }
+
+  &[data-status="error"] {
+    --plate: var(--mystic-error-fill);
+    --plate-hover: var(--mystic-error-fill);
+    --plate-ink: var(--mystic-error-ink);
+    --plate-edge: var(--mystic-error-edge);
+    --plate-edge-hover: var(--mystic-error-edge);
+    --plate-hi: var(--mystic-hi);
+    --plate-lo: var(--mystic-error-lo);
+    --plate-press: var(--mystic-press);
+    --tray: var(--mystic-error-tray);
+    --tray-hover: var(--mystic-error-tray);
+    --tray-line: var(--mystic-error-line);
+    --tray-line-hover: var(--mystic-error-line);
+  }
+
+  @media (hover: hover) {
+    &[data-pressable]:hover:not([data-disabled]) {
+      background-color: var(--plate-hover);
+      --plate-edge: var(--plate-edge-hover);
+      --tray: var(--tray-hover);
+      --tray-line: var(--tray-line-hover);
+      --tray-gap: var(--mystic-tray-gap-hover);
+    }
+  }
+
+  /* While what it has opened is there */
+  &[data-popup-open] {
+    background-color: var(--plate-hover);
+    --plate-edge: var(--plate-edge-hover);
+  }
+
+  &[data-pressable]:active:not([data-disabled]) {
+    --tray-gap: var(--mystic-tray-gap-press);
+    scale: var(--mystic-press-scale);
+    box-shadow:
+      inset 0 0 0 1px var(--plate-edge),
+      inset 0 3px 6px var(--plate-press),
+      inset 0 -12px 16px -14px var(--mystic-press-lo, var(--plate-lo)),
+      0 1px 0 var(--mystic-rim),
+      0 0 0 var(--tray-gap) var(--tray),
+      0 0 0 calc(var(--tray-gap) + 1px) var(--tray-line);
+    transition:
+      scale 0.16s ease-out,
+      background-color 0.16s,
+      box-shadow 0.12s ease-out;
+  }
+
+  /* Focus sits where the tray ends: 2px of space, then a 2px line */
+  &[data-pressable]:focus-visible {
+    outline: 2px solid var(--mystic-ring);
+    outline-offset: 2px;
+  }
+
+  &[data-pressable]:focus-visible:not(
+      [data-tone="ghost"],
+      [data-status="success"],
+      [data-status="error"]
+    ) {
+    --tray-gap: var(--mystic-tray-gap);
+    --tray: var(--mystic-tray-focus);
+    --tray-line: var(--mystic-tray-focus);
+  }
+
+  @media (prefers-contrast: more) {
+    box-shadow: inset 0 0 0 1.5px var(--mystic-mute);
+  }
+
+  @media (forced-colors: active) {
+    border: 1px solid ButtonBorder;
+  }
+}
+
+/* What people type in. Wraps the input. Add data-status to color it, data-disabled when it is off,
+   and data-pointer while focus came from a click: then the edge or tray is enough and there is no ring */
+@utility mystic-field {
+  --field: var(--mystic-field);
+  --field-edge: var(--mystic-field-edge);
+  --field-top: var(--mystic-field-top);
+  --tray: var(--mystic-tray);
+  --tray-line: var(--mystic-tray-line);
+  --tray-gap: var(--mystic-tray-gap);
+
+  background-color: var(--field);
+  color: var(--mystic-ink);
+  box-shadow:
+    inset 0 0 0 1px var(--field-edge),
+    inset var(--field-top),
+    inset 0 -12px 16px -14px var(--mystic-field-lo),
+    0 1px 0 var(--mystic-rim),
+    0 0 0 var(--tray-gap) var(--tray),
+    0 0 0 calc(var(--tray-gap) + 1px) var(--tray-line);
+  transition:
+    background-color 0.28s ease,
+    box-shadow 0.28s ease,
+    opacity 0.25s ease;
+
+  @media (hover: hover) {
+    &:hover:not([data-disabled]) {
+      --field: var(--mystic-field-hover);
+      --tray-gap: var(--mystic-tray-gap-hover);
+    }
+  }
+
+  &:focus-within {
+    --field: var(--mystic-field-focus);
+    --field-edge: var(--mystic-field-edge-focus);
+    --field-top: var(--mystic-field-top-focus);
+    --tray: var(--mystic-focus-tray);
+    --tray-line: var(--mystic-focus-line);
+  }
+
+  /* Success glows for a moment and calms down. The check stays */
+  &[data-status="success"]:not([data-calm]) {
+    --tray: var(--mystic-success-tray);
+    --tray-line: var(--mystic-success-line);
+  }
+
+  /* An error stays until it is fixed */
+  &[data-status="error"][data-status] {
+    --field: var(--mystic-field-error);
+    --field-edge: var(--mystic-field-edge-error);
+    --field-top: var(--mystic-field-top-error);
+    --tray: var(--mystic-error-tray);
+    --tray-line: var(--mystic-error-line);
+  }
+
+  &:has(:focus-visible):not([data-pointer]) {
+    --field-edge: var(--mystic-field-edge-keyboard);
+    outline: 2px solid var(--mystic-ring);
+    outline-offset: 2px;
+  }
+
+  &[data-disabled] {
+    opacity: 0.42;
+  }
+
+  @media (prefers-contrast: more) {
+    box-shadow: inset 0 0 0 1.5px var(--mystic-mute);
+  }
+
+  @media (forced-colors: active) {
+    border: 1px solid ButtonBorder;
+  }
+}
+
+/* A surface that floats above the page: an open list, a dialog, a toast. Add data-status to color its
+   tray, and data-from="field" when it grows out of a field, so its edge starts as the edge of that field */
+@utility mystic-sheet {
+  --sheet-edge: var(--mystic-sheet-edge);
+  --sheet-top: var(--mystic-sheet-top);
+  --tray: var(--mystic-tray);
+  --tray-line: var(--mystic-tray-line);
+
+  background-color: var(--mystic-sheet);
+  color: var(--mystic-ink);
+  box-shadow:
+    inset 0 0 0 1px var(--sheet-edge),
+    inset var(--sheet-top),
+    inset 0 -12px 16px -14px var(--mystic-lo),
+    0 1px 0 transparent,
+    0 0 0 var(--mystic-tray-gap) var(--tray),
+    0 0 0 calc(var(--mystic-tray-gap) + 1px) var(--tray-line);
+  transition: box-shadow 0.35s ease;
+
+  &[data-status="success"]:not([data-calm]) {
+    --tray: var(--mystic-success-tray);
+    --tray-line: var(--mystic-success-line);
+  }
+
+  &[data-status="error"] {
+    --tray: var(--mystic-error-tray);
+    --tray-line: var(--mystic-error-line);
+  }
+
+  &[data-from="field"] {
+    --sheet-edge: var(--mystic-list-edge);
+    --sheet-top: var(--mystic-list-top);
+
+    @starting-style {
+      box-shadow:
+        inset 0 0 0 1px var(--mystic-field-edge),
+        inset var(--mystic-field-top),
+        inset 0 -12px 16px -14px var(--mystic-field-lo),
+        0 1px 0 var(--mystic-rim),
+        0 0 0 var(--mystic-tray-gap) var(--mystic-tray),
+        0 0 0 calc(var(--mystic-tray-gap) + 1px) var(--mystic-tray-line);
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    box-shadow: inset 0 0 0 1.5px var(--mystic-mute);
+  }
+
+  @media (forced-colors: active) {
+    border: 1px solid ButtonBorder;
+  }
+}
+
+/* A few words beside a button. No tray and no light on it: it is read and gone */
+@utility mystic-tip {
+  background-color: var(--mystic-tip);
+  color: var(--mystic-tip-ink);
+  box-shadow: inset 0 0 0 1px var(--mystic-tip-edge);
+
+  @media (forced-colors: active) {
+    border: 1px solid ButtonBorder;
+  }
+}
+
+/* The page behind a dialog or a drawer. It takes one step back while one of them is open, seen from the middle of
+   the window. Goes on one element around everything that is not position: fixed */
+@utility mystic-page {
+  transition: scale var(--mystic-duration) var(--mystic-ease);
+
+  :root:has([data-slot="dialog"][data-open], [data-slot="drawer"][data-open])
+    & {
+    scale: 0.965;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    scale: none !important;
+  }
+}
+
+/* The soft patch behind the highlighted row of a list. One patch that slides, not one per row */
+@utility mystic-highlight {
+  background-color: var(--mystic-highlight);
+  box-shadow:
+    inset 0 0 0 1px var(--mystic-highlight-edge),
+    inset 0 1px 2px var(--mystic-highlight-shade);
+
+  @media (prefers-contrast: more) {
+    box-shadow: inset 0 0 0 1.5px var(--mystic-ink);
+  }
+
+  @media (forced-colors: active) {
+    border: 2px solid Highlight;
+  }
+}
+
+/* The small control of a checkbox or a radio. What fills it is a primary plate inside. It reacts to the
+   row around it, [data-slot=choice-row], and takes the error of the group, [data-slot=choice] */
+@utility mystic-mark {
+  --mark: var(--mystic-mark);
+  --mark-edge: var(--mystic-mark-edge);
+  --tray: var(--mystic-tray);
+  --tray-line: var(--mystic-tray-line);
+  --tray-gap: var(--mystic-mark-gap);
+
+  background-color: var(--mark);
+  box-shadow:
+    inset 0 0 0 1px var(--mark-edge),
+    inset var(--mystic-mark-top),
+    0 1px 0 var(--mystic-rim),
+    0 0 0 var(--tray-gap) var(--tray),
+    0 0 0 calc(var(--tray-gap) + 1px) var(--tray-line);
+  transition:
+    scale var(--mystic-duration) var(--mystic-ease),
+    background-color 0.28s ease,
+    box-shadow 0.28s ease;
+
+  @media (hover: hover) {
+    [data-slot="choice-row"]:hover:not([data-disabled]) & {
+      --mark: var(--mystic-mark-hover);
+      --tray-gap: var(--mystic-mark-gap-hover);
+    }
+  }
+
+  [data-slot="choice"][data-status="error"] & {
+    --mark: var(--mystic-field-error);
+    --mark-edge: var(--mystic-mark-edge-error);
+    --tray: var(--mystic-error-tray);
+    --tray-line: var(--mystic-error-line);
+  }
+
+  [data-slot="choice-row"]:active:not([data-disabled]) & {
+    scale: 0.9;
+    transition-duration: 0.16s, 0.28s, 0.28s;
+    transition-timing-function: ease-out;
+  }
+
+  &:focus-visible {
+    --tray-gap: var(--mystic-mark-gap);
+    --tray: var(--mystic-tray-focus);
+    --tray-line: var(--mystic-tray-focus);
+    outline: 2px solid var(--mystic-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-contrast: more) {
+    box-shadow: inset 0 0 0 1.5px var(--mystic-mute);
+  }
+
+  @media (forced-colors: active) {
+    border: 1px solid ButtonBorder;
+  }
+}
+
+/* A row that goes on sideways dissolves there. Its last letter is gone before the edge could cut it.
+   fadeSides in ui/list.tsx sets how far, from 0 to 56px */
+@utility mystic-fade-sides {
+  &[data-fading] {
+    mask-image: linear-gradient(
+      90deg,
+      transparent calc(var(--left, 0px) * 0.2),
+      rgb(0 0 0 / 0.3) calc(var(--left, 0px) * 0.5),
+      #000 var(--left, 0px),
+      #000 calc(100% - var(--right, 0px)),
+      rgb(0 0 0 / 0.3) calc(100% - var(--right, 0px) * 0.5),
+      transparent calc(100% - var(--right, 0px) * 0.2)
+    );
+  }
+}
+
+/* Where the thumbs of a slider are, from 0 to 1, and how much of a jump is not on the screen yet */
+@property --mystic-spot-0 {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --mystic-spot-1 {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --mystic-lag-0 {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --mystic-lag-1 {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* The raised piece that slides in a well */
+@utility mystic-knob {
+  background-color: var(--mystic-knob);
+  box-shadow:
+    inset 0 0 0 1px var(--mystic-edge),
+    inset 0 1px 1px var(--mystic-hi);
+
+  @media (prefers-contrast: more) {
+    box-shadow: inset 0 0 0 1.5px var(--mystic-ink);
+  }
+
+  @media (forced-colors: active) {
+    background-color: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
+/* A knob for each of several neighbours that can all be on. Where the next one is on too, it reaches under
+   that one and is cut off at the border, so its round end goes straight and the two are one piece.
+   --before and --after say, with 0 or 1, on which side there is one. Goes with mystic-knob */
+@utility mystic-melting-knob {
+  --left: var(--before, 0);
+  --right: var(--after, 0);
+
+  --reach: calc(var(--mystic-height-small) / 2);
+
+  left: calc(var(--left) * -1 * var(--reach));
+  right: calc(var(--right) * -1 * var(--reach));
+  border-radius: var(--mystic-radius-small);
+  /* Half a pixel over the border, or a hair of the track shows between them */
+  clip-path: inset(
+    0 calc(var(--right) * (var(--reach) - 0.5px)) 0
+      calc(var(--left) * (var(--reach) - 0.5px))
+  );
+  opacity: 0;
+  scale: 0.86;
+  transition:
+    left var(--mystic-duration) var(--mystic-ease),
+    right var(--mystic-duration) var(--mystic-ease),
+    clip-path var(--mystic-duration) var(--mystic-ease),
+    scale var(--mystic-duration) var(--mystic-ease),
+    opacity 0.16s ease;
+
+  [dir="rtl"] & {
+    --left: var(--after, 0);
+    --right: var(--before, 0);
+  }
+
+  &[data-on] {
+    opacity: 1;
+    scale: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* A message that belongs to the page. It is not pressed and lies on no other surface. The tone colors the icon
+   and, where there is one, the tray. An error gets its line, and nothing is ever filled */
+@utility mystic-note {
+  --note-edge: var(--mystic-edge);
+  --tray: var(--mystic-tray);
+  --tray-line: var(--mystic-tray-line);
+
+  background-color: var(--mystic-fill);
+  color: var(--mystic-ink);
+  box-shadow:
+    inset 0 0 0 1px var(--note-edge),
+    inset 0 1px 1px var(--mystic-hi),
+    0 0 0 var(--mystic-tray-gap) var(--tray),
+    0 0 0 calc(var(--mystic-tray-gap) + 1px) var(--tray-line);
+  transition: box-shadow 0.32s ease;
+
+  &[data-tone="accent"] {
+    --tray: var(--mystic-accent-tray);
+    --tray-line: var(--mystic-accent-soft-line);
+  }
+
+  &[data-tone="success"] {
+    --tray: var(--mystic-success-tray);
+    --tray-line: var(--mystic-success-line);
+  }
+
+  &[data-tone="warning"] {
+    --tray: var(--mystic-warning-tray);
+    --tray-line: var(--mystic-warning-line);
+  }
+
+  &[data-tone="error"] {
+    --note-edge: var(--mystic-error-edge);
+    --tray: var(--mystic-error-tray);
+    --tray-line: var(--mystic-error-line);
+  }
+
+  @media (prefers-contrast: more) {
+    box-shadow: inset 0 0 0 1.5px var(--mystic-mute);
+  }
+
+  @media (forced-colors: active) {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* The characters of a code while it is checked. One soft wave runs through all of them. --at is their place */
+@utility mystic-reading {
+  animation: mystic-reading 1.3s ease-in-out calc(var(--at) * 0.11s - 1.3s)
+    infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes mystic-reading {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* A few words that are only read. Add data-tone to color it */
+@utility mystic-badge {
+  background-color: var(--mystic-badge);
+  color: var(--mystic-ink);
+  box-shadow: inset 0 0 0 1px var(--mystic-badge-edge);
+  transition:
+    background-color 0.28s ease,
+    color 0.28s ease,
+    box-shadow 0.28s ease;
+
+  &[data-tone="accent"] {
+    --mystic-badge: var(--mystic-badge-accent);
+    --mystic-badge-edge: var(--mystic-badge-accent-edge);
+    color: var(--mystic-accent);
+  }
+
+  &[data-tone="success"] {
+    --mystic-badge: var(--mystic-badge-success);
+    --mystic-badge-edge: var(--mystic-badge-success-edge);
+    color: var(--mystic-success);
+  }
+
+  &[data-tone="warning"] {
+    --mystic-badge: var(--mystic-badge-warning);
+    --mystic-badge-edge: var(--mystic-badge-warning-edge);
+    color: var(--mystic-warning);
+  }
+
+  &[data-tone="error"] {
+    --mystic-badge: var(--mystic-badge-error);
+    --mystic-badge-edge: var(--mystic-badge-error-edge);
+    color: var(--mystic-error);
+  }
+
+  @media (prefers-contrast: more) {
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+
+  @media (forced-colors: active) {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* The carved surface: tracks that hold something movable. data-status="error" draws its edge in red */
+@utility mystic-well {
+  --well-edge: var(--mystic-well-edge);
+
+  background-color: var(--mystic-well);
+  box-shadow:
+    inset 0 0 0 1px var(--well-edge),
+    inset 0 2px 5px var(--mystic-well-shade),
+    0 1px 0 var(--mystic-rim);
+
+  &[data-status="error"] {
+    --well-edge: var(--mystic-well-edge-error);
+    background-color: var(--mystic-well-error);
+  }
+}
+
+/* The patch below a name in a text, which draws itself along the name. In a color, the name takes it too.
+   "in srgb", because Chrome takes 270ms to prepare its first gradient with a color of oklch in it.
+   With data-tone="own" the color is in --mention, made as dark or as light as the theme needs */
+@utility mystic-mention {
+  --patch: var(--mystic-mention);
+
+  padding-block: 0.125rem;
+  border-radius: 5px;
+  background: linear-gradient(in srgb, var(--patch), var(--patch)) no-repeat;
+  background-size: 100% 100%;
+  box-decoration-break: clone;
+
+  &[data-tone="accent"] {
+    --patch: color-mix(in srgb, var(--mystic-accent) 13%, transparent);
+    color: var(--mystic-accent);
+  }
+
+  &[data-tone="own"] {
+    --patch: color-mix(in oklab, var(--mention) 17%, transparent);
+    color: color-mix(in oklab, var(--mention) 60%, var(--mystic-ink));
+
+    @supports (color: oklch(from red l c h)) {
+      color: light-dark(
+        oklch(from var(--mention) min(l, 0.5) c h),
+        oklch(from var(--mention) max(l, 0.8) min(c, 0.13) h)
+      );
+    }
+  }
+}
+
+/* A color someone can choose, set in --mystic-swatch. What shines through it lies on squares */
+@utility mystic-swatch {
+  background:
+    linear-gradient(in srgb, var(--mystic-swatch), var(--mystic-swatch)),
+    var(--mystic-squares);
+  box-shadow: inset 0 0 0 1px var(--mystic-swatch-edge);
+  forced-color-adjust: none;
+}
+
+/* The squares below a ground that is see-through */
+@utility mystic-squares {
+  background: var(--mystic-squares);
+}
+
+/* A ground of colors: its hairline lies on top of them */
+@utility mystic-spectrum {
+  forced-color-adjust: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--mystic-swatch-edge);
+  }
+}
+
+/* The thumb on such a ground. White around the color in both themes, or it would be lost on it */
+@utility mystic-spot {
+  background:
+    linear-gradient(in srgb, var(--mystic-swatch), var(--mystic-swatch)),
+    var(--mystic-squares);
+  box-shadow:
+    inset 0 0 0 2px #fff,
+    inset 0 0 0 3px rgb(0 0 0 / 0.16),
+    0 0 0 1px rgb(0 0 0 / 0.16);
+  forced-color-adjust: none;
+}
+
+/* A label that changes: the old one leaves upward, the new one rises into place */
+@utility mystic-roll-in {
+  animation:
+    mystic-roll-rise var(--mystic-duration) var(--mystic-ease) 40ms backwards,
+    mystic-roll-show 0.24s ease 70ms backwards;
+}
+
+@utility mystic-roll-out {
+  animation: mystic-roll-leave 0.2s ease-out forwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+/* How much of the ring is missing: how far it is open, times what is still ahead */
+@property --mystic-open {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --mystic-ahead-of {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.55;
+}
+
+/* The ring of a status icon. While nobody knows how long, an arc runs round in it. Its two ends follow the
+   same soft wave, one a little after the other, so it breathes but neither end ever slows to a stop.
+   This is the turn. It moves the whole drawing, which the browser does even while the page is busy */
+@utility mystic-ring-turning {
+  /* Not the rotate property: on a drawing, browsers run only transform beside the page */
+  transform: rotate(-90deg);
+
+  &:not([data-measured]) {
+    animation: mystic-turn 1.2s
+      linear(
+        0,
+        0.0581,
+        0.1152,
+        0.17,
+        0.2218,
+        0.2698,
+        0.3137,
+        0.3532,
+        0.3885,
+        0.42,
+        0.4485,
+        0.4748,
+        0.5,
+        0.5252,
+        0.5515,
+        0.58,
+        0.6115,
+        0.6468,
+        0.6863,
+        0.7302,
+        0.7782,
+        0.83,
+        0.8848,
+        0.9419,
+        1
+      )
+      infinite;
+  }
+
+  [data-status="success"] > &,
+  [data-status="error"] > & {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+  }
+}
+
+/* This is the arc. With data-measured around it, it fills from the top to --mystic-reach instead, from 0 to 1.
+   When the task ends, it closes from wherever it is */
+@utility mystic-ring-drawn {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(var(--mystic-open) * var(--mystic-ahead-of));
+  transition: --mystic-open calc(0.45s * var(--mystic-icons, 1)) ease-out;
+  animation: mystic-breath 1.2s cubic-bezier(0.364, 0, 0.636, 1) -0.27s infinite;
+
+  [data-measured] > & {
+    --mystic-ahead-of: calc(1 - var(--mystic-reach, 0));
+    animation: none;
+  }
+
+  [data-status="success"] > * > &,
+  [data-status="error"] > * > & {
+    --mystic-open: 0;
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    animation: none;
+  }
+}
+
+@keyframes mystic-turn {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(270deg);
+  }
+}
+
+@keyframes mystic-breath {
+  from,
+  to {
+    --mystic-ahead-of: 0.424;
+  }
+  50% {
+    --mystic-ahead-of: 0.676;
+  }
+}
+
+@keyframes mystic-roll-rise {
+  from {
+    transform: translateY(0.8em);
+  }
+}
+
+@keyframes mystic-roll-show {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+
+@keyframes mystic-roll-leave {
+  to {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(-0.7em);
+  }
+}
+
+/* Text that replaces other text in the same place */
+@utility mystic-swap-in {
+  animation: mystic-swap-rise 0.26s ease-out;
+}
+
+@keyframes mystic-swap-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* A word of an Answer. Its color comes up like ink on paper. Not its opacity: that would make a layer of its own
+   for every word, and a long answer has many of them on their way */
+@utility mystic-word {
+  /* A moment later than its place, so the stone has gone by */
+  animation: mystic-word 0.7s ease-out 90ms backwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: mystic-word 0.2s;
+  }
+}
+
+@keyframes mystic-word {
+  from {
+    color: transparent;
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px transparent;
+    text-decoration-color: transparent;
+  }
+}
+
+/* The stone that runs ahead of the words. It never stands quite still, so nobody takes it for a full stop */
+@utility mystic-breathing-stone {
+  animation: mystic-breathing-stone 1.5s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: mystic-breathe 2s ease-in-out infinite;
+  }
+
+  @media (forced-colors: active) {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+@keyframes mystic-breathing-stone {
+  50% {
+    scale: 0.66;
+  }
+}
+
+/* How many steps of a Stepper lie behind its stone. The thread is drawn from it, so both arrive together */
+@property --mystic-way {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* How far the three stones of Thinking are from the middle */
+@property --mystic-orbit {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* The sign of Thinking: three stones that go round each other and never on the same path. When the thought is
+   done, they fall together into one. This is the turn, mystic-orbit-stone is one of them, with its --turn */
+@utility mystic-orbit {
+  animation: mystic-orbit 3.4s linear infinite;
+
+  /* It stops where it is, while the stones come together */
+  &:not([data-active]) {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility mystic-orbit-stone {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0.3125rem;
+  height: 0.3125rem;
+  border-radius: 9999px;
+  background-color: currentColor;
+  transform: rotate(calc(var(--turn) * 120deg))
+    translateY(calc(var(--mystic-orbit) * -1));
+  scale: 1.6;
+  transition:
+    --mystic-orbit var(--mystic-duration) var(--mystic-ease),
+    scale var(--mystic-duration) var(--mystic-ease);
+
+  [data-active] > & {
+    --mystic-orbit: 0.375rem;
+    scale: 1;
+    animation: mystic-orbit-stone 1.7s ease-in-out calc(var(--turn) * -0.57s)
+      infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    [data-active] > & {
+      animation: mystic-breathe 2s ease-in-out calc(var(--turn) * -0.5s)
+        infinite;
+    }
+  }
+
+  @media (forced-colors: active) {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+@keyframes mystic-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mystic-orbit-stone {
+  50% {
+    --mystic-orbit: 0.1875rem;
+  }
+}
+
+/* While the steps of Thinking fold up or open, --open goes from 0 to 1 and back. The words are gone before the
+   edge reaches them, and every stone runs its --way up into the line, where all of them become one */
+@utility mystic-fold {
+  [data-moving] & {
+    opacity: calc(var(--open, 1) * 1.7 - 0.7);
+  }
+}
+
+@utility mystic-gather {
+  [data-moving] & {
+    translate: 0 calc(var(--way, 0px) * (var(--open, 1) - 1));
+  }
+}
+
+/* What was written into a Prompt, on its way out to the conversation above it */
+@utility mystic-sent {
+  animation: mystic-sent 0.32s cubic-bezier(0.3, 0, 0.6, 1) forwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+@keyframes mystic-sent {
+  to {
+    opacity: 0;
+    transform: translateY(-1.75rem);
+  }
+}
+
+/* A stone of Progress. It falls into its place and, at the end, turns over to be a part of the picture */
+@utility mystic-stone {
+  translate: 0 calc((var(--row) + 1) * -5px);
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  /* One that goes away fades where it is, and is back at the top before the next one falls */
+  transition:
+    opacity 0.2s ease,
+    translate 0s 0.2s;
+
+  &[data-lies] {
+    translate: 0 0;
+    opacity: 1;
+    transition:
+      translate calc(0.3s + var(--row) * 0.045s) var(--stone-ease) var(--fall),
+      opacity 0.06s linear var(--fall),
+      fill-opacity 0.3s ease var(--turn);
+  }
+
+  &[data-faint] {
+    fill-opacity: 0.2;
+  }
+
+  /* Under gravity: faster and faster, then two small bounces */
+  --stone-ease: linear(
+    0,
+    0.03 10%,
+    0.119 20%,
+    0.268 30%,
+    0.476 40%,
+    0.743 50%,
+    1 58%,
+    0.956 62%,
+    0.928 66%,
+    0.915 71%,
+    0.928 76%,
+    0.956 80%,
+    1 84%,
+    0.987 88%,
+    0.982 92%,
+    0.986 96%,
+    1
+  );
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 0.2s ease;
+
+    &[data-lies] {
+      transition: opacity 0.2s ease;
+    }
+  }
+}
+
+@utility mystic-hop {
+  animation: mystic-hop 0.72s var(--turn);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes mystic-hop {
+  from {
+    animation-timing-function: ease-in;
+  }
+  22% {
+    scale: 0.3;
+    animation-timing-function: var(--mystic-ease);
+  }
+}
+
+/* Stones that fall through, while nobody knows how many there are */
+@utility mystic-rain {
+  animation: mystic-rain 1.4s cubic-bezier(0.5, 0, 0.85, 0.6) infinite;
+}
+
+@keyframes mystic-rain {
+  from {
+    translate: 0 -3px;
+    opacity: 0;
+  }
+  18%,
+  82% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 33px;
+    opacity: 0;
+  }
+}
+
+/* A piece of a skeleton. One light passes over all pieces of a group: each one shows the part of it that is
+   just there. ui/skeleton.tsx says where the piece lies in the group, and how far the light has to go */
+@utility mystic-skeleton {
+  position: relative;
+  overflow: clip;
+  background-color: var(--mystic-bone);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: calc(var(--at, 0) * -1px);
+    width: 14rem;
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--mystic-bone-light),
+      transparent
+    );
+    animation: mystic-pass 1.7s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    border: 1px solid GrayText;
+  }
+}
+
+@keyframes mystic-pass {
+  from {
+    transform: translateX(-14rem);
+  }
+  to {
+    transform: translateX(calc(var(--span, 480) * 1px));
+  }
+}
+
+/* What moves inside a window melts at its upper and lower edge. At rest the edges are sharp and cut nothing */
+@property --mystic-melt {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@utility mystic-melt {
+  mask-image: linear-gradient(
+    transparent,
+    #000 var(--mystic-melt),
+    #000 calc(100% - var(--mystic-melt)),
+    transparent
+  );
+}
+
+/* The last pass of the light: what has been loaded comes out behind it, and the skeleton goes ahead of it.
+   Both read the same number, so there is never a gap between them */
+@property --mystic-sweep {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@utility mystic-sweeping {
+  --mystic-sweep: 0;
+  animation: mystic-sweep 0.75s cubic-bezier(0.45, 0, 0.4, 1) forwards;
+}
+
+@utility mystic-swept-in {
+  mask-image: linear-gradient(
+    100deg,
+    #000 calc(var(--mystic-sweep) * 130% - 30%),
+    transparent calc(var(--mystic-sweep) * 130%)
+  );
+}
+
+@utility mystic-swept-out {
+  mask-image: linear-gradient(
+    100deg,
+    transparent calc(var(--mystic-sweep) * 130% - 30%),
+    #000 calc(var(--mystic-sweep) * 130%)
+  );
+}
+
+@keyframes mystic-sweep {
+  to {
+    --mystic-sweep: 1;
+  }
+}
+
+/* The same without movement */
+@utility mystic-breathe {
+  animation: mystic-breathe 2s ease-in-out infinite;
+}
+
+@keyframes mystic-breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mystic-plate,
+  .mystic-field,
+  .mystic-mark,
+  .mystic-sheet {
+    transition-duration: 0.01s;
+  }
+
+  .mystic-swap-in,
+  .mystic-roll-in {
+    animation: none;
+  }
+}

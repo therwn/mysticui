@@ -1,0 +1,3424 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "mystic",
+  "homepage": "https://mysticui.com",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:item",
+      "title": "Mystic theme",
+      "description": "Tokens, the deep and layered surfaces, three densities, and the Mystic spring.",
+      "css": {
+        "@import \"../components/mystic/mystic.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/mystic/styles/mystic.css",
+          "type": "registry:file",
+          "target": "@components/mystic/mystic.css"
+        }
+      ]
+    },
+    {
+      "name": "motion",
+      "type": "registry:lib",
+      "title": "Mystic motion",
+      "description": "Plays script-driven motion on the same spring as the CSS.",
+      "registryDependencies": [
+        "@mystic/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/lib/mystic-motion.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "scope",
+      "type": "registry:lib",
+      "title": "Mystic scope",
+      "description": "Takes the surface and theme of an element along to what opens over the page.",
+      "files": [
+        {
+          "path": "registry/mystic/lib/mystic-scope.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "box",
+      "type": "registry:lib",
+      "title": "Mystic box",
+      "description": "Measures where a control is and what it looks like, so something can grow out of it.",
+      "files": [
+        {
+          "path": "registry/mystic/lib/mystic-box.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "origin",
+      "type": "registry:lib",
+      "title": "Mystic origin",
+      "description": "Knows what was clicked just now, so what opens belongs to it and the focus goes back there.",
+      "files": [
+        {
+          "path": "registry/mystic/lib/mystic-origin.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "glide",
+      "type": "registry:lib",
+      "title": "Mystic glide",
+      "description": "How something flows on between two values instead of hopping from one to the next. Progress, Answer and Thinking share it.",
+      "files": [
+        {
+          "path": "registry/mystic/lib/mystic-glide.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "markdown",
+      "type": "registry:lib",
+      "title": "Mystic markdown",
+      "description": "Reads Markdown while it is still being written, and shows only what is certain. Answer uses it.",
+      "dependencies": [
+        "marked"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/lib/mystic-markdown.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dates",
+      "type": "registry:lib",
+      "title": "Mystic dates",
+      "description": "Counts days as text such as 2026-12-24, free of time zones, and reads a day that was typed.",
+      "files": [
+        {
+          "path": "registry/mystic/lib/mystic-dates.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "times",
+      "type": "registry:lib",
+      "title": "Mystic times",
+      "description": "Counts times of day as text such as 14:30, and reads a time that was typed.",
+      "registryDependencies": [
+        "@mystic/words"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/lib/mystic-times.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "type": "registry:lib",
+      "title": "Mystic code",
+      "description": "Reads code well enough to color it, on the server and in the browser. CodeBlock draws with it.",
+      "files": [
+        {
+          "path": "registry/mystic/lib/mystic-code.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "language",
+      "type": "registry:lib",
+      "title": "Mystic language",
+      "description": "The language of the page, for numbers and dates. The browser may be set to another one.",
+      "files": [
+        {
+          "path": "registry/mystic/lib/mystic-language.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "files",
+      "type": "registry:lib",
+      "title": "Mystic files",
+      "description": "Takes files that are dropped on something and checks which ones may stay. FileUpload and Prompt share it.",
+      "files": [
+        {
+          "path": "registry/mystic/lib/mystic-files.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "words",
+      "type": "registry:lib",
+      "title": "Mystic words",
+      "description": "Finds what was typed without accents and capitals. Combobox, Command, PhoneField, MentionField, Tree and the times of TimePicker use it.",
+      "files": [
+        {
+          "path": "registry/mystic/lib/mystic-words.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "phones",
+      "type": "registry:lib",
+      "title": "Mystic phones",
+      "description": "Reads and writes phone numbers of every country as text such as +905321234567. PhoneField uses it.",
+      "files": [
+        {
+          "path": "registry/mystic/lib/mystic-phones.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "mentions",
+      "type": "registry:lib",
+      "title": "Mystic mentions",
+      "description": "Finds who is mentioned in a text, on a server too. MentionField uses it.",
+      "files": [
+        {
+          "path": "registry/mystic/lib/mystic-mentions.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "colors",
+      "type": "registry:lib",
+      "title": "Mystic colors",
+      "description": "Reads and writes colors as text such as #3b82f6. ColorPicker uses it.",
+      "files": [
+        {
+          "path": "registry/mystic/lib/mystic-colors.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rolling-number",
+      "type": "registry:ui",
+      "title": "Rolling number",
+      "description": "A number whose digits roll to the next value. NumberField, PhoneField, Progress, Table, Pagination and SearchField, LiveNumber, ActionBar, Carousel and ColorPicker share it. Installed along with them.",
+      "registryDependencies": [
+        "@mystic/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/ui/rolling-number.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/rolling-number.tsx"
+        }
+      ]
+    },
+    {
+      "name": "action-row",
+      "type": "registry:ui",
+      "title": "Action row",
+      "description": "The buttons at the bottom of a Dialog or a Drawer, with the line that says what went wrong. Installed along with them.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/ui/action-row.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/action-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field-sheet",
+      "type": "registry:ui",
+      "title": "Field sheet",
+      "description": "The field that grows into its own list. Select, Combobox and DatePicker share it. Installed along with them.",
+      "registryDependencies": [
+        "@mystic/icons",
+        "@mystic/list",
+        "@mystic/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/ui/field-sheet.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/field-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List parts",
+      "description": "The sliding highlight, soft edges, thin scrollbar and check that lists and menus share. Installed along with them.",
+      "registryDependencies": [
+        "@mystic/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/ui/list.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popup",
+      "type": "registry:ui",
+      "title": "Popup parts",
+      "description": "The sheet that comes out from behind a button. Menu, Popover, HoverCard and Tooltip share it. Installed along with them.",
+      "registryDependencies": [
+        "@mystic/theme",
+        "@mystic/motion",
+        "@mystic/scope",
+        "@mystic/box"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/ui/popup.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/popup.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marks",
+      "type": "registry:ui",
+      "title": "Marks",
+      "description": "Signs that turn into another one: copy and check, open and closed eye, folder, lens, clock and star. Installed along with what uses them.",
+      "registryDependencies": [
+        "@mystic/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/ui/marks.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/marks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-icon",
+      "type": "registry:ui",
+      "title": "Status icon",
+      "description": "One icon that turns while loading, then draws a check or an exclamation mark.",
+      "registryDependencies": [
+        "@mystic/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/ui/status-icon.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/status-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field parts",
+      "description": "The surface, label and message that Input, Textarea and Select share. Installed along with them.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/theme",
+        "@mystic/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/ui/field.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "choice",
+      "type": "registry:ui",
+      "title": "Choice parts",
+      "description": "The row, label and message that Checkbox, RadioGroup and Switch share. Installed along with them.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/field"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/ui/choice.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/choice.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skill",
+      "type": "registry:item",
+      "title": "Mystic skill for AI agents",
+      "description": "Setup, tokens, design rules and component guides, as an agent skill in .claude/skills/mystic-ui.",
+      "files": [
+        {
+          "path": "registry/mystic/skill/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/SKILL.md"
+        },
+        {
+          "path": "docs/button.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/button.md"
+        },
+        {
+          "path": "docs/copy-button.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/copy-button.md"
+        },
+        {
+          "path": "docs/split-button.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/split-button.md"
+        },
+        {
+          "path": "docs/action-bar.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/action-bar.md"
+        },
+        {
+          "path": "docs/input.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/input.md"
+        },
+        {
+          "path": "docs/password-field.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/password-field.md"
+        },
+        {
+          "path": "docs/search-field.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/search-field.md"
+        },
+        {
+          "path": "docs/textarea.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/textarea.md"
+        },
+        {
+          "path": "docs/mention-field.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/mention-field.md"
+        },
+        {
+          "path": "docs/select.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/select.md"
+        },
+        {
+          "path": "docs/combobox.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/combobox.md"
+        },
+        {
+          "path": "docs/number-field.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/number-field.md"
+        },
+        {
+          "path": "docs/phone-field.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/phone-field.md"
+        },
+        {
+          "path": "docs/code-field.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/code-field.md"
+        },
+        {
+          "path": "docs/date-picker.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/date-picker.md"
+        },
+        {
+          "path": "docs/time-picker.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/time-picker.md"
+        },
+        {
+          "path": "docs/calendar.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/calendar.md"
+        },
+        {
+          "path": "docs/file-upload.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/file-upload.md"
+        },
+        {
+          "path": "docs/signature.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/signature.md"
+        },
+        {
+          "path": "docs/prompt.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/prompt.md"
+        },
+        {
+          "path": "docs/slider.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/slider.md"
+        },
+        {
+          "path": "docs/checkbox.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/checkbox.md"
+        },
+        {
+          "path": "docs/radio-group.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/radio-group.md"
+        },
+        {
+          "path": "docs/switch.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/switch.md"
+        },
+        {
+          "path": "docs/rating.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/rating.md"
+        },
+        {
+          "path": "docs/color-picker.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/color-picker.md"
+        },
+        {
+          "path": "docs/toggle-group.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/toggle-group.md"
+        },
+        {
+          "path": "docs/inline-edit.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/inline-edit.md"
+        },
+        {
+          "path": "docs/tabs.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/tabs.md"
+        },
+        {
+          "path": "docs/dialog.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/dialog.md"
+        },
+        {
+          "path": "docs/drawer.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/drawer.md"
+        },
+        {
+          "path": "docs/popover.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/popover.md"
+        },
+        {
+          "path": "docs/menu.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/menu.md"
+        },
+        {
+          "path": "docs/context-menu.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/context-menu.md"
+        },
+        {
+          "path": "docs/command.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/command.md"
+        },
+        {
+          "path": "docs/tooltip.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/tooltip.md"
+        },
+        {
+          "path": "docs/hover-card.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/hover-card.md"
+        },
+        {
+          "path": "docs/accordion.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/accordion.md"
+        },
+        {
+          "path": "docs/card.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/card.md"
+        },
+        {
+          "path": "docs/carousel.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/carousel.md"
+        },
+        {
+          "path": "docs/separator.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/separator.md"
+        },
+        {
+          "path": "docs/scroll-area.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/scroll-area.md"
+        },
+        {
+          "path": "docs/splitter.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/splitter.md"
+        },
+        {
+          "path": "docs/table.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/table.md"
+        },
+        {
+          "path": "docs/sortable-list.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/sortable-list.md"
+        },
+        {
+          "path": "docs/live-number.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/live-number.md"
+        },
+        {
+          "path": "docs/pagination.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/pagination.md"
+        },
+        {
+          "path": "docs/breadcrumb.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/breadcrumb.md"
+        },
+        {
+          "path": "docs/sidebar.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/sidebar.md"
+        },
+        {
+          "path": "docs/header.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/header.md"
+        },
+        {
+          "path": "docs/stepper.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/stepper.md"
+        },
+        {
+          "path": "docs/code-block.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/code-block.md"
+        },
+        {
+          "path": "docs/tree.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/tree.md"
+        },
+        {
+          "path": "docs/empty-state.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/empty-state.md"
+        },
+        {
+          "path": "docs/answer.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/answer.md"
+        },
+        {
+          "path": "docs/thinking.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/thinking.md"
+        },
+        {
+          "path": "docs/kbd.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/kbd.md"
+        },
+        {
+          "path": "docs/badge.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/badge.md"
+        },
+        {
+          "path": "docs/avatar.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/avatar.md"
+        },
+        {
+          "path": "docs/icons.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/icons.md"
+        },
+        {
+          "path": "docs/progress.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/progress.md"
+        },
+        {
+          "path": "docs/skeleton.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/skeleton.md"
+        },
+        {
+          "path": "docs/alert.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/alert.md"
+        },
+        {
+          "path": "docs/banner.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/banner.md"
+        },
+        {
+          "path": "docs/toast.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/references/toast.md"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "description": "Starts a task and shows how it went, in place.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@mystic/theme",
+        "@mystic/motion",
+        "@mystic/status-icon"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/button.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/button.tsx"
+        },
+        {
+          "path": "registry/mystic/ui/button-variants.ts",
+          "type": "registry:ui",
+          "target": "@components/mystic/button-variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "button-demo",
+      "type": "registry:component",
+      "title": "button-demo",
+      "description": "Example of Button in use.",
+      "registryDependencies": [
+        "@mystic/button"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/button-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/button-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-status-demo",
+      "type": "registry:component",
+      "title": "button-status-demo",
+      "description": "Example of Button in use.",
+      "registryDependencies": [
+        "@mystic/button"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/button-status-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/button-status-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "title": "CopyButton",
+      "description": "Puts a text on the clipboard and says so in its own place, without changing its size.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/marks",
+        "@mystic/motion"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/copy-button.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/copy-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-button-demo",
+      "type": "registry:component",
+      "title": "copy-button-demo",
+      "description": "Example of CopyButton in use.",
+      "registryDependencies": [
+        "@mystic/copy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/copy-button-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/copy-button-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-button",
+      "title": "SplitButton",
+      "description": "The usual way at a press, and the other ways behind an arrow. One button with two parts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/icons",
+        "@mystic/menu"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/split-button.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/split-button.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/split-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-button-demo",
+      "type": "registry:component",
+      "title": "split-button-demo",
+      "description": "Example of SplitButton in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/split-button",
+        "@mystic/menu"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/split-button-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/split-button-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "action-bar",
+      "title": "ActionBar",
+      "description": "Comes up when something is selected, with what can be done with all of it. The number rolls.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/icons",
+        "@mystic/list",
+        "@mystic/rolling-number",
+        "@mystic/scope"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/action-bar.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/action-bar.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/action-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "action-bar-demo",
+      "type": "registry:component",
+      "title": "action-bar-demo",
+      "description": "Example of ActionBar in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/action-bar",
+        "@mystic/checkbox",
+        "@mystic/card",
+        "@mystic/icons",
+        "@mystic/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/action-bar-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/action-bar-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "description": "Takes text, with the label inside, a message below and the status in place.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/field",
+        "@mystic/status-icon"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/input.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/input.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-demo",
+      "type": "registry:component",
+      "title": "input-demo",
+      "description": "Example of Input in use.",
+      "registryDependencies": [
+        "@mystic/input"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/input-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/input-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-form-demo",
+      "type": "registry:component",
+      "title": "input-form-demo",
+      "description": "Example of Input in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/input"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/input-form-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/input-form-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "password-field",
+      "title": "PasswordField",
+      "description": "A password that can be looked at. For a new one, it shows how hard it is to guess.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/field",
+        "@mystic/marks",
+        "@mystic/motion",
+        "@mystic/status-icon"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/password-field.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/password-field.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/password-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "password-field-demo",
+      "type": "registry:component",
+      "title": "password-field-demo",
+      "description": "Example of PasswordField in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/input",
+        "@mystic/password-field"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/password-field-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/password-field-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "search-field",
+      "title": "SearchField",
+      "description": "Finds while you type. Waits for a pause, stops the search before, and says how many were found.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/field",
+        "@mystic/icons",
+        "@mystic/kbd",
+        "@mystic/marks",
+        "@mystic/motion",
+        "@mystic/rolling-number"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/search-field.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/search-field.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/search-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "search-field-demo",
+      "type": "registry:component",
+      "title": "search-field-demo",
+      "description": "Example of SearchField in use.",
+      "registryDependencies": [
+        "@mystic/search-field",
+        "@mystic/empty-state"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/search-field-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/search-field-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "description": "Input for more than one line. Grows with the text.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/field",
+        "@mystic/status-icon"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/textarea.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/textarea.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea-demo",
+      "type": "registry:component",
+      "title": "textarea-demo",
+      "description": "Example of Textarea in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/textarea-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/textarea-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mention-field",
+      "title": "MentionField",
+      "description": "A Textarea that suggests people after an @, and marks the names in the text.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/field-sheet",
+        "@mystic/list",
+        "@mystic/mentions",
+        "@mystic/motion",
+        "@mystic/popup",
+        "@mystic/scope",
+        "@mystic/textarea",
+        "@mystic/words"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/mention-field.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/mention-field.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/mention-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mention-field-demo",
+      "type": "registry:component",
+      "title": "mention-field-demo",
+      "description": "Example of MentionField in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/mention-field",
+        "@mystic/card",
+        "@mystic/avatar"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/mention-field-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/mention-field-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "description": "Picks one option from a list. The field itself grows into the list and back.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/field",
+        "@mystic/field-sheet",
+        "@mystic/list",
+        "@mystic/motion",
+        "@mystic/scope",
+        "@mystic/status-icon"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/select.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select-demo",
+      "type": "registry:component",
+      "title": "select-demo",
+      "description": "Example of Select in use.",
+      "registryDependencies": [
+        "@mystic/select"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/select-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/select-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select-form-demo",
+      "type": "registry:component",
+      "title": "select-form-demo",
+      "description": "Example of Select in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/select"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/select-form-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/select-form-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "title": "Combobox",
+      "description": "Select for long lists: the open field is a search. Finds words without their accents. One option, or several with multiple.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/field",
+        "@mystic/field-sheet",
+        "@mystic/icons",
+        "@mystic/list",
+        "@mystic/motion",
+        "@mystic/scope",
+        "@mystic/status-icon",
+        "@mystic/words"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/combobox.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/combobox.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox-demo",
+      "type": "registry:component",
+      "title": "combobox-demo",
+      "description": "Example of Combobox in use.",
+      "registryDependencies": [
+        "@mystic/combobox"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/combobox-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/combobox-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "title": "NumberField",
+      "description": "Takes an exact number: typed, or counted with two buttons. Money, units and percent included.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/field",
+        "@mystic/icons",
+        "@mystic/language",
+        "@mystic/motion",
+        "@mystic/rolling-number",
+        "@mystic/status-icon"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/number-field.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/number-field.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/number-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-field-demo",
+      "type": "registry:component",
+      "title": "number-field-demo",
+      "description": "Example of NumberField in use.",
+      "registryDependencies": [
+        "@mystic/number-field"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/number-field-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/number-field-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-field",
+      "title": "PhoneField",
+      "description": "A phone number of any country. Groups the digits, and a pasted code finds its country.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/field",
+        "@mystic/icons",
+        "@mystic/language",
+        "@mystic/list",
+        "@mystic/marks",
+        "@mystic/motion",
+        "@mystic/phones",
+        "@mystic/popup",
+        "@mystic/rolling-number",
+        "@mystic/status-icon",
+        "@mystic/words"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/phone-field.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/phone-field.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/phone-field.tsx"
+        },
+        {
+          "path": "registry/mystic/ui/phone-digits.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/phone-digits.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-field-demo",
+      "type": "registry:component",
+      "title": "phone-field-demo",
+      "description": "Example of PhoneField in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/phone-field"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/phone-field-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/phone-field-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-field",
+      "title": "CodeField",
+      "description": "Takes a code from an email or an app, with a place for each character. Known as OTP or PIN input.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/field",
+        "@mystic/motion",
+        "@mystic/status-icon"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/code-field.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/code-field.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/code-field.tsx"
+        },
+        {
+          "path": "registry/mystic/ui/code-cipher.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/code-cipher.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-field-demo",
+      "type": "registry:component",
+      "title": "code-field-demo",
+      "description": "Example of CodeField in use.",
+      "registryDependencies": [
+        "@mystic/code-field"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/code-field-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/code-field-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "title": "DatePicker",
+      "description": "Takes a day or a range of two. The field grows into its calendar, and a day can also be typed.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/calendar",
+        "@mystic/dates",
+        "@mystic/field",
+        "@mystic/field-sheet",
+        "@mystic/icons",
+        "@mystic/language",
+        "@mystic/list",
+        "@mystic/motion",
+        "@mystic/scope",
+        "@mystic/status-icon"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/date-picker.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker-demo",
+      "type": "registry:component",
+      "title": "date-picker-demo",
+      "description": "Example of DatePicker in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/date-picker"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/date-picker-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/date-picker-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "title": "TimePicker",
+      "description": "Takes a time of day. The field opens into a list of times, and typing finds any other minute. Speaks in text such as \"14:30\", never in Date.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/combobox",
+        "@mystic/field",
+        "@mystic/language",
+        "@mystic/marks",
+        "@mystic/times"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/time-picker.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/time-picker.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/time-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "time-picker-demo",
+      "type": "registry:component",
+      "title": "time-picker-demo",
+      "description": "Example of TimePicker in use.",
+      "registryDependencies": [
+        "@mystic/date-picker",
+        "@mystic/time-picker"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/time-picker-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/time-picker-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "title": "Calendar",
+      "description": "A month to choose a day or a range from, on a page of its own. In a form, use DatePicker.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/dates",
+        "@mystic/icons",
+        "@mystic/language",
+        "@mystic/motion"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/calendar.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/calendar.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar-demo",
+      "type": "registry:component",
+      "title": "calendar-demo",
+      "description": "Example of Calendar in use.",
+      "registryDependencies": [
+        "@mystic/calendar",
+        "@mystic/card"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/calendar-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/calendar-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "title": "FileUpload",
+      "description": "Takes files by dropping or choosing them, checks them, and shows how far each one is.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/field",
+        "@mystic/files",
+        "@mystic/icons",
+        "@mystic/language",
+        "@mystic/motion",
+        "@mystic/progress"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/file-upload.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/file-upload.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/file-upload.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-upload-demo",
+      "type": "registry:component",
+      "title": "file-upload-demo",
+      "description": "Example of FileUpload in use.",
+      "registryDependencies": [
+        "@mystic/file-upload"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/file-upload-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/file-upload-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "signature",
+      "title": "Signature",
+      "description": "A place to sign with a finger, a pen or a mouse. Gives a sharp picture.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/field",
+        "@mystic/icons",
+        "@mystic/motion",
+        "@mystic/status-icon"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/signature.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/signature.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/signature.tsx"
+        }
+      ]
+    },
+    {
+      "name": "signature-demo",
+      "type": "registry:component",
+      "title": "signature-demo",
+      "description": "Example of Signature in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/input",
+        "@mystic/signature",
+        "@mystic/checkbox",
+        "@mystic/card"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/signature-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/signature-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt",
+      "title": "Prompt",
+      "description": "Where people write to an assistant. Grows with the question, takes files, and stops the answer.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/field",
+        "@mystic/files",
+        "@mystic/icons",
+        "@mystic/language",
+        "@mystic/motion",
+        "@mystic/status-icon",
+        "@mystic/textarea"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/prompt.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/prompt.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/prompt.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt-demo",
+      "type": "registry:component",
+      "title": "prompt-demo",
+      "description": "Example of Prompt in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/prompt",
+        "@mystic/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/prompt-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/prompt-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "description": "Sets a number, or a range of two, by dragging. Label and value included.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/field",
+        "@mystic/language",
+        "@mystic/motion"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/slider.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/slider.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider-demo",
+      "type": "registry:component",
+      "title": "slider-demo",
+      "description": "Example of Slider in use.",
+      "registryDependencies": [
+        "@mystic/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/slider-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/slider-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "description": "Ticks one thing, or several out of a few with CheckboxGroup. Label included.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/choice"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/checkbox.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-demo",
+      "type": "registry:component",
+      "title": "checkbox-demo",
+      "description": "Example of Checkbox in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/checkbox"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/checkbox-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/checkbox-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-group-demo",
+      "type": "registry:component",
+      "title": "checkbox-group-demo",
+      "description": "Example of Checkbox in use.",
+      "registryDependencies": [
+        "@mystic/checkbox"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/checkbox-group-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/checkbox-group-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "title": "RadioGroup",
+      "description": "Picks one out of a few options that are all in view. Takes the same options as Select.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/choice",
+        "@mystic/motion"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/radio-group.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group-demo",
+      "type": "registry:component",
+      "title": "radio-group-demo",
+      "description": "Example of RadioGroup in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/radio-group"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/radio-group-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/radio-group-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "description": "Turns a setting on or off at once, and shows that it is being saved. Label included.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/choice",
+        "@mystic/status-icon"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/switch.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/switch.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch-demo",
+      "type": "registry:component",
+      "title": "switch-demo",
+      "description": "Example of Switch in use.",
+      "registryDependencies": [
+        "@mystic/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/switch-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/switch-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "title": "Rating",
+      "description": "Stars that fill up to the pointer. Stars shows an average such as 4.3.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/choice",
+        "@mystic/field",
+        "@mystic/language",
+        "@mystic/marks",
+        "@mystic/motion"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/rating.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/rating.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/rating.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rating-demo",
+      "type": "registry:component",
+      "title": "rating-demo",
+      "description": "Example of Rating in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/textarea",
+        "@mystic/rating",
+        "@mystic/card"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/rating-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/rating-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "title": "ColorPicker",
+      "description": "A field that holds a color. Opens into the shades, the numbers of rgb, hsl and oklch, tones and a check whether it can be read.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/colors",
+        "@mystic/copy-button",
+        "@mystic/field",
+        "@mystic/field-sheet",
+        "@mystic/icons",
+        "@mystic/list",
+        "@mystic/motion",
+        "@mystic/rolling-number",
+        "@mystic/scope",
+        "@mystic/status-icon",
+        "@mystic/toggle-group"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/color-picker.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/color-picker.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/color-picker.tsx"
+        },
+        {
+          "path": "registry/mystic/ui/color-panel.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/color-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-demo",
+      "type": "registry:component",
+      "title": "color-picker-demo",
+      "description": "Example of ColorPicker in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/input",
+        "@mystic/color-picker",
+        "@mystic/card"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/color-picker-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/color-picker-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "title": "ToggleGroup",
+      "description": "Two to five choices side by side, one of them or several. A segmented control, or the buttons of a toolbar.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/field",
+        "@mystic/tooltip"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/toggle-group.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/toggle-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group-demo",
+      "type": "registry:component",
+      "title": "toggle-group-demo",
+      "description": "Example of ToggleGroup in use.",
+      "registryDependencies": [
+        "@mystic/toggle-group",
+        "@mystic/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/toggle-group-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/toggle-group-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "title": "InlineEdit",
+      "description": "Text that is changed where it stands, and saved when the person goes on.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/field",
+        "@mystic/icons",
+        "@mystic/status-icon"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/inline-edit.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/inline-edit.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/inline-edit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit-demo",
+      "type": "registry:component",
+      "title": "inline-edit-demo",
+      "description": "Example of InlineEdit in use.",
+      "registryDependencies": [
+        "@mystic/inline-edit"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/inline-edit-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/inline-edit-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "description": "Switches between sections that share one place. The height follows the content.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/list",
+        "@mystic/motion"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/tabs.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/tabs.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs-demo",
+      "type": "registry:component",
+      "title": "tabs-demo",
+      "description": "Example of Tabs in use.",
+      "registryDependencies": [
+        "@mystic/input",
+        "@mystic/textarea",
+        "@mystic/switch",
+        "@mystic/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/tabs-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/tabs-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "description": "Asks for a decision or a few fields. Grows out of the button that opened it and goes back into it.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/action-row",
+        "@mystic/box",
+        "@mystic/button",
+        "@mystic/motion",
+        "@mystic/origin",
+        "@mystic/scope"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/dialog.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog-demo",
+      "type": "registry:component",
+      "title": "dialog-demo",
+      "description": "Example of Dialog in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/dialog-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/dialog-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog-form-demo",
+      "type": "registry:component",
+      "title": "dialog-form-demo",
+      "description": "Example of Dialog in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/input",
+        "@mystic/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/dialog-form-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/dialog-form-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "title": "Drawer",
+      "description": "Slides in from the right, on a phone from below, with filters, details or a longer form. Closes with a swipe.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/action-row",
+        "@mystic/button",
+        "@mystic/list",
+        "@mystic/origin",
+        "@mystic/scope"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/drawer.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/drawer.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer-demo",
+      "type": "registry:component",
+      "title": "drawer-demo",
+      "description": "Example of Drawer in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/slider",
+        "@mystic/checkbox",
+        "@mystic/drawer"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/drawer-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/drawer-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "description": "Holds a small task beside the button that opens it, while the page stays usable.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/list",
+        "@mystic/popup"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/popover.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover-demo",
+      "type": "registry:component",
+      "title": "popover-demo",
+      "description": "Example of Popover in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/checkbox",
+        "@mystic/popover"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/popover-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/popover-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "title": "Menu",
+      "description": "Lists what can be done with something, behind one button. Also choices, links and a second level.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/icons",
+        "@mystic/list",
+        "@mystic/popup"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/menu.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/menu.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menu-demo",
+      "type": "registry:component",
+      "title": "menu-demo",
+      "description": "Example of Menu in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/dialog",
+        "@mystic/menu",
+        "@mystic/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/menu-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/menu-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menu-view-demo",
+      "type": "registry:component",
+      "title": "menu-view-demo",
+      "description": "Example of Menu in use.",
+      "registryDependencies": [
+        "@mystic/menu"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/menu-view-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/menu-view-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "title": "ContextMenu",
+      "description": "The menu of a right click or a long press. Unfolds at the pointer, with the rows of Menu.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/menu",
+        "@mystic/popup"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/context-menu.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu-demo",
+      "type": "registry:component",
+      "title": "context-menu-demo",
+      "description": "Example of ContextMenu in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/menu",
+        "@mystic/context-menu",
+        "@mystic/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/context-menu-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/context-menu-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "title": "Command",
+      "description": "Everything there is to do or to open, behind one search that Ctrl K opens. A command palette.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/dialog",
+        "@mystic/icons",
+        "@mystic/kbd",
+        "@mystic/list",
+        "@mystic/motion",
+        "@mystic/popup",
+        "@mystic/status-icon",
+        "@mystic/words"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/command.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/command.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/command.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-demo",
+      "type": "registry:component",
+      "title": "command-demo",
+      "description": "Example of Command in use.",
+      "registryDependencies": [
+        "@mystic/command",
+        "@mystic/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/command-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/command-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "description": "Says in a few words what a button does. Buttons side by side share one bubble that slides.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/popup"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/tooltip.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip-demo",
+      "type": "registry:component",
+      "title": "tooltip-demo",
+      "description": "Example of Tooltip in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/tooltip",
+        "@mystic/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/tooltip-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/tooltip-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "title": "HoverCard",
+      "description": "Shows who or what is behind a link before anyone goes there. Links side by side share one card.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/popup"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/hover-card.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/hover-card.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/hover-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hover-card-demo",
+      "type": "registry:component",
+      "title": "hover-card-demo",
+      "description": "Example of HoverCard in use.",
+      "registryDependencies": [
+        "@mystic/hover-card",
+        "@mystic/avatar"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/hover-card-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/hover-card-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "title": "Accordion",
+      "description": "Splits long content into titles that open in place.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/theme",
+        "@mystic/icons"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/accordion.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/accordion.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "accordion-demo",
+      "type": "registry:component",
+      "title": "accordion-demo",
+      "description": "Example of Accordion in use.",
+      "registryDependencies": [
+        "@mystic/accordion"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/accordion-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/accordion-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "description": "Holds what belongs together, with its title and buttons. Can be one large link.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/button"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/card.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card-demo",
+      "type": "registry:component",
+      "title": "card-demo",
+      "description": "Example of Card in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/card"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/card-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/card-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "title": "Carousel",
+      "description": "Slides side by side, to swipe, drag, or move with dots or arrows. Never moves by itself.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/glide",
+        "@mystic/icons",
+        "@mystic/motion",
+        "@mystic/rolling-number"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/carousel.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/carousel.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel-demo",
+      "type": "registry:component",
+      "title": "carousel-demo",
+      "description": "Example of Carousel in use.",
+      "registryDependencies": [
+        "@mystic/card",
+        "@mystic/carousel",
+        "@mystic/avatar"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/carousel-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/carousel-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "title": "Separator",
+      "description": "A quiet line between two parts, with a word in it if it needs one.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/theme"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/separator.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/separator.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator-demo",
+      "type": "registry:component",
+      "title": "separator-demo",
+      "description": "Example of Separator in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/input",
+        "@mystic/card",
+        "@mystic/separator"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/separator-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/separator-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "title": "ScrollArea",
+      "description": "A part that scrolls by itself. Its ends dissolve, and a thin bar shows that there is more.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/list"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/scroll-area.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/scroll-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area-demo",
+      "type": "registry:component",
+      "title": "scroll-area-demo",
+      "description": "Example of ScrollArea in use.",
+      "registryDependencies": [
+        "@mystic/card",
+        "@mystic/scroll-area"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/scroll-area-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/scroll-area-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "splitter",
+      "title": "Splitter",
+      "description": "Two parts that share the room, with a handle between them. Folds the first one away if it may.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/motion"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/splitter.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/splitter.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/splitter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "splitter-demo",
+      "type": "registry:component",
+      "title": "splitter-demo",
+      "description": "Example of Splitter in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/card",
+        "@mystic/scroll-area",
+        "@mystic/splitter"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/splitter-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/splitter-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "title": "Table",
+      "description": "Lists rows with the same columns. Sorts and selects them, and every row travels to its new place.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/checkbox",
+        "@mystic/language",
+        "@mystic/list",
+        "@mystic/motion",
+        "@mystic/rolling-number",
+        "@mystic/skeleton"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/table.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/table.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-demo",
+      "type": "registry:component",
+      "title": "table-demo",
+      "description": "Example of Table in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/card",
+        "@mystic/table",
+        "@mystic/pagination",
+        "@mystic/badge",
+        "@mystic/avatar"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/table-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/table-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sortable-list",
+      "title": "SortableList",
+      "description": "Rows that people put in order by dragging or with the keyboard. The others make room.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/icons",
+        "@mystic/motion"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/sortable-list.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/sortable-list.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/sortable-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sortable-list-demo",
+      "type": "registry:component",
+      "title": "sortable-list-demo",
+      "description": "Example of SortableList in use.",
+      "registryDependencies": [
+        "@mystic/card",
+        "@mystic/sortable-list",
+        "@mystic/badge",
+        "@mystic/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/sortable-list-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/sortable-list-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "live-number",
+      "title": "LiveNumber",
+      "description": "A number whose digits roll to the new value. For totals, figures and counts that change.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/language",
+        "@mystic/rolling-number"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/live-number.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/live-number.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/live-number.tsx"
+        }
+      ]
+    },
+    {
+      "name": "live-number-demo",
+      "type": "registry:component",
+      "title": "live-number-demo",
+      "description": "Example of LiveNumber in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/card",
+        "@mystic/live-number",
+        "@mystic/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/live-number-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/live-number-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "title": "Pagination",
+      "description": "Goes through the pages of a list, always in the same width.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/icons",
+        "@mystic/rolling-number"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/pagination.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/pagination.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination-demo",
+      "type": "registry:component",
+      "title": "pagination-demo",
+      "description": "Example of Pagination in use.",
+      "registryDependencies": [
+        "@mystic/pagination"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/pagination-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/pagination-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "description": "Shows the way to this page, always on one line. Steps without room wait in a menu.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/icons",
+        "@mystic/menu",
+        "@mystic/motion"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/breadcrumb.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb-demo",
+      "type": "registry:component",
+      "title": "breadcrumb-demo",
+      "description": "Example of Breadcrumb in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/breadcrumb"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/breadcrumb-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/breadcrumb-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar",
+      "description": "Leads through an app. Folds down to its icons, and becomes a drawer on a phone.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/drawer",
+        "@mystic/icons",
+        "@mystic/list",
+        "@mystic/menu",
+        "@mystic/motion",
+        "@mystic/rolling-number",
+        "@mystic/tooltip"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/sidebar.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/sidebar.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-demo",
+      "type": "registry:component",
+      "title": "sidebar-demo",
+      "description": "Example of Sidebar in use.",
+      "registryDependencies": [
+        "@mystic/sidebar",
+        "@mystic/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/sidebar-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/sidebar-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header",
+      "title": "Header",
+      "description": "The bar at the top of a site. All its menus share one panel, which slides from word to word.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/drawer",
+        "@mystic/icons",
+        "@mystic/popup"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/header.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/header.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-demo",
+      "type": "registry:component",
+      "title": "header-demo",
+      "description": "Example of Header in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/header",
+        "@mystic/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/header-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/header-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "title": "Stepper",
+      "description": "Shows how far someone is in something that takes a few steps. One stone goes from step to step.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/choice",
+        "@mystic/motion",
+        "@mystic/status-icon"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/stepper.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/stepper.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/stepper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stepper-demo",
+      "type": "registry:component",
+      "title": "stepper-demo",
+      "description": "Example of Stepper in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/input",
+        "@mystic/stepper"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/stepper-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/stepper-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "title": "CodeBlock",
+      "description": "Code in color with a button that copies it. When the code changes, the lines that stay move to their new place.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/code",
+        "@mystic/copy-button",
+        "@mystic/icons",
+        "@mystic/list",
+        "@mystic/motion"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/code-block.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/code-block.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-block-demo",
+      "type": "registry:component",
+      "title": "code-block-demo",
+      "description": "Example of CodeBlock in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/code-block"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/code-block-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/code-block-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "title": "Tree",
+      "description": "Folders inside folders, with one item chosen. Thin lines show what lies in what.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/icons",
+        "@mystic/marks",
+        "@mystic/status-icon",
+        "@mystic/words"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/tree.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/tree.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tree-demo",
+      "type": "registry:component",
+      "title": "tree-demo",
+      "description": "Example of Tree in use.",
+      "registryDependencies": [
+        "@mystic/tree"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/tree-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/tree-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "title": "EmptyState",
+      "description": "Stands where a list will be, and says how it begins.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/motion"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/empty-state.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/empty-state.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/empty-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-state-demo",
+      "type": "registry:component",
+      "title": "empty-state-demo",
+      "description": "Example of EmptyState in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/card",
+        "@mystic/empty-state",
+        "@mystic/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/empty-state-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/empty-state-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "answer",
+      "title": "Answer",
+      "description": "What an assistant says, while it says it. Reads Markdown, evens out the pace, and no line jumps.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/copy-button",
+        "@mystic/glide",
+        "@mystic/icons",
+        "@mystic/list",
+        "@mystic/markdown",
+        "@mystic/motion"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/answer.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/answer.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/answer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "answer-demo",
+      "type": "registry:component",
+      "title": "answer-demo",
+      "description": "Example of Answer in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/answer",
+        "@mystic/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/answer-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/answer-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "thinking",
+      "title": "Thinking",
+      "description": "What an assistant does before it answers. Its steps come together in one line when it is done.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/answer",
+        "@mystic/glide",
+        "@mystic/icons",
+        "@mystic/list",
+        "@mystic/motion"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/thinking.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/thinking.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/thinking.tsx"
+        }
+      ]
+    },
+    {
+      "name": "thinking-demo",
+      "type": "registry:component",
+      "title": "thinking-demo",
+      "description": "Example of Thinking in use.",
+      "registryDependencies": [
+        "@mystic/answer",
+        "@mystic/thinking"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/thinking-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/thinking-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd",
+      "description": "The keys of a shortcut as the keyboard at hand has them. They can listen too, and go down when they are pressed.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/theme"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/kbd.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/kbd.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/kbd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd-demo",
+      "type": "registry:component",
+      "title": "kbd-demo",
+      "description": "Example of Kbd in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/textarea",
+        "@mystic/kbd"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/kbd-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/kbd-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "description": "Says the state of what is beside it in one or two words.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/theme"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/badge.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge-demo",
+      "type": "registry:component",
+      "title": "badge-demo",
+      "description": "Example of Badge in use.",
+      "registryDependencies": [
+        "@mystic/badge",
+        "@mystic/avatar"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/badge-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/badge-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "title": "Avatar",
+      "description": "Shows a person as a picture, or as initials without one. AvatarGroup lays several over each other.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/theme"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/avatar.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar-demo",
+      "type": "registry:component",
+      "title": "avatar-demo",
+      "description": "Example of Avatar in use.",
+      "registryDependencies": [
+        "@mystic/avatar"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/avatar-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/avatar-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons",
+      "title": "Icons",
+      "description": "Fifty-eight icons that move when what they are in is pointed at. data-icons=\"static\" keeps them still.",
+      "registryDependencies": [
+        "@mystic/motion"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/icons.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/icons.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/icons.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-demo",
+      "type": "registry:component",
+      "title": "icons-demo",
+      "description": "Example of Icons in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/switch",
+        "@mystic/icons"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/icons-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/icons-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "description": "Shows how far a longer task is, that it is done, or where it stopped.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/field",
+        "@mystic/glide",
+        "@mystic/language",
+        "@mystic/motion",
+        "@mystic/rolling-number",
+        "@mystic/status-icon"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/progress.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/progress.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/progress.tsx"
+        },
+        {
+          "path": "registry/mystic/ui/progress-shapes.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/progress-shapes.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress-demo",
+      "type": "registry:component",
+      "title": "progress-demo",
+      "description": "Example of Progress in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/progress"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/progress-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/progress-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "description": "Stands where content is on its way. One light runs over it, and the content comes out behind it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/motion"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/skeleton.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-demo",
+      "type": "registry:component",
+      "title": "skeleton-demo",
+      "description": "Example of Skeleton in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/avatar",
+        "@mystic/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/skeleton-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/skeleton-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "title": "Alert",
+      "description": "Says something about the page that stays until it is no longer true. Makes its own room and gives it back.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/icons",
+        "@mystic/motion"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/alert.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/alert.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert-demo",
+      "type": "registry:component",
+      "title": "alert-demo",
+      "description": "Example of Alert in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/alert"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/alert-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/alert-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "banner",
+      "title": "Banner",
+      "description": "News across the top of every page. Remembers who has closed it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@mystic/icons"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/banner.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/banner.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/banner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "banner-demo",
+      "type": "registry:component",
+      "title": "banner-demo",
+      "description": "Example of Banner in use.",
+      "registryDependencies": [
+        "@mystic/badge",
+        "@mystic/banner"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/banner-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/banner-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "description": "Says briefly what has just happened, with room for one action such as Undo.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/icons",
+        "@mystic/motion",
+        "@mystic/status-icon"
+      ],
+      "type": "registry:ui",
+      "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Render <Toaster /> from components/mystic/toast once, in the root layout, after the page. Guide: https://mysticui.com/docs/toast.md",
+      "files": [
+        {
+          "path": "registry/mystic/ui/toast.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast-demo",
+      "type": "registry:component",
+      "title": "toast-demo",
+      "description": "Example of Toast in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/toast-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/toast-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast-promise-demo",
+      "type": "registry:component",
+      "title": "toast-promise-demo",
+      "description": "Example of Toast in use.",
+      "registryDependencies": [
+        "@mystic/button",
+        "@mystic/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/examples/toast-promise-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/toast-promise-demo.tsx"
+        }
+      ]
+    }
+  ]
+}
