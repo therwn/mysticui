@@ -150,6 +150,8 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 - The root layout sets the surface, `min-h-dvh`, `bg-mystic-canvas` and `text-mystic-ink` once, and renders one `<Toaster />` if the project uses toasts. Pages do not repeat them.
 - Icons: they move when what they are in is pointed at. `data-icons="static"` on `<html>`, or on any element, keeps them still, and `data-icons="animate"` turns them on again inside it.
 - Never branch on the surface, the density or the theme inside a component. Read the tokens. They already change.
+- Your own rows and boxes follow the density too: a row is `min-h-(--mystic-height-control)` or has `py-[calc(0.25rem+var(--mystic-half))]`, never `h-12` or `py-1`.
+- **A box that has an edge has a ground you can see.** A line around the color it already lies on is an empty drawing. On the page that is `bg-mystic-card`, on a card `bg-mystic-canvas` or `mystic-well`. Never a card on a ground of its own color.
 
 ## Tokens
 
@@ -264,8 +266,8 @@ To shake it on an error, call `shake(element)` from `@/lib/mystic-motion` on the
 
 ## Rules
 
-- **Corners.** A control's corner is half its height minus 4px: 32px high takes 12px, 40px takes 16px, 48px takes 20px. When a surface hugs what is inside it, 12px or less apart, outer corner = inner corner + the space between them. With more space than that, keep the size from the table. Do not use `corner-shape`.
-- **Spacing.** Only 4, 8, 12, 16, 20, 24, 32, 48, 72px. The components and the examples have a few steps of their own between them, which are not a pattern to copy. The side of a control that holds an icon is 4px tighter than the side that holds text.
+- **Corners.** A control's corner is half its height minus 4px: 32px high takes 12px, 40px takes 16px, 48px takes 20px. When a surface hugs what is inside it, 12px or less apart, outer corner = inner corner + the space between them. With more space than that, keep the size from the table. A layer that covers a surface, also one that only shows while something is held or loads, needs the corner of that surface: `rounded-[inherit]` takes it from the direct parent only, so an element in between has to hand it on. Do not use `corner-shape`.
+- **Spacing.** Only 4, 8, 12, 16, 20, 24, 32, 48, 72px. The components and the examples have a few steps of their own between them, which are not a pattern to copy. The side of a control that holds an icon is 4px tighter than the side that holds text. Never keep room inside a button for words that it does not show yet: it stands empty at one side. Let the width follow the words on the spring instead.
 - **As far from the side as from above and below.** A round mark, an avatar, a swatch or a small button at the end of a row stands in its corner, so the three gaps around it are equal: a 24px mark in a 48px row has 12px above, below and at the side. That side does not take the padding of the text. A bare icon may be 4px off, because it brings air of its own. In a list the lowest row decides for all of them, and in a Table the columns do.
 - **Closer inside than outside.** What belongs together stands closer to each other than to what comes next, at least 4px, better half as far: 0 to 4px between a title and its line of text, 8px from a field to its message, 12px and more to the next field, 24px between cards, 48px between sections. If a gap inside a group is as large as the one around it, the group falls apart.
 - **One edge.** In a card everything starts on the same line: the title, the text, the rows and the text in the fields, 28px from the edge. A row of your own without a surface goes into `CardText` or takes `px-(--mystic-pad)`. The air above the first and below the last thing in a card is the same as at its sides. Cards beside each other have the same padding and the same height, with their buttons on one line.

@@ -5,7 +5,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Button, type ButtonProps } from "@/components/mystic/button"
 import { CopyMark } from "@/components/mystic/marks"
-import { prefersReducedMotion, shake } from "@/lib/mystic-motion"
+import { prefersReducedMotion, shake, springTo } from "@/lib/mystic-motion"
 
 type CopyButtonProps = Omit<
   ButtonProps,
@@ -23,7 +23,7 @@ type CopyButtonProps = Omit<
   label?: string
   copiedLabel?: string
   failedLabel?: string
-  /** Shows the words too, not only the icon. The button is as wide as the longest of them from the start. */
+  /** Shows the words too, not only the icon. The button is always as wide as the words it shows. */
   showLabel?: boolean
   /** Called when the text is on the clipboard. */
   onCopied?: (text: string) => void
@@ -31,7 +31,7 @@ type CopyButtonProps = Omit<
 
 type State = "idle" | "copied" | "failed"
 
-/** Copies something, and says so in its own place. Never changes its size. */
+/** Copies something, and says so in its own place. */
 function CopyButton({
   text,
   label = "Copy",
@@ -48,10 +48,32 @@ function CopyButton({
   const [state, setState] = React.useState<State>("idle")
   const [times, setTimes] = React.useState(0)
   const run = React.useRef(0)
+  const room = React.useRef<HTMLSpanElement>(null)
+  /** How wide the words were on the screen when they began to change, also halfway. */
+  const before = React.useRef<number>(null)
+
+  function turn(next: State) {
+    before.current = room.current
+      ? parseFloat(getComputedStyle(room.current).width)
+      : null
+    setState(next)
+  }
+
+  // It takes the width of the new words on the spring. Room kept for the longest would stay empty beside the others
+  React.useLayoutEffect(() => {
+    const words = room.current
+    const from = before.current
+    before.current = null
+    if (!words || from === null) return
+    for (const motion of words.getAnimations()) motion.cancel()
+    const to = parseFloat(getComputedStyle(words).width)
+    if (prefersReducedMotion() || Math.abs(from - to) < 0.5) return
+    springTo(words, { width: [`${from}px`, `${to}px`] })
+  }, [state])
 
   React.useEffect(() => {
     if (state === "idle") return
-    const timer = window.setTimeout(() => setState("idle"), 1800)
+    const timer = window.setTimeout(() => turn("idle"), 1800)
     return () => window.clearTimeout(timer)
   }, [state, times])
 
@@ -80,7 +102,7 @@ function CopyButton({
     }
     if (done) onCopied?.(whole)
     if (id !== run.current) return
-    setState(done ? "copied" : "failed")
+    turn(done ? "copied" : "failed")
     setTimes((last) => last + 1)
     if (!done && !prefersReducedMotion()) shake(button)
   }
@@ -104,13 +126,14 @@ function CopyButton({
         {...props}
       >
         {showLabel ? (
-          <span className="grid text-start">
+          <span ref={room} className="relative block text-start">
             {(["idle", "copied", "failed"] as const).map((name, index) => (
               <span
                 key={name}
                 aria-hidden={name !== state}
                 className={cn(
-                  "col-start-1 row-start-1 motion-reduce:transition-none",
+                  "block whitespace-nowrap motion-reduce:transition-none",
+                  name !== state && "absolute start-0 top-0",
                   // One has gone before the next one can be read
                   name === state
                     ? "[transition:translate_var(--mystic-duration)_var(--mystic-ease),opacity_.2s_.08s_ease-out]"

@@ -151,7 +151,7 @@ function Node({
           if (folds && !window.getSelection()?.toString()) setOpen(!open)
         }}
         className={cn(
-          "group/json relative flex min-h-7 items-start gap-1 rounded-(--mystic-radius-small) py-1 pe-9 outline-0 -outline-offset-2 outline-(--mystic-ring) transition-colors duration-150 hover:bg-(--mystic-ghost-hover) focus-visible:outline-2 pointer-coarse:min-h-11 pointer-coarse:py-3",
+          "group/json relative flex min-h-[calc(1.75rem+var(--mystic-step))] items-start gap-1 rounded-(--mystic-radius-small) py-[calc(0.25rem+var(--mystic-half))] pe-9 outline-0 -outline-offset-2 outline-(--mystic-ring) transition-colors duration-150 hover:bg-(--mystic-ghost-hover) focus-visible:outline-2 pointer-coarse:min-h-11 pointer-coarse:py-3",
           folds && "cursor-pointer"
         )}
         style={{ paddingInlineStart: `${(level - 1) * 1.25 + 0.25}rem` }}
@@ -211,7 +211,7 @@ function Node({
               tabIndex={-1}
               text={() => (typeof value === "string" ? value : written(value))}
               label={`Copy ${name ?? "all"}`}
-              className="h-7 min-w-7"
+              className="h-[calc(1.75rem+var(--mystic-step))] min-w-7"
             />
           </span>
         ) : null}
@@ -244,7 +244,7 @@ function Node({
               aria-selected="false"
               tabIndex={-1}
               onClick={() => setShown(shown + PAGE)}
-              className="cursor-pointer rounded-(--mystic-radius-small) py-1 text-mystic-mute outline-0 -outline-offset-2 outline-(--mystic-ring) hover:text-mystic-ink focus-visible:outline-2"
+              className="cursor-pointer rounded-(--mystic-radius-small) py-[calc(0.25rem+var(--mystic-half))] text-mystic-mute outline-0 -outline-offset-2 outline-(--mystic-ring) hover:text-mystic-ink focus-visible:outline-2"
               style={{ paddingInlineStart: `${level * 1.25 + 1.5}rem` }}
             >
               {many - shown} more

@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/copy-button`
 
-Puts a text on the clipboard and says so in its own place. The two sheets become one with a check on it, and nothing changes its size.
+Puts a text on the clipboard and says so in its own place. The two sheets become one with a check on it.
 
 ```tsx
 import { CopyButton } from "@/components/mystic/copy-button"
@@ -25,7 +25,7 @@ import { CopyButton } from "@/components/mystic/copy-button"
 - It does the copying itself. Do not call `navigator.clipboard`, hold a `copied` state or start a timer, and do not show a Toast as well.
 - For a secret that only the server knows, pass a function that fetches it. It also works in Safari, which allows no copying after waiting.
 - Without https it copies the old way. If that is not allowed either, the button shakes and says so.
-- With `showLabel` the button is as wide as the longest of the three labels from the start.
+- With `showLabel` the button is as wide as the words it shows, and follows them on the spring. Beside something that must not move, give all three labels about the same length: "Copy", "Done", "Retry".
 - Code that is shown belongs in a CodeBlock, which has the button already.
 - A button that generates or downloads something is a Button with a `status`.
 

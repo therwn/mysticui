@@ -158,17 +158,18 @@ function ScrollBar({
       // Rows end before the bar, and so does the patch
       list.toggleAttribute("data-bar", scrolls)
       if (hidden <= 1) return
+      const edge = edgeOf(list)
       if (sideways) {
         track.style.left = `${list.offsetLeft}px`
         track.style.width = `${view}px`
-        const room = track.clientWidth - 2 * EDGE
+        const room = track.clientWidth - 2 * edge
         const size = Math.max(28, (room * view) / all)
         // From right to left it counts down from zero
         const start =
           getComputedStyle(list).direction === "rtl" ? room - size : 0
         const at = Math.min(Math.max(list.scrollLeft / hidden, -1), 1)
         grip.style.width = `${size}px`
-        grip.style.translate = `${EDGE + start + at * (room - size)}px 0`
+        grip.style.translate = `${edge + start + at * (room - size)}px 0`
         return
       }
       track.style.top = `${list.offsetTop}px`
@@ -179,11 +180,11 @@ function ScrollBar({
         const rtl = getComputedStyle(list).direction === "rtl"
         track.style.insetInlineEnd = `${rtl ? list.offsetLeft : beside.clientWidth - list.offsetLeft - list.offsetWidth}px`
       }
-      const room = track.clientHeight - 2 * EDGE
+      const room = track.clientHeight - 2 * edge
       const size = Math.max(28, (room * view) / all)
       const at = Math.min(Math.max(list.scrollTop / hidden, 0), 1)
       grip.style.height = `${size}px`
-      grip.style.translate = `0 ${EDGE + at * (room - size)}px`
+      grip.style.translate = `0 ${edge + at * (room - size)}px`
     }
     const move = () => {
       place()
@@ -278,9 +279,10 @@ function pullAlong(
   const inside = from >= 0 && from <= held.size
   const grab = inside ? from : held.size / 2
   const rtl = getComputedStyle(list).direction === "rtl"
+  const edge = edgeOf(list)
   const pull = (event: PointerEvent) => {
-    const room = box.size - 2 * EDGE - held.size
-    const at = (spot(event) - grab - box.start - EDGE) / room
+    const room = box.size - 2 * edge - held.size
+    const at = (spot(event) - grab - box.start - edge) / room
     if (sideways)
       list.scrollLeft =
         (rtl ? at - 1 : at) * (list.scrollWidth - list.clientWidth)
@@ -302,8 +304,10 @@ function pullAlong(
   )
 }
 
-/** Between the ends of the bar and those of the list, clear of the round corners. */
-const EDGE = 6
+/** Between the ends of the bar and those of the list. In a round corner it begins where the curve has left it room. */
+function edgeOf(list: Element) {
+  return Math.max(6, parseFloat(getComputedStyle(list).borderEndEndRadius) / 2)
+}
 
 /** The check of the chosen row. It is drawn, and needs group/item on the row. */
 function Tick({ className }: { className?: string }) {

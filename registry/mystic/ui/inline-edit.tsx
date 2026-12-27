@@ -138,7 +138,7 @@ function InlineEdit({
         }}
         className={cn(
           // The surface reaches 8px past the text on all sides, so the text starts where everything around it does
-          "group/edit relative -my-1.5 -ms-2 max-w-[calc(100%+0.5rem)] rounded-(--mystic-radius-small) py-1.5 ps-2 pe-8.5 [transition:background-color_.28s_ease,box-shadow_.28s_ease] pointer-coarse:text-[max(1em,1rem)]",
+          "group/edit relative -my-[calc(0.375rem+var(--mystic-half))] -ms-2 max-w-[calc(100%+0.5rem)] rounded-(--mystic-radius-small) py-[calc(0.375rem+var(--mystic-half))] ps-2 pe-8.5 [transition:background-color_.28s_ease,box-shadow_.28s_ease] pointer-coarse:text-[max(1em,1rem)]",
           multiline ? "grid" : "inline-grid",
           !disabled &&
             "focus-within:mystic-field data-[status=error]:mystic-field hover:bg-(--mystic-ghost-hover)"
@@ -205,9 +205,9 @@ function InlineEdit({
             if (!done.current && !loading) save(false)
             done.current = false
           }}
-          className="absolute inset-0 size-full resize-none overflow-clip rounded-[inherit] bg-transparent selection:bg-mystic-ink/15 py-1.5 ps-2 pe-8.5 text-ellipsis text-inherit caret-mystic-ink outline-none [font:inherit] [letter-spacing:inherit] placeholder:text-mystic-mute not-focus:cursor-pointer disabled:cursor-not-allowed"
+          className="absolute inset-0 size-full resize-none overflow-clip rounded-[inherit] bg-transparent selection:bg-mystic-ink/15 py-[calc(0.375rem+var(--mystic-half))] ps-2 pe-8.5 text-ellipsis text-inherit caret-mystic-ink outline-none [font:inherit] [letter-spacing:inherit] placeholder:text-mystic-mute not-focus:cursor-pointer disabled:cursor-not-allowed"
         />
-        <span className="pointer-events-none absolute end-2 top-1.5 grid h-lh w-4.5 place-items-center text-mystic-mute">
+        <span className="pointer-events-none absolute end-2 top-[calc(0.375rem+var(--mystic-half))] grid h-lh w-4.5 place-items-center text-mystic-mute">
           {phase === "idle" ? (
             disabled ? null : (
               <PencilIcon className="col-start-1 row-start-1 size-4 opacity-0 transition-opacity duration-200 group-focus-within/edit:opacity-0! group-hover/edit:opacity-100 pointer-coarse:opacity-60" />

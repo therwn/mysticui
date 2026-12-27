@@ -177,7 +177,7 @@ function TableOfContents({
                   heading.focus({ preventScroll: true })
                 }}
                 className={cn(
-                  "relative block rounded-(--mystic-radius-key) py-1 ps-4 pe-3 text-pretty text-mystic-mute outline-0 -outline-offset-2 outline-(--mystic-ring) transition-colors duration-200 [-webkit-tap-highlight-color:transparent] hover:text-mystic-ink focus-visible:outline-2 aria-[current]:text-mystic-ink pointer-coarse:py-3",
+                  "relative block rounded-(--mystic-radius-key) py-[calc(0.25rem+var(--mystic-half))] ps-4 pe-3 text-pretty text-mystic-mute outline-0 -outline-offset-2 outline-(--mystic-ring) transition-colors duration-200 [-webkit-tap-highlight-color:transparent] hover:text-mystic-ink focus-visible:outline-2 aria-[current]:text-mystic-ink pointer-coarse:py-3",
                   depth === 1 && "ps-7"
                 )}
               >
