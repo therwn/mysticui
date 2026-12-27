@@ -409,6 +409,13 @@ const LockIcon = icon([
   "M8.5 10.5h7a3 3 0 0 1 3 3V17a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3v-3.5a3 3 0 0 1 3-3",
   ["M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5", { y: -2 }],
 ])
+const KeyIcon = icon(
+  [
+    "M12.5 15a3.8 3.8 0 1 1-7.6 0 3.8 3.8 0 0 1 7.6 0",
+    "M11.4 12.3 19 4.7M15.6 8.1l2.8 2.8",
+  ],
+  { turn: 15, waves: 2, from: [8.7, 15] }
+)
 const PersonIcon = icon([
   ["M15.5 8.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0", { y: -1.8 }],
   ["M5.5 19.5a6.5 6.5 0 0 1 13 0", { y: -0.8, after: 60 }],
@@ -654,6 +661,7 @@ export {
   HouseIcon,
   InfoIcon,
   ItalicIcon,
+  KeyIcon,
   LayersIcon,
   LinkIcon,
   ListIcon,
