@@ -240,8 +240,12 @@ function Face({
   if (iconOnly) return <span className="relative flex">{icon}</span>
   return (
     <>
-      {/* Where there is little room, the space at the sides goes before the words are cut */}
-      <span aria-hidden="true" className="w-2 min-w-0 shrink-999" />
+      {/* Where there is little room, the space at the sides goes before the words are cut. The side with an
+          icon is 4px tighter */}
+      <span
+        aria-hidden="true"
+        className={cn("min-w-0 shrink-999", icon ? "w-1" : "w-2")}
+      />
       {icon ? <span className="relative me-1.5 flex">{icon}</span> : null}
       <span className="relative truncate">{label}</span>
       <span aria-hidden="true" className="w-2 min-w-0 shrink-999" />

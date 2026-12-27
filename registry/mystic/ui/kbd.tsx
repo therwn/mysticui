@@ -58,7 +58,7 @@ function Kbd({ keys, onPress, className, ...props }: KbdProps) {
       ref={element}
       data-slot="kbd"
       className={cn(
-        "group/kbd inline-flex shrink-0 gap-1 align-[0.06em] font-sans text-xs/5 font-medium whitespace-nowrap text-mystic-mute select-none in-data-[slot=button]:ms-2 in-data-[slot=button]:-me-1 in-data-[slot=button]:text-inherit",
+        "group/kbd inline-flex shrink-0 gap-1 align-[0.06em] font-sans text-xs/5 font-medium whitespace-nowrap text-mystic-mute select-none in-data-[slot=button]:ms-2 in-data-[slot=button]:-me-1.5 in-data-[slot=button]:text-inherit",
         className
       )}
       {...props}

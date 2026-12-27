@@ -76,7 +76,11 @@ function Alert({
           data-tone={tone}
           // The sign moves when the pointer comes, as the icon of a button does
           data-icon-trigger=""
-          className="mystic-note grid grid-cols-[var(--mystic-height-small)_minmax(0,1fr)_auto_auto] items-center rounded-(--mystic-radius-toast) px-(--mystic-pad) py-(--mystic-pad-small) text-sm/5"
+          className={cn(
+            "mystic-note grid grid-cols-[var(--mystic-height-small)_minmax(0,1fr)_auto_auto] items-center rounded-(--mystic-radius-toast) p-(--mystic-pad-small) text-sm/5",
+            // Two lines make 16px above and below the sign, so it gets as much at the side
+            children && "px-4"
+          )}
         >
           <span
             data-tone={tone}
@@ -106,7 +110,7 @@ function Alert({
                 setClosed(true)
                 onClose()
               }}
-              className="relative col-start-4 row-start-1 -me-1 grid size-(--mystic-height-small) cursor-pointer place-items-center rounded-(--mystic-radius-small) text-mystic-mute outline-0 outline-(--mystic-ring) transition-colors duration-200 [-webkit-tap-highlight-color:transparent] hover:text-mystic-ink focus-visible:outline-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:inset-y-[calc(var(--mystic-half)-.375rem)]"
+              className="relative col-start-4 row-start-1 grid size-(--mystic-height-small) cursor-pointer place-items-center rounded-(--mystic-radius-small) text-mystic-mute outline-0 outline-(--mystic-ring) transition-colors duration-200 [-webkit-tap-highlight-color:transparent] hover:text-mystic-ink focus-visible:outline-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:inset-y-[calc(var(--mystic-half)-.375rem)]"
             >
               <CloseIcon />
             </button>

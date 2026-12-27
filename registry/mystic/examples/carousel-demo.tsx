@@ -37,7 +37,7 @@ export default function CarouselDemo() {
         <Card key={voice.name}>
           <CardText className="flex h-full flex-col justify-between gap-6">
             <p className="text-base/6 text-pretty">{voice.text}</p>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 pb-2">
               <Avatar name={voice.name} />
               <div>
                 <p className="font-medium">{voice.name}</p>

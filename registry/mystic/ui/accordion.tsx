@@ -89,7 +89,11 @@ function AccordionItem({
             // One line makes 48px, two lines 60px. The side with an icon is 4px tighter
             "group/trigger flex w-full cursor-pointer items-center gap-2 rounded-[inherit] px-(--mystic-pad) py-[calc(0.875rem+var(--mystic-half))] text-start font-medium outline-none select-none [-webkit-tap-highlight-color:transparent] data-disabled:cursor-not-allowed [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5",
             description && "py-[calc(0.625rem+var(--mystic-half))]",
-            icon && "ps-(--mystic-pad-small)"
+            icon && !description && "ps-(--mystic-pad-small)",
+            // The row is higher, so what stands at its ends moves in as well
+            icon &&
+              description &&
+              "gap-3 px-[calc(1.1875rem+var(--mystic-half))]"
           )}
         >
           {icon}
@@ -113,7 +117,10 @@ function AccordionItem({
           className={cn(
             // It only fades. Moving it would change the height that is measured for the panel
             "mystic-inlay px-(--mystic-pad) pb-(--mystic-pad) text-pretty wrap-anywhere text-mystic-mute transition-opacity duration-250 group-data-ending-style/panel:opacity-0 group-data-ending-style/panel:duration-150 group-data-starting-style/panel:opacity-0 motion-reduce:transition-none",
-            icon && "ps-[calc(2.375rem+var(--mystic-half))]"
+            icon && !description && "ps-[calc(2.375rem+var(--mystic-half))]",
+            icon &&
+              description &&
+              "ps-[calc(3.0625rem+var(--mystic-half))] pe-[calc(1.1875rem+var(--mystic-half))]"
           )}
         >
           {children}

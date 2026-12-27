@@ -366,7 +366,7 @@ function SortableList<Item extends { id: string }>({
           >
             <div
               className={cn(
-                "mystic-plate flex min-h-(--mystic-height-control) items-center rounded-(--mystic-radius-control) pe-(--mystic-pad) select-none",
+                "mystic-plate flex min-h-(--mystic-height-control) items-center rounded-(--mystic-radius-control) select-none",
                 !disabled && "pointer-fine:cursor-grab",
                 held && "pointer-fine:cursor-grabbing",
                 held?.id === item.id &&
@@ -396,7 +396,8 @@ function SortableList<Item extends { id: string }>({
               >
                 <GripIcon />
               </button>
-              <div className="min-w-0 flex-1 py-(--mystic-pad-row) ps-1">
+              {/* A Button at the end is as far from the side as from above and below */}
+              <div className="min-w-0 flex-1 py-2 ps-1 pe-(--mystic-pad) has-[>*>button]:pe-2">
                 {children(item, index)}
               </div>
             </div>

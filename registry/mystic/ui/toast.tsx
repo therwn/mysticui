@@ -192,7 +192,7 @@ function ToastItem({
       />
       <ToastPrimitive.Content
         data-slot="toast-content"
-        className="mystic-inlay relative grid min-h-[calc(3.5rem+var(--mystic-step))] grid-cols-[1.125rem_minmax(0,1fr)_auto_auto] items-center gap-x-3 py-(--mystic-pad-small) pe-(--mystic-pad-small) ps-[calc(1.1875rem+var(--mystic-half))] transition-opacity duration-250 data-behind:opacity-0 data-expanded:opacity-100 motion-reduce:transition-none"
+        className="mystic-inlay relative grid min-h-[calc(3.5rem+var(--mystic-step))] grid-cols-[1.125rem_minmax(0,1fr)_auto_auto] items-center gap-x-3 py-(--mystic-pad-row) pe-(--mystic-pad-small) ps-[calc(1.1875rem+var(--mystic-half))] transition-opacity duration-250 data-behind:opacity-0 data-expanded:opacity-100 motion-reduce:transition-none"
       >
         {status ? <StatusIcon status={status} /> : <InfoIcon />}
         <div>

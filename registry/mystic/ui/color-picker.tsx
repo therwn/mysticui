@@ -152,7 +152,7 @@ function ColorPicker({
       )}
       <span
         className={cn(
-          "absolute top-[calc(0.75rem+var(--mystic-half))] end-(--mystic-pad) size-6 rounded-(--mystic-radius-key)",
+          "absolute top-[calc(0.75rem+var(--mystic-half))] end-(--mystic-pad-small) size-6 rounded-(--mystic-radius-key)",
           current ? "mystic-swatch" : "mystic-well"
         )}
         style={{ "--mystic-swatch": dot } as React.CSSProperties}
