@@ -248,7 +248,7 @@ function ScrollBar({
         className={cn(
           "absolute rounded-full bg-(--mystic-bar) duration-200 group-hover/bar:bg-(--mystic-bar-held) group-data-held/bar:bg-(--mystic-bar-held)",
           sideways
-            ? "bottom-1 h-1 transition-[height,background-color] group-hover/bar:h-1.5 group-data-held/bar:h-1.5"
+            ? "bottom-1 left-0 h-1 transition-[height,background-color] group-hover/bar:h-1.5 group-data-held/bar:h-1.5"
             : "end-1 w-1 transition-[width,background-color] group-hover/bar:w-1.5 group-data-held/bar:w-1.5"
         )}
       />

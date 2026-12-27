@@ -102,7 +102,7 @@ function Textarea({
               />
             }
             className={cn(
-              "peer absolute inset-0 block size-full resize-none scroll-pt-[calc(1.375rem+var(--mystic-half))] scroll-pb-[calc(0.875rem+var(--mystic-half))] rounded-[inherit] bg-transparent px-(--mystic-pad) pt-[calc(1.375rem+var(--mystic-half))] pb-[calc(0.875rem+var(--mystic-half))] text-inherit caret-mystic-ink outline-none [scrollbar-color:var(--mystic-highlight)_transparent] [scrollbar-width:thin] placeholder:text-mystic-mute placeholder:opacity-0 placeholder:transition-opacity placeholder:duration-200 group-data-status/field:pe-[calc(2.625rem+var(--mystic-half))] focus:placeholder:opacity-85 disabled:cursor-not-allowed",
+              "peer absolute inset-0 block size-full resize-none scroll-pt-[calc(1.375rem+var(--mystic-half))] scroll-pb-[calc(0.875rem+var(--mystic-half))] rounded-[inherit] bg-transparent px-(--mystic-pad) pt-[calc(1.375rem+var(--mystic-half))] pb-[calc(0.875rem+var(--mystic-half))] text-inherit caret-mystic-ink outline-none not-focus:transition-[color] not-focus:delay-120 not-focus:duration-150 not-focus:placeholder-shown:text-transparent motion-reduce:transition-none [scrollbar-color:var(--mystic-highlight)_transparent] [scrollbar-width:thin] placeholder:text-mystic-mute placeholder:opacity-0 placeholder:transition-opacity placeholder:duration-200 group-data-status/field:pe-[calc(2.625rem+var(--mystic-half))] focus:placeholder:opacity-85 disabled:cursor-not-allowed",
               // Text that scrolls away fades out below the label and above the counter
               limit === undefined
                 ? "[mask-image:linear-gradient(transparent_calc(18px+var(--mystic-half)),#000_calc(26px+var(--mystic-half)))]"

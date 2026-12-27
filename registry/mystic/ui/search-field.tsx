@@ -198,7 +198,7 @@ function SearchField({
               typed && "translate-x-1.5 opacity-0 rtl:-translate-x-1.5"
             )}
           >
-            {label}
+            <span className="truncate">{label}</span>
           </span>
           <span
             ref={old}

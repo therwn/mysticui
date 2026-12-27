@@ -348,6 +348,31 @@ const StopIcon = icon(
   ],
   { scale: [0.8, 0.8] }
 )
+const PointerIcon = icon(
+  [
+    "M5.8 6.9 10 18.3a1 1 0 0 0 1.88-.02l1.45-4.1a1 1 0 0 1 .6-.6l4.1-1.45a1 1 0 0 0 .02-1.88L6.9 5.8a.9.9 0 0 0-1.1 1.1Z",
+  ],
+  { x: -1.4, y: -1.4 }
+)
+const PlayIcon = icon(
+  [
+    "M8.5 6.7v10.6a1.2 1.2 0 0 0 1.83 1.02l8.5-5.3a1.2 1.2 0 0 0 0-2.04l-8.5-5.3A1.2 1.2 0 0 0 8.5 6.7Z",
+  ],
+  { x: 1.6 }
+)
+const PauseIcon = icon([
+  ["M9 6.5v11", { y: -1.4 }],
+  ["M15 6.5v11", { y: 1.4 }],
+])
+const SoundIcon = icon([
+  "M5.5 10v4a.5.5 0 0 0 .5.5h2l3.5 3V6.5l-3.5 3H6a.5.5 0 0 0-.5.5Z",
+  ["M14.5 9.5a3.5 3.5 0 0 1 0 5", { x: 1 }],
+  ["M17 7a7 7 0 0 1 0 10", { x: 1.6, after: 60 }],
+])
+const MuteIcon = icon([
+  "M5.5 10v4a.5.5 0 0 0 .5.5h2l3.5 3V6.5l-3.5 3H6a.5.5 0 0 0-.5.5Z",
+  ["m15 10 4 4M19 10l-4 4", { scale: [0.7, 0.7], from: [17, 12] }],
+])
 const AttachIcon = icon(
   ["M18 8.5V15a6 6 0 0 1-12 0V7.75a4 4 0 0 1 8 0V15a2 2 0 0 1-4 0V8.5"],
   { turn: -12, waves: 3, from: [12, 4] }
@@ -639,19 +664,24 @@ export {
   MobileIcon,
   MoonIcon,
   MotionIcon,
+  MuteIcon,
   PanelIcon,
+  PauseIcon,
   PencilIcon,
   PersonIcon,
   PictureIcon,
   PipetteIcon,
+  PlayIcon,
   PlugIcon,
   PlusIcon,
+  PointerIcon,
   RetryIcon,
   ScreenIcon,
   SearchIcon,
   SettingsIcon,
   ShareIcon,
   SmileIcon,
+  SoundIcon,
   StarIcon,
   StopIcon,
   SuccessIcon,
