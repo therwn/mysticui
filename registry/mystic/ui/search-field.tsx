@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 import { prefersReducedMotion } from "@/lib/mystic-motion"
 import { FieldControl, useFormReset } from "@/components/mystic/field"
 import { CloseIcon } from "@/components/mystic/icons"
-import { Kbd } from "@/components/mystic/kbd"
+import { Kbd, useMac } from "@/components/mystic/kbd"
 import { SearchMark } from "@/components/mystic/marks"
 import { RollingNumber } from "@/components/mystic/rolling-number"
 
@@ -33,7 +33,7 @@ type SearchFieldProps = Omit<
   /** How many were found. Shown at the end while something is typed, and read out. */
   found?: number
   foundLabel?: (found: number) => string
-  /** One key that puts the cursor here from anywhere on the page, such as "/". */
+  /** The keys that put the cursor here from anywhere on the page: "/", or "mod+j", which is ⌘ J on a Mac. */
   shortcut?: string
   clearLabel?: string
   /** Applies to the whole field, for example its width. */
@@ -62,6 +62,7 @@ function SearchField({
   const root = React.useRef<HTMLDivElement>(null)
   const input = React.useRef<HTMLInputElement>(null)
   const old = React.useRef<HTMLSpanElement>(null)
+  const mac = useMac()
   const timer = React.useRef(0)
   const asked = React.useRef<{ value: string; stop: AbortController }>(null)
 
@@ -89,23 +90,6 @@ function SearchField({
     },
     []
   )
-
-  React.useEffect(() => {
-    if (!shortcut || disabled) return
-    const press = (event: KeyboardEvent) => {
-      if (event.key !== shortcut || event.defaultPrevented) return
-      if (event.ctrlKey || event.metaKey || event.altKey) return
-      const at = event.target
-      if (at instanceof HTMLElement && at.closest(writes)) return
-      // Behind a dialog it cannot be reached
-      if (input.current?.closest("[inert], [aria-hidden=true]")) return
-      event.preventDefault()
-      input.current?.focus()
-      input.current?.select()
-    }
-    document.addEventListener("keydown", press)
-    return () => document.removeEventListener("keydown", press)
-  }, [shortcut, disabled])
 
   async function search(next: string) {
     window.clearTimeout(timer.current)
@@ -157,7 +141,7 @@ function SearchField({
       ref={root}
       role="search"
       data-slot="search-field"
-      className={cn("text-start", className)}
+      className={cn("group/search text-start", className)}
     >
       <FieldControl
         status="idle"
@@ -177,7 +161,7 @@ function SearchField({
             // The label is a layer of its own, so that it can fade
             aria-label={label}
             aria-busy={searching || undefined}
-            aria-keyshortcuts={shortcut}
+            aria-keyshortcuts={shortcut && spokenKeys(shortcut, mac)}
             disabled={disabled}
             {...props}
             ref={setRef}
@@ -199,20 +183,37 @@ function SearchField({
             className="absolute inset-0 size-full rounded-[inherit] bg-transparent ps-[calc(2.375rem+var(--mystic-half))] text-inherit caret-mystic-ink outline-none disabled:cursor-not-allowed pointer-coarse:text-base/5 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
           />
           <span
-            aria-hidden="true"
-            className={cn(
-              words,
-              "text-mystic-mute [transition:opacity_.16s_ease-out,translate_var(--mystic-duration)_var(--mystic-ease)] motion-reduce:transition-none",
-              typed && "translate-x-1.5 opacity-0 rtl:-translate-x-1.5"
-            )}
-          >
-            <span className="truncate">{label}</span>
-          </span>
-          <span
             ref={old}
             aria-hidden="true"
             className={cn(words, "invisible")}
           />
+        </span>
+        {/* Over the whole field: while it is empty there is no number and no cross */}
+        <span
+          className={cn(
+            words,
+            "gap-2 pe-[calc((var(--mystic-height-button)-1.25rem)/2)] text-mystic-mute [transition:opacity_.16s_ease-out,translate_var(--mystic-duration)_var(--mystic-ease)] motion-reduce:transition-none",
+            typed && "translate-x-1.5 opacity-0 rtl:-translate-x-1.5"
+          )}
+        >
+          <span aria-hidden="true" className="min-w-0 flex-1 truncate">
+            {label}
+          </span>
+          {shortcut ? (
+            <Kbd
+              aria-hidden="true"
+              keys={shortcut}
+              onPress={
+                disabled
+                  ? undefined
+                  : () => {
+                      input.current?.focus()
+                      input.current?.select()
+                    }
+              }
+              className="transition-opacity duration-200 group-focus-within/search:opacity-0 pointer-coarse:hidden"
+            />
+          ) : null}
         </span>
         {count === undefined ? null : (
           <span
@@ -228,16 +229,6 @@ function SearchField({
           </span>
         )}
         <span className="relative grid size-(--mystic-height-button) shrink-0 place-items-center">
-          {shortcut ? (
-            <Kbd
-              aria-hidden="true"
-              keys={shortcut}
-              className={cn(
-                "pointer-events-none absolute transition-opacity duration-200 in-focus-within:opacity-0 pointer-coarse:hidden",
-                typed && "opacity-0"
-              )}
-            />
-          ) : null}
           <button
             type="button"
             aria-label={clearLabel}
@@ -263,8 +254,24 @@ function SearchField({
 const words =
   "pointer-events-none absolute inset-y-0 start-[calc(2.375rem+var(--mystic-half))] end-0 flex items-center overflow-clip whitespace-pre pointer-coarse:text-base/5"
 
-const writes =
-  "input:not([type=checkbox], [type=radio], [type=button], [type=range]), textarea, select, [contenteditable=true], [role=textbox], [role=combobox]"
+const spoken: Record<string, string> = {
+  ctrl: "Control",
+  alt: "Alt",
+  shift: "Shift",
+}
+
+/** The keys as a screen reader wants them: "Control+J". */
+const spokenKeys = (keys: string, mac: boolean) =>
+  keys
+    .split(/\+(?=.)/)
+    .map((key) =>
+      key === "mod"
+        ? mac
+          ? "Meta"
+          : "Control"
+        : (spoken[key] ?? key.toUpperCase())
+    )
+    .join("+")
 
 /** The words that were typed go off to the side they are read to, instead of being gone at once. */
 function leave(place: HTMLElement | null, text: string) {

@@ -20,7 +20,7 @@ import { SearchField } from "@/components/mystic/search-field"
 | `loading` | `boolean` | from `onSearch` | Turns the lens, if you hold the state yourself |
 | `found` | `number` | | How many were found. Seen while something is typed, and read out |
 | `foundLabel` | `(found) => string` | `"12 found"` | |
-| `shortcut` | `string` | | One key that puts the cursor here from anywhere on the page: `"/"` |
+| `shortcut` | `string` | | The keys that put the cursor here from anywhere on the page, written as in Kbd: `"/"` or `"mod+j"`, which is ⌘ J on a Mac and Ctrl J everywhere else. Shown at the end while the field is empty |
 | `clearLabel` | `string` | `"Clear"` | Names the button that empties it |
 | `name`, `disabled`, `ref` and the rest of an `<input>` | | | The `ref` is the `<input>` |
 | `className` | `string` | | Goes to the whole field. Use it for width and grid placement only |
