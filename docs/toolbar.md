@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/toolbar`
 
-Tools in a row, for a text, a picture or a board. Tab stops there once, the arrow keys go from tool to tool, and what has no room waits in a menu.
+Row of tools that moves what doesn’t fit into a menu. Tab stops there once, the arrow keys go from tool to tool, and what has no room waits in a menu.
 
 ```tsx
 import { Toolbar, type Tool } from "@/components/mystic/toolbar"

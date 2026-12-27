@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/kbd`
 
-The keys of a shortcut, as they are written on the keyboard at hand: ⌘ K on a Mac, Ctrl K everywhere else. With `onPress` it also listens for them, and the keys go down when they are pressed.
+Keyboard shortcuts, for Mac and Windows. With `onPress` it also listens for them, and the keys go down when they are pressed.
 
 ```tsx
 import { Kbd } from "@/components/mystic/kbd"

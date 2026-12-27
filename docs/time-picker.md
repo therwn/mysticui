@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/time-picker`
 
-Takes a time of day. The field opens into a list of times, as in a calendar app, and one press takes one. Any other minute is typed into the same field.
+Time field with a list of times. The field opens into a list of times, as in a calendar app, and one press takes one. Any other minute is typed into the same field.
 
 ```tsx
 import { TimePicker } from "@/components/mystic/time-picker"

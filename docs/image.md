@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/image`
 
-A picture that keeps its room and clears up when it is there.
+Image with a loading and an error state.
 
 ```tsx
 import { Image } from "@/components/mystic/image"

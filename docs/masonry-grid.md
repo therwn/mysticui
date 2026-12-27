@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/masonry-grid`
 
-Things of different heights side by side, without holes between them.
+Masonry layout for items of different heights.
 
 ```tsx
 import { MasonryGrid } from "@/components/mystic/masonry-grid"

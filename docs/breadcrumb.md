@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/breadcrumb`
 
-Shows where this page is and leads back up. Always one line: steps that have no room wait in a menu behind three dots, and come back when there is room.
+Breadcrumb navigation that collapses in narrow spaces. Always one line: steps that have no room wait in a menu behind three dots, and come back when there is room.
 
 ```tsx
 import { Breadcrumb } from "@/components/mystic/breadcrumb"

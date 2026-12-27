@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/radio-group`
 
-Picks one out of a few options that are all in view. One peg moves from option to option. Takes the same `options` as Select, so one can replace the other.
+Radio buttons for picking one option. One peg moves from option to option. Takes the same `options` as Select, so one can replace the other.
 
 ```tsx
 import { RadioGroup } from "@/components/mystic/radio-group"

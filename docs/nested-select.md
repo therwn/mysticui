@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/nested-select`
 
-A choice over several levels. The next level slides into the same list, on a phone as well as on a large screen.
+Select for options with several levels. The next level slides into the same list, on a phone as well as on a large screen.
 
 ```tsx
 import {

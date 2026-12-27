@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/stepper`
 
-Shows how far someone is in something that takes a few steps, and holds what belongs to each. One stone goes from step to step and leaves a check behind.
+Step indicator for multi-step tasks. One stone goes from step to step and leaves a check behind.
 
 ```tsx
 import { Stepper, StepperContent } from "@/components/mystic/stepper"

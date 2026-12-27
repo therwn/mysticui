@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/action-bar`
 
-Comes up at the bottom when something is selected, with what can be done with all of it. The number rolls, and with nothing selected the bar goes back down.
+Bar with actions for the selected items. The number rolls, and with nothing selected the bar goes back down.
 
 ```tsx
 import { ActionBar } from "@/components/mystic/action-bar"

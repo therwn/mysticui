@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/file-card`
 
-A file that is there already, such as in a message or on an order.
+File with its name, type and size.
 
 ```tsx
 import { FileCard } from "@/components/mystic/file-card"

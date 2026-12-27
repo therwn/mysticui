@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/emoji-picker`
 
-About 550 emojis that people really use, with a search that knows what they mean.
+Emoji picker with search.
 
 ```tsx
 import { EmojiPanel, EmojiPicker } from "@/components/mystic/emoji-picker"

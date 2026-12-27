@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/prompt`
 
-Where a person writes to an assistant. It grows with the question, takes files, and its send button turns into one that stops the answer.
+Chat input with attachments and a stop button. It grows with the question, takes files, and its send button turns into one that stops the answer.
 
 ```tsx
 import { Prompt } from "@/components/mystic/prompt"

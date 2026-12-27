@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/tour`
 
-Shows a page one thing at a time. The page gets darker, a light slides from one thing to the next, and a card with a few words goes along.
+Guided product tour. The page gets darker, a light slides from one thing to the next, and a card with a few words goes along.
 
 ```tsx
 import { Tour } from "@/components/mystic/tour"

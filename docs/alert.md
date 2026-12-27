@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/alert`
 
-Something about this page or form that stays until it is no longer true: a payment that failed, a plan that ends, work that is saved only on this device. It lies in the page, between the other content.
+Inline message for info, success, warnings and errors. It lies in the page, between the other content.
 
 ```tsx
 import { Alert } from "@/components/mystic/alert"

@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/log-view`
 
-Lines that keep coming, such as those of a build or a server.
+Live log that follows new lines.
 
 ```tsx
 import { LogView, type LogLine } from "@/components/mystic/log-view"

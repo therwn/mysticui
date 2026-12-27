@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/mention-field`
 
-A Textarea that knows people. After an @ it shows who is meant, and marks the name in the text.
+Textarea with @mentions. After an @ it shows who is meant, and marks the name in the text.
 
 ```tsx
 import { MentionField, MentionText, type MentionOption } from "@/components/mystic/mention-field"

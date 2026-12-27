@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/country-select`
 
-Every country with its flag. A Combobox that already knows its options.
+Country select with flags and search. A Combobox that already knows its options.
 
 ```tsx
 import { CountrySelect, Flag } from "@/components/mystic/country-select"

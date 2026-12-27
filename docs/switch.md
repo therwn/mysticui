@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/switch`
 
-Turns one setting on or off, and it takes effect at once. The words are at the start of the row and the switch at the end, so a list of them lines up.
+Switch with saving and failed states. The words are at the start of the row and the switch at the end, so a list of them lines up.
 
 ```tsx
 import { Switch, type SwitchStatus } from "@/components/mystic/switch"

@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/virtual-list`
 
-A list with any number of rows that all are there already. Only those that can be seen are drawn.
+List that renders only the visible rows. Only those that can be seen are drawn.
 
 ```tsx
 import {

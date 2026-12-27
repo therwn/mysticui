@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/phone-field`
 
-Takes a phone number of any country, in one field. The digits stand in their groups while they are typed, and a pasted number finds its country.
+Phone number field with country detection. The digits stand in their groups while they are typed, and a pasted number finds its country.
 
 ```tsx
 import { PhoneField } from "@/components/mystic/phone-field"

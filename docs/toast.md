@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/toast`
 
-Says briefly what has just happened, at the bottom of the window. It comes up as a small circle, opens to its text, and leaves by itself.
+Short notification with an optional action. It comes up as a small circle, opens to its text, and leaves by itself.
 
 ```tsx
 import { Toaster, toast } from "@/components/mystic/toast"

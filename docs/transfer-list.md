@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/transfer-list`
 
-Two lists side by side: what there is, and what was chosen. What is pressed flies over to the other one.
+Moves items between two lists. What is pressed flies over to the other one.
 
 ```tsx
 import { TransferList } from "@/components/mystic/transfer-list"

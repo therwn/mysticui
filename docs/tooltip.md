@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/tooltip`
 
-Says in a few words what a button does, when the pointer rests on it or the keyboard reaches it.
+Short hint on hover or focus.
 
 ```tsx
 import { Tooltip, TooltipGroup } from "@/components/mystic/tooltip"

@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/avatar`
 
-Shows a person as a picture, or as initials where there is none. `AvatarGroup` lays several over each other, with a gap that is really cut out, so it fits on any ground.
+Profile picture with initials as fallback, alone or in a group. `AvatarGroup` lays several over each other, with a gap that is really cut out, so it fits on any ground.
 
 ```tsx
 import { Avatar, AvatarGroup } from "@/components/mystic/avatar"

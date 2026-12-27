@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/skeleton`
 
-Stands where something is on its way, in its size. One light runs over all pieces together, and what has been loaded comes out behind it.
+Loading placeholder. One light runs over all pieces together, and what has been loaded comes out behind it.
 
 ```tsx
 import { Skeleton, SkeletonGroup, SkeletonText } from "@/components/mystic/skeleton"

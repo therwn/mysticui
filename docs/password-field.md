@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/password-field`
 
-A password that can be looked at. Its dots turn into letters one after the other. For a new password, it shows how hard it is to guess.
+Password field with a show button and a strength meter. Its dots turn into letters one after the other. For a new password, it shows how hard it is to guess.
 
 ```tsx
 import { PasswordField } from "@/components/mystic/password-field"

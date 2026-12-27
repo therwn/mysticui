@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/answer`
 
-What an assistant says, while it says it. It reads Markdown, evens out the lumps the text arrives in, and no line that already stands jumps.
+Streaming Markdown for AI answers. It reads Markdown, evens out the lumps the text arrives in, and no line that already stands jumps.
 
 ```tsx
 import { Answer } from "@/components/mystic/answer"

@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/form`
 
-Checks the fields when it is sent, says at each of them what is wrong, and goes to the first one. Its button knows how much is left and whether it is being sent.
+Form with validation that focuses the first error. Its button knows how much is left and whether it is being sent.
 
 ```tsx
 import { Form, FormButton } from "@/components/mystic/form"

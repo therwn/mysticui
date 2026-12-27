@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/read-more`
 
-The start of a long text. The rest grows out of its last line.
+Long text behind a Read more button. The rest grows out of its last line.
 
 ```tsx
 import { ReadMore } from "@/components/mystic/read-more"

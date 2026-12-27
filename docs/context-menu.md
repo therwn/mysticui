@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/context-menu`
 
-The menu of a right click, or of a long press on touch. It unfolds from the point that was pressed. The rows are the same as in Menu and come from there.
+Right-click menu, with long press on touch screens. It unfolds from the point that was pressed. The rows are the same as in Menu and come from there.
 
 ```tsx
 import {

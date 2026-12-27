@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/page-dots`
 
-Which one of how many, as a row of dots. For a few pictures or pages that are looked through one by one.
+Dots for the current page or slide. For a few pictures or pages that are looked through one by one.
 
 ```tsx
 import { PageDots } from "@/components/mystic/page-dots"

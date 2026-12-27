@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/tabs`
 
-Switches between sections that share one place. The chosen tab slides, the content comes from the side of its tab, and the height goes along. The same four parts as in shadcn/ui.
+Tabs for switching between sections. The chosen tab slides, the content comes from the side of its tab, and the height goes along. The same four parts as in shadcn/ui.
 
 ```tsx
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/mystic/tabs"

@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/currency-field`
 
-Takes an amount of money and writes it like the language does while it is typed. The symbol stands where the language puts it, and the currency can be chosen.
+Money field that formats the amount while typing. The symbol stands where the language puts it, and the currency can be chosen.
 
 ```tsx
 import { CurrencyField } from "@/components/mystic/currency-field"

@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/loading-bar`
 
-A line at the top of the window while the next page is on its way.
+Loading bar at the top of the page.
 
 ```tsx
 import { LoadingBar } from "@/components/mystic/loading-bar"

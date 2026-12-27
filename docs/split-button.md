@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/split-button`
 
-One button with two parts: the way most people want at a press, and the other ways behind an arrow.
+Button with a main action and a menu of alternatives.
 
 ```tsx
 import { SplitButton } from "@/components/mystic/split-button"

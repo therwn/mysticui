@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/file-upload`
 
-Takes files by dropping or choosing them, and shows how each one is doing. The sheets of paper fan out when files come near, and every file flies from where it was let go into its own row.
+File drop area with validation and upload progress. The sheets of paper fan out when files come near, and every file flies from where it was let go into its own row.
 
 ```tsx
 import { FileUpload, type UploadFile } from "@/components/mystic/file-upload"

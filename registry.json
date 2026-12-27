@@ -974,7 +974,7 @@
     {
       "name": "button",
       "title": "Button",
-      "description": "Starts a task and shows how it went, in place.",
+      "description": "Button with loading, success and error states.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
@@ -1034,7 +1034,7 @@
     {
       "name": "copy-button",
       "title": "CopyButton",
-      "description": "Puts a text on the clipboard and says so in its own place, without changing its size.",
+      "description": "Copies text to the clipboard and confirms it in place.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/button",
@@ -1070,7 +1070,7 @@
     {
       "name": "like-button",
       "title": "LikeButton",
-      "description": "A heart that fills, with how many others like it.",
+      "description": "Like button with a count.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/button",
@@ -1108,7 +1108,7 @@
     {
       "name": "floating-button",
       "title": "FloatingButton",
-      "description": "The one thing that is done most on a page, in the corner and always in reach. Opens into a list of a few.",
+      "description": "Floating action button, with one or several actions.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/button",
@@ -1145,7 +1145,7 @@
     {
       "name": "split-button",
       "title": "SplitButton",
-      "description": "The usual way at a press, and the other ways behind an arrow. One button with two parts.",
+      "description": "Button with a main action and a menu of alternatives.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/button",
@@ -1183,7 +1183,7 @@
     {
       "name": "button-group",
       "title": "ButtonGroup",
-      "description": "Buttons that belong together, on one tray.",
+      "description": "Group of related buttons.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/button"
@@ -1219,7 +1219,7 @@
     {
       "name": "toolbar",
       "title": "Toolbar",
-      "description": "Tools in a row with one stop for Tab. What has no room waits in a menu.",
+      "description": "Row of tools that moves what doesn’t fit into a menu.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1258,7 +1258,7 @@
     {
       "name": "action-bar",
       "title": "ActionBar",
-      "description": "Comes up when something is selected, with what can be done with all of it. The number rolls.",
+      "description": "Bar with actions for the selected items.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/button",
@@ -1301,7 +1301,7 @@
     {
       "name": "input",
       "title": "Input",
-      "description": "Takes text, with the label inside, a message below and the status in place.",
+      "description": "Text field with label, message and validation states.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1355,7 +1355,7 @@
     {
       "name": "password-field",
       "title": "PasswordField",
-      "description": "A password that can be looked at. For a new one, it shows how hard it is to guess.",
+      "description": "Password field with a show button and a strength meter.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1396,7 +1396,7 @@
     {
       "name": "search-field",
       "title": "SearchField",
-      "description": "Finds while you type. Waits for a pause, stops the search before, and says how many were found.",
+      "description": "Search field with loading state and result count.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1438,7 +1438,7 @@
     {
       "name": "textarea",
       "title": "Textarea",
-      "description": "Input for more than one line. Grows with the text.",
+      "description": "Text field for several lines that grows with its content.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1476,7 +1476,7 @@
     {
       "name": "mention-field",
       "title": "MentionField",
-      "description": "A Textarea that suggests people after an @, and marks the names in the text.",
+      "description": "Textarea with @mentions.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1522,7 +1522,7 @@
     {
       "name": "emoji-picker",
       "title": "EmojiPicker",
-      "description": "About 550 emojis with a search that knows what people mean, behind a button or on the page.",
+      "description": "Emoji picker with search.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/button",
@@ -1566,7 +1566,7 @@
     {
       "name": "select",
       "title": "Select",
-      "description": "Picks one option from a list. The field itself grows into the list and back.",
+      "description": "Select for picking one option.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1624,7 +1624,7 @@
     {
       "name": "combobox",
       "title": "Combobox",
-      "description": "Select for long lists: the open field is a search. Finds words without their accents. One option, or several with multiple.",
+      "description": "Select with search, for one or several options.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1667,7 +1667,7 @@
     {
       "name": "country-select",
       "title": "CountrySelect",
-      "description": "Every country with its flag, found by its name in the language of the page, in English or by its letters.",
+      "description": "Country select with flags and search.",
       "dependencies": [
         "country-flag-icons"
       ],
@@ -1709,7 +1709,7 @@
     {
       "name": "nested-select",
       "title": "NestedSelect",
-      "description": "A choice over several levels, such as a category and its parts. The next level slides into the same list.",
+      "description": "Select for options with several levels.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1752,7 +1752,7 @@
     {
       "name": "number-field",
       "title": "NumberField",
-      "description": "Takes an exact number: typed, or counted with two buttons. Money, units and percent included.",
+      "description": "Number field with stepper buttons and formatting.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1793,7 +1793,7 @@
     {
       "name": "phone-field",
       "title": "PhoneField",
-      "description": "A phone number of any country. Groups the digits, and a pasted code finds its country.",
+      "description": "Phone number field with country detection.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1841,7 +1841,7 @@
     {
       "name": "mask-field",
       "title": "MaskField",
-      "description": "Takes a text with a fixed shape, such as a card number or an IBAN. The signs in between come by themselves.",
+      "description": "Text field with a fixed format, such as a card number.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1880,7 +1880,7 @@
     {
       "name": "currency-field",
       "title": "CurrencyField",
-      "description": "Takes an amount of money, written like the language does while it is typed. The currency can be chosen.",
+      "description": "Money field that formats the amount while typing.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1923,7 +1923,7 @@
     {
       "name": "tag-field",
       "title": "TagField",
-      "description": "Makes a tag of every word that is finished. They stand on one line, so the field never gets higher.",
+      "description": "Text field for several tags.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1963,7 +1963,7 @@
     {
       "name": "code-field",
       "title": "CodeField",
-      "description": "Takes a code from an email or an app, with a place for each character. Known as OTP or PIN input.",
+      "description": "Input for one-time codes (OTP) and PINs.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2006,7 +2006,7 @@
     {
       "name": "form",
       "title": "Form",
-      "description": "Checks its fields when it is sent, says what is wrong at each of them, and goes to the first one.",
+      "description": "Form with validation that focuses the first error.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/button",
@@ -2046,7 +2046,7 @@
     {
       "name": "date-picker",
       "title": "DatePicker",
-      "description": "Takes a day or a range of two. The field grows into its calendar, and a day can also be typed.",
+      "description": "Date and date range field with a calendar.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2092,7 +2092,7 @@
     {
       "name": "weekday-picker",
       "title": "WeekdayPicker",
-      "description": "The days of a week that something repeats on. Days beside each other melt into one stretch.",
+      "description": "Picker for the days of a week.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2132,7 +2132,7 @@
     {
       "name": "time-picker",
       "title": "TimePicker",
-      "description": "Takes a time of day. The field opens into a list of times, and typing finds any other minute. Speaks in text such as \"14:30\", never in Date.",
+      "description": "Time field with a list of times.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/combobox",
@@ -2171,7 +2171,7 @@
     {
       "name": "duration-field",
       "title": "DurationField",
-      "description": "How long something takes, as hours and minutes side by side. The value is a number of minutes.",
+      "description": "Field for a length of time, such as 1 h 30 min.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2216,7 +2216,7 @@
     {
       "name": "calendar",
       "title": "Calendar",
-      "description": "A month to choose a day or a range from, on a page of its own. In a form, use DatePicker.",
+      "description": "Inline calendar for a date or a range.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/button",
@@ -2255,7 +2255,7 @@
     {
       "name": "file-upload",
       "title": "FileUpload",
-      "description": "Takes files by dropping or choosing them, checks them, and shows how far each one is.",
+      "description": "File drop area with validation and upload progress.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2297,7 +2297,7 @@
     {
       "name": "signature",
       "title": "Signature",
-      "description": "A place to sign with a finger, a pen or a mouse. Gives a sharp picture.",
+      "description": "Signature pad for finger, pen or mouse.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2340,7 +2340,7 @@
     {
       "name": "prompt",
       "title": "Prompt",
-      "description": "Where people write to an assistant. Grows with the question, takes files, and stops the answer.",
+      "description": "Chat input with attachments and a stop button.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2385,7 +2385,7 @@
     {
       "name": "slider",
       "title": "Slider",
-      "description": "Sets a number, or a range of two, by dragging. Label and value included.",
+      "description": "Slider for one value or a range.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2423,7 +2423,7 @@
     {
       "name": "checkbox",
       "title": "Checkbox",
-      "description": "Ticks one thing, or several out of a few with CheckboxGroup. Label included.",
+      "description": "Checkbox, alone or in a group.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2476,7 +2476,7 @@
     {
       "name": "radio-group",
       "title": "RadioGroup",
-      "description": "Picks one out of a few options that are all in view. Takes the same options as Select.",
+      "description": "Radio buttons for picking one option.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2514,7 +2514,7 @@
     {
       "name": "choice-cards",
       "title": "ChoiceCards",
-      "description": "Pick one of a few, with room to explain each. One frame goes to the card that is chosen.",
+      "description": "Selectable cards for options with a description.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2552,7 +2552,7 @@
     {
       "name": "transfer-list",
       "title": "TransferList",
-      "description": "Two lists side by side. What is pressed flies over to the other one.",
+      "description": "Moves items between two lists.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/button",
@@ -2592,7 +2592,7 @@
     {
       "name": "switch",
       "title": "Switch",
-      "description": "Turns a setting on or off at once, and shows that it is being saved. Label included.",
+      "description": "Switch with saving and failed states.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2629,7 +2629,7 @@
     {
       "name": "rating",
       "title": "Rating",
-      "description": "Stars that fill up to the pointer. Stars shows an average such as 4.3.",
+      "description": "Star rating, as an input or read-only.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2672,7 +2672,7 @@
     {
       "name": "color-picker",
       "title": "ColorPicker",
-      "description": "A field that holds a color. Opens into the shades, the numbers of rgb, hsl and oklch, tones and a check whether it can be read.",
+      "description": "Color field with a basic and a detailed picker.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2727,7 +2727,7 @@
     {
       "name": "toggle-group",
       "title": "ToggleGroup",
-      "description": "Two to five choices side by side, one of them or several. A segmented control, or the buttons of a toolbar.",
+      "description": "Segmented control for one or several choices.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2765,7 +2765,7 @@
     {
       "name": "theme-switch",
       "title": "ThemeSwitch",
-      "description": "Light, dark or like the system. The new theme grows out of the button that was pressed.",
+      "description": "Switch for light, dark and system theme.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/button",
@@ -2807,7 +2807,7 @@
     {
       "name": "inline-edit",
       "title": "InlineEdit",
-      "description": "Text that is changed where it stands, and saved when the person goes on.",
+      "description": "Text that is edited in place.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2845,7 +2845,7 @@
     {
       "name": "tabs",
       "title": "Tabs",
-      "description": "Switches between sections that share one place. The height follows the content.",
+      "description": "Tabs for switching between sections.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2885,7 +2885,7 @@
     {
       "name": "dialog",
       "title": "Dialog",
-      "description": "Asks for a decision or a few fields. Grows out of the button that opened it and goes back into it.",
+      "description": "Modal dialog for confirmations and short forms.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2945,7 +2945,7 @@
     {
       "name": "drawer",
       "title": "Drawer",
-      "description": "Slides in from the right, on a phone from below, with filters, details or a longer form. Closes with a swipe.",
+      "description": "Panel that slides in from the side, or from below on phones.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2988,7 +2988,7 @@
     {
       "name": "popover",
       "title": "Popover",
-      "description": "Holds a small task beside the button that opens it, while the page stays usable.",
+      "description": "Panel for a small task next to its button.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -3028,7 +3028,7 @@
     {
       "name": "confirm-popover",
       "title": "ConfirmPopover",
-      "description": "Asks once more, right where somebody pressed, and waits for what it does.",
+      "description": "Small confirmation next to the button that was pressed.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/action-row",
@@ -3066,7 +3066,7 @@
     {
       "name": "menu",
       "title": "Menu",
-      "description": "Lists what can be done with something, behind one button. Also choices, links and a second level.",
+      "description": "Dropdown menu with actions, choices and submenus.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -3124,7 +3124,7 @@
     {
       "name": "menubar",
       "title": "Menubar",
-      "description": "The menus of a desktop app in one bar. Once one is open, the next opens as the pointer reaches it.",
+      "description": "Menu bar for desktop-style apps.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -3161,7 +3161,7 @@
     {
       "name": "context-menu",
       "title": "ContextMenu",
-      "description": "The menu of a right click or a long press. Unfolds at the pointer, with the rows of Menu.",
+      "description": "Right-click menu, with long press on touch screens.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -3201,7 +3201,7 @@
     {
       "name": "command",
       "title": "Command",
-      "description": "Everything there is to do or to open, behind one search that Ctrl K opens. A command palette.",
+      "description": "Command palette, opened with a button or Ctrl K.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -3246,7 +3246,7 @@
     {
       "name": "tooltip",
       "title": "Tooltip",
-      "description": "Says in a few words what a button does. Buttons side by side share one bubble that slides.",
+      "description": "Short hint on hover or focus.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -3284,7 +3284,7 @@
     {
       "name": "hover-card",
       "title": "HoverCard",
-      "description": "Shows who or what is behind a link before anyone goes there. Links side by side share one card.",
+      "description": "Preview card for a link.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -3321,7 +3321,7 @@
     {
       "name": "accordion",
       "title": "Accordion",
-      "description": "Splits long content into titles that open in place.",
+      "description": "Collapsible sections.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -3358,7 +3358,7 @@
     {
       "name": "read-more",
       "title": "ReadMore",
-      "description": "The start of a long text. The rest grows out of its last line.",
+      "description": "Long text behind a Read more button.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/icons",
@@ -3393,7 +3393,7 @@
     {
       "name": "card",
       "title": "Card",
-      "description": "Holds what belongs together, with its title and buttons. Can be one large link.",
+      "description": "Container with a title, content and actions.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -3431,7 +3431,7 @@
     {
       "name": "carousel",
       "title": "Carousel",
-      "description": "Slides side by side, to swipe, drag, or move with dots or arrows. Never moves by itself.",
+      "description": "Swipeable slides with dots or arrows.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/button",
@@ -3472,7 +3472,7 @@
     {
       "name": "image",
       "title": "Image",
-      "description": "A picture that keeps its room from the start, clears up when it is there, and says what is missing when it never comes.",
+      "description": "Image with a loading and an error state.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/icons",
@@ -3507,7 +3507,7 @@
     {
       "name": "masonry-grid",
       "title": "MasonryGrid",
-      "description": "Things of different heights, side by side without holes. What comes and goes makes the others move to their new place.",
+      "description": "Masonry layout for items of different heights.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/motion"
@@ -3542,7 +3542,7 @@
     {
       "name": "separator",
       "title": "Separator",
-      "description": "A quiet line between two parts, with a word in it if it needs one.",
+      "description": "Divider with an optional label.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/theme"
@@ -3579,7 +3579,7 @@
     {
       "name": "scroll-area",
       "title": "ScrollArea",
-      "description": "A part that scrolls by itself. Its ends dissolve, and a thin bar shows that there is more.",
+      "description": "Scrollable area with a thin scrollbar.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/list"
@@ -3614,7 +3614,7 @@
     {
       "name": "splitter",
       "title": "Splitter",
-      "description": "Two parts that share the room, with a handle between them. Folds the first one away if it may.",
+      "description": "Two resizable panes.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/motion"
@@ -3651,7 +3651,7 @@
     {
       "name": "swipe-actions",
       "title": "SwipeActions",
-      "description": "A row that is pulled aside for what can be done with it. All the way does the first thing at once.",
+      "description": "List row with swipe actions.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/motion"
@@ -3690,7 +3690,7 @@
     {
       "name": "table",
       "title": "Table",
-      "description": "Lists rows with the same columns. Sorts and selects them, and every row travels to its new place.",
+      "description": "Table with sorting, selection and bulk actions.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/checkbox",
@@ -3734,7 +3734,7 @@
     {
       "name": "details-list",
       "title": "DetailsList",
-      "description": "What is known about one thing, as pairs of a name and a value. The values begin where the longest name ends.",
+      "description": "List of labels and values.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/copy-button"
@@ -3770,7 +3770,7 @@
     {
       "name": "file-card",
       "title": "FileCard",
-      "description": "A file that is there already: its name, its kind and its size, with a way to open, save or remove it.",
+      "description": "File with its name, type and size.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/button",
@@ -3807,7 +3807,7 @@
     {
       "name": "sortable-list",
       "title": "SortableList",
-      "description": "Rows that people put in order by dragging or with the keyboard. The others make room.",
+      "description": "Drag-and-drop list with keyboard support.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/icons",
@@ -3845,7 +3845,7 @@
     {
       "name": "virtual-list",
       "title": "VirtualList",
-      "description": "A list with any number of rows. Only those that can be seen are drawn, and their heights may differ.",
+      "description": "List that renders only the visible rows.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/list"
@@ -3879,7 +3879,7 @@
     {
       "name": "infinite-list",
       "title": "InfiniteList",
-      "description": "A list that loads the next part before its end is reached. It says when that failed, and when there is nothing left.",
+      "description": "List that loads more items on scroll.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/button",
@@ -3916,7 +3916,7 @@
     {
       "name": "live-number",
       "title": "LiveNumber",
-      "description": "A number whose digits roll to the new value. For totals, figures and counts that change.",
+      "description": "Number that animates when it changes.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/language",
@@ -3954,7 +3954,7 @@
     {
       "name": "countdown",
       "title": "Countdown",
-      "description": "Counts down to a moment. Every second rolls away.",
+      "description": "Countdown to a point in time.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/language",
@@ -3990,7 +3990,7 @@
     {
       "name": "relative-time",
       "title": "RelativeTime",
-      "description": "How long ago something was, or how long until it is. It goes on by itself.",
+      "description": "Time such as “2 minutes ago” that updates itself.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/language",
@@ -4026,7 +4026,7 @@
     {
       "name": "pagination",
       "title": "Pagination",
-      "description": "Goes through the pages of a list, always in the same width.",
+      "description": "Pagination for lists and tables.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/icons",
@@ -4061,7 +4061,7 @@
     {
       "name": "page-dots",
       "title": "PageDots",
-      "description": "A dot for each page or picture. The mark runs from one to the next.",
+      "description": "Dots for the current page or slide.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/motion"
@@ -4095,7 +4095,7 @@
     {
       "name": "breadcrumb",
       "title": "Breadcrumb",
-      "description": "Shows the way to this page, always on one line. Steps without room wait in a menu.",
+      "description": "Breadcrumb navigation that collapses in narrow spaces.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/icons",
@@ -4132,7 +4132,7 @@
     {
       "name": "language-select",
       "title": "LanguageSelect",
-      "description": "Every language by its own name, as a button or as a field.",
+      "description": "Language select with native names.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/button",
@@ -4171,7 +4171,7 @@
     {
       "name": "sidebar",
       "title": "Sidebar",
-      "description": "Leads through an app. Folds down to its icons, and becomes a drawer on a phone.",
+      "description": "Collapsible app sidebar, and a drawer on phones.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -4215,7 +4215,7 @@
     {
       "name": "table-of-contents",
       "title": "TableOfContents",
-      "description": "The headings of a long page, with a mark that slides to the one that is being read.",
+      "description": "Table of contents that marks the current section.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/list",
@@ -4250,7 +4250,7 @@
     {
       "name": "bottom-bar",
       "title": "BottomBar",
-      "description": "The main places of an app at the bottom of a phone. The patch slides to the one that is open.",
+      "description": "Bottom navigation for mobile apps.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -4288,7 +4288,7 @@
     {
       "name": "tour",
       "title": "Tour",
-      "description": "Shows a page one thing at a time. The light slides from one to the next, and the card goes along.",
+      "description": "Guided product tour.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -4332,7 +4332,7 @@
     {
       "name": "header",
       "title": "Header",
-      "description": "The bar at the top of a site. All its menus share one panel, which slides from word to word.",
+      "description": "Site header with dropdown menus.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -4373,7 +4373,7 @@
     {
       "name": "stepper",
       "title": "Stepper",
-      "description": "Shows how far someone is in something that takes a few steps. One stone goes from step to step.",
+      "description": "Step indicator for multi-step tasks.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/choice",
@@ -4411,7 +4411,7 @@
     {
       "name": "code-block",
       "title": "CodeBlock",
-      "description": "Code in color with a button that copies it. When the code changes, the lines that stay move to their new place.",
+      "description": "Syntax-highlighted code with a copy button.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -4453,7 +4453,7 @@
     {
       "name": "highlight",
       "title": "Highlight",
-      "description": "A text in which what was looked for is marked, wherever it is, without minding accents and capitals.",
+      "description": "Highlights search terms in text.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/words"
@@ -4488,7 +4488,7 @@
     {
       "name": "json-view",
       "title": "JsonView",
-      "description": "Data to look into, such as the answer of a server. Every level folds, and every value can be copied.",
+      "description": "Collapsible JSON viewer.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/copy-button",
@@ -4524,7 +4524,7 @@
     {
       "name": "log-view",
       "title": "LogView",
-      "description": "Lines that keep coming, such as those of a build. It follows the end, stops when somebody goes up to read, and counts what is new.",
+      "description": "Live log that follows new lines.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/button",
@@ -4564,7 +4564,7 @@
     {
       "name": "qr-code",
       "title": "QRCode",
-      "description": "A QR code, drawn in the browser without any other library. It can carry a sign in its middle.",
+      "description": "QR code, generated in the browser.",
       "dependencies": [],
       "registryDependencies": [],
       "type": "registry:ui",
@@ -4600,7 +4600,7 @@
     {
       "name": "tree",
       "title": "Tree",
-      "description": "Folders inside folders, with one item chosen. Thin lines show what lies in what.",
+      "description": "Tree view for files and nested data.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/icons",
@@ -4637,7 +4637,7 @@
     {
       "name": "empty-state",
       "title": "EmptyState",
-      "description": "Stands where a list will be, and says how it begins.",
+      "description": "Placeholder for empty lists.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/motion"
@@ -4674,7 +4674,7 @@
     {
       "name": "answer",
       "title": "Answer",
-      "description": "What an assistant says, while it says it. Reads Markdown, evens out the pace, and no line jumps.",
+      "description": "Streaming Markdown for AI answers.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/copy-button",
@@ -4715,7 +4715,7 @@
     {
       "name": "thinking",
       "title": "Thinking",
-      "description": "What an assistant does before it answers. Its steps come together in one line when it is done.",
+      "description": "Thinking steps of an AI model.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/answer",
@@ -4754,7 +4754,7 @@
     {
       "name": "kbd",
       "title": "Kbd",
-      "description": "The keys of a shortcut as the keyboard at hand has them. They can listen too, and go down when they are pressed.",
+      "description": "Keyboard shortcuts, for Mac and Windows.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/theme"
@@ -4790,7 +4790,7 @@
     {
       "name": "badge",
       "title": "Badge",
-      "description": "Says the state of what is beside it in one or two words.",
+      "description": "Small status label.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/theme"
@@ -4825,7 +4825,7 @@
     {
       "name": "avatar",
       "title": "Avatar",
-      "description": "Shows a person as a picture, or as initials without one. AvatarGroup lays several over each other.",
+      "description": "Profile picture with initials as fallback, alone or in a group.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -4861,7 +4861,7 @@
     {
       "name": "status-dot",
       "title": "StatusDot",
-      "description": "Whether somebody is there, alone, with words or at the corner of an Avatar.",
+      "description": "Presence indicator: online, away, busy or offline.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/marks"
@@ -4896,7 +4896,7 @@
     {
       "name": "icons",
       "title": "Icons",
-      "description": "Fifty-eight icons that move when what they are in is pointed at. data-icons=\"static\" keeps them still.",
+      "description": "Icon set with animations on hover.",
       "registryDependencies": [
         "@mystic/motion"
       ],
@@ -4931,7 +4931,7 @@
     {
       "name": "progress",
       "title": "Progress",
-      "description": "Shows how far a longer task is, that it is done, or where it stopped.",
+      "description": "Progress indicator in three styles.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -4978,7 +4978,7 @@
     {
       "name": "spinner",
       "title": "Spinner",
-      "description": "A small sign for a short wait that has no place of its own.",
+      "description": "Loading spinner in two styles.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/status-icon"
@@ -5012,7 +5012,7 @@
     {
       "name": "loading-bar",
       "title": "LoadingBar",
-      "description": "A line at the top of the window while the next page is on its way.",
+      "description": "Loading bar at the top of the page.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/motion"
@@ -5046,7 +5046,7 @@
     {
       "name": "offline-notice",
       "title": "OfflineNotice",
-      "description": "Comes up when the connection is gone, and says when it is back.",
+      "description": "Notice when the connection is lost.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/marks",
@@ -5082,7 +5082,7 @@
     {
       "name": "pull-to-refresh",
       "title": "PullToRefresh",
-      "description": "A page that is pulled down on a phone to get what is new. The ring fills with the finger and shows when letting go is enough.",
+      "description": "Pull to refresh for touch screens.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/motion",
@@ -5119,7 +5119,7 @@
     {
       "name": "meter",
       "title": "Meter",
-      "description": "How full something is, and what it is made of. Not for work that goes on: that is Progress.",
+      "description": "Usage meter with segments, such as storage.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -5156,7 +5156,7 @@
     {
       "name": "skeleton",
       "title": "Skeleton",
-      "description": "Stands where content is on its way. One light runs over it, and the content comes out behind it.",
+      "description": "Loading placeholder.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/motion"
@@ -5192,7 +5192,7 @@
     {
       "name": "alert",
       "title": "Alert",
-      "description": "Says something about the page that stays until it is no longer true. Makes its own room and gives it back.",
+      "description": "Inline message for info, success, warnings and errors.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/icons",
@@ -5228,7 +5228,7 @@
     {
       "name": "banner",
       "title": "Banner",
-      "description": "News across the top of every page. Remembers who has closed it.",
+      "description": "Announcement bar at the top of the page.",
       "dependencies": [],
       "registryDependencies": [
         "@mystic/icons",
@@ -5265,7 +5265,7 @@
     {
       "name": "toast",
       "title": "Toast",
-      "description": "Says briefly what has just happened, with room for one action such as Undo.",
+      "description": "Short notification with an optional action.",
       "dependencies": [
         "@base-ui/react"
       ],

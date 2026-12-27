@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/theme-switch`
 
-Light, dark or like the system. The new theme grows out of the button that was pressed.
+Switch for light, dark and system theme. The new theme grows out of the button that was pressed.
 
 ```tsx
 import { ThemeSwitch, useTheme } from "@/components/mystic/theme-switch"

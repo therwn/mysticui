@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/progress`
 
-Shows how far a longer task is. It comes in three shapes with the same props: a thin line, a row of its own for an upload, and a small square of stones that pile up. When the task is done, a check is drawn.
+Progress indicator in three styles. It comes in three shapes with the same props: a thin line, a row of its own for an upload, and a small square of stones that pile up. When the task is done, a check is drawn.
 
 ```tsx
 import { Progress } from "@/components/mystic/progress"

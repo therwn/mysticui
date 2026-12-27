@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/menubar`
 
-The menus of a desktop app: File, Edit, View. Once one is open, the others open as the pointer or the arrow keys reach them.
+Menu bar for desktop-style apps. Once one is open, the others open as the pointer or the arrow keys reach them.
 
 ```tsx
 import { Menubar, MenubarMenu } from "@/components/mystic/menubar"

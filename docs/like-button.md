@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/like-button`
 
-A heart that fills, with how many like it. It lets a little one go as a thank you.
+Like button with a count. It lets a little one go as a thank you.
 
 ```tsx
 import { LikeButton } from "@/components/mystic/like-button"

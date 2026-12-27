@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/details-list`
 
-What is known about one thing: an order, a person, a file. Works in server components.
+List of labels and values. Works in server components.
 
 ```tsx
 import { DetailsList, type Detail } from "@/components/mystic/details-list"

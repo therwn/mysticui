@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/number-field`
 
-Takes an exact number, typed or counted with two buttons. It lines up with Input: the same height, label, message and states. The digits that change roll over.
+Number field with stepper buttons and formatting. It lines up with Input: the same height, label, message and states. The digits that change roll over.
 
 ```tsx
 import { NumberField } from "@/components/mystic/number-field"

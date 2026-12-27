@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/json-view`
 
-Data to look into, such as the answer of a server or the settings of a tool.
+Collapsible JSON viewer.
 
 ```tsx
 import { JsonView } from "@/components/mystic/json-view"

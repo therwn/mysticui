@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/confirm-popover`
 
-Asks once more, right where somebody pressed, and waits for what it does.
+Small confirmation next to the button that was pressed.
 
 ```tsx
 import { ConfirmPopover } from "@/components/mystic/confirm-popover"

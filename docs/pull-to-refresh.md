@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/pull-to-refresh`
 
-Around what is pulled down on a phone to get what is new.
+Pull to refresh for touch screens.
 
 ```tsx
 import { PullToRefresh } from "@/components/mystic/pull-to-refresh"

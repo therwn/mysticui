@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/mask-field`
 
-Takes a text with a fixed shape, such as a card number, an expiry date or an IBAN. The signs in between come by themselves, and the places that are still empty are seen.
+Text field with a fixed format, such as a card number. The signs in between come by themselves, and the places that are still empty are seen.
 
 ```tsx
 import { cardMask, MaskField } from "@/components/mystic/mask-field"

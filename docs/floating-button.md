@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/floating-button`
 
-The one thing that is done most on a page, in the corner and always in reach. With more than one, it opens into a list.
+Floating action button, with one or several actions. With more than one, it opens into a list.
 
 ```tsx
 import { FloatingButton } from "@/components/mystic/floating-button"

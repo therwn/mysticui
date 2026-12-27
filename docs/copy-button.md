@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/copy-button`
 
-Puts a text on the clipboard and says so in its own place. The two sheets become one with a check on it.
+Copies text to the clipboard and confirms it in place. The two sheets become one with a check on it.
 
 ```tsx
 import { CopyButton } from "@/components/mystic/copy-button"

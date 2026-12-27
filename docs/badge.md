@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/badge`
 
-Says the state of what is beside it in one or two words. It is only read, never pressed.
+Small status label. It is only read, never pressed.
 
 ```tsx
 import { Badge } from "@/components/mystic/badge"

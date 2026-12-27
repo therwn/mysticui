@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/menu`
 
-Lists what can be done with something, behind one button. The menu slides out from behind that button and goes back there.
+Dropdown menu with actions, choices and submenus. The menu slides out from behind that button and goes back there.
 
 ```tsx
 import {

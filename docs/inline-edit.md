@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/inline-edit`
 
-Text that is changed where it stands. It looks like the text around it until someone comes to it, and nothing moves when they do.
+Text that is edited in place. It looks like the text around it until someone comes to it, and nothing moves when they do.
 
 ```tsx
 import { InlineEdit } from "@/components/mystic/inline-edit"

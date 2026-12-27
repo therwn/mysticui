@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/live-number`
 
-A number that changes while someone looks at it. Its digits roll to the new value, up when it grows and down when it falls, and what stands beside it makes room.
+Number that animates when it changes. Its digits roll to the new value, up when it grows and down when it falls, and what stands beside it makes room.
 
 ```tsx
 import { LiveNumber } from "@/components/mystic/live-number"

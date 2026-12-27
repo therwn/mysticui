@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/dialog`
 
-Asks for a decision or a few fields, over the page. The button that was pressed becomes the dialog, and the dialog goes back into that button.
+Modal dialog for confirmations and short forms. The button that was pressed becomes the dialog, and the dialog goes back into that button.
 
 ```tsx
 import {

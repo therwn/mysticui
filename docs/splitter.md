@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/splitter`
 
-Two parts that share the room, with a handle between them. It follows the finger, and gives way a little where it cannot go further.
+Two resizable panes. It follows the finger, and gives way a little where it cannot go further.
 
 ```tsx
 import { Splitter } from "@/components/mystic/splitter"

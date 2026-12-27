@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/combobox`
 
-Picks one option from a long list by typing. It is Select with a search: the field itself grows into the list, and what is typed stands where the value was. The list gets shorter while typing, and its height follows on the spring.
+Select with search, for one or several options. It is Select with a search: the field itself grows into the list, and what is typed stands where the value was. The list gets shorter while typing, and its height follows on the spring.
 
 ```tsx
 import { Combobox, type ComboboxOption } from "@/components/mystic/combobox"

@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/empty-state`
 
-Stands where a list, a table or a page has nothing yet, and says how it begins.
+Placeholder for empty lists.
 
 ```tsx
 import { EmptyState } from "@/components/mystic/empty-state"

@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/separator`
 
-A quiet line between two parts, and a word in it if it needs one.
+Divider with an optional label.
 
 ```tsx
 import { Separator } from "@/components/mystic/separator"

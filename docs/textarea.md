@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/textarea`
 
-Input for more than one line. The same label, message and statuses, and it grows with the text. Renders a native `<textarea>`.
+Text field for several lines that grows with its content. The same label, message and statuses, and it grows with the text. Renders a native `<textarea>`.
 
 ```tsx
 import { Textarea, type TextareaStatus } from "@/components/mystic/textarea"

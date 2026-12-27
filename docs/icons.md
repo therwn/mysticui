@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/icons`
 
-The icons of Mystic UI, drawn for 18px. Each one has a motion that comes from what it shows: the bell swings, the lid of the bin lifts, the lens looks around. They move once when what they are in is pointed at, and can be told to stay still.
+Icon set with animations on hover. Each one has a motion that comes from what it shows: the bell swings, the lid of the bin lifts, the lens looks around. They move once when what they are in is pointed at, and can be told to stay still.
 
 ```tsx
 import { BellIcon } from "@/components/mystic/icons"

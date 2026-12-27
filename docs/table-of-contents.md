@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/table-of-contents`
 
-The headings of a long page. A mark slides along a thin line to the one that is being read.
+Table of contents that marks the current section. A mark slides along a thin line to the one that is being read.
 
 ```tsx
 import { TableOfContents } from "@/components/mystic/table-of-contents"

@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/card`
 
-Holds what belongs together. It can also be one large link.
+Container with a title, content and actions. It can also be one large link.
 
 ```tsx
 import { Card, CardActions, CardText } from "@/components/mystic/card"

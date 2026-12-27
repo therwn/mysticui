@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/code-block`
 
-Code in color, with a button that copies it. When the code changes, the lines that stay move to their new place, and only the new ones appear.
+Syntax-highlighted code with a copy button. When the code changes, the lines that stay move to their new place, and only the new ones appear.
 
 ```tsx
 import { CodeBlock } from "@/components/mystic/code-block"

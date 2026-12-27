@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/highlight`
 
-A text in which what was looked for is marked. Works in server components.
+Highlights search terms in text. Works in server components.
 
 ```tsx
 import { Highlight } from "@/components/mystic/highlight"

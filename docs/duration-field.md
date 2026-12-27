@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/duration-field`
 
-How long something takes. Hours and minutes stand side by side, and the value is one number of minutes.
+Field for a length of time, such as 1 h 30 min. Hours and minutes stand side by side, and the value is one number of minutes.
 
 ```tsx
 import { DurationField } from "@/components/mystic/duration-field"

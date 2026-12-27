@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/select`
 
-Picks one option from a list. There is no separate dropdown: the field itself grows into the list, and the chosen label travels back into the field. Has the same label, message and statuses as Input. Renders a `<button role="combobox">` through Base UI.
+Select for picking one option. There is no separate dropdown: the field itself grows into the list, and the chosen label travels back into the field. Has the same label, message and statuses as Input. Renders a `<button role="combobox">` through Base UI.
 
 ```tsx
 import { Select, type SelectOption } from "@/components/mystic/select"

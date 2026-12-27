@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/checkbox`
 
-A box with its label, and a group of them under one name. The whole row can be pressed. `Checkbox` is for one thing that is true or not, `CheckboxGroup` for picking several out of a few.
+Checkbox, alone or in a group. The whole row can be pressed. `Checkbox` is for one thing that is true or not, `CheckboxGroup` for picking several out of a few.
 
 ```tsx
 import { Checkbox, CheckboxGroup } from "@/components/mystic/checkbox"

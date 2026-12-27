@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/countdown`
 
-Counts down to a moment. Every second rolls away.
+Countdown to a point in time. Every second rolls away.
 
 ```tsx
 import { Countdown } from "@/components/mystic/countdown"

@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/header`
 
-The bar at the top of a site: logo, links, menus and one or two buttons. All its menus share one panel, which slides from word to word and takes the size of what is in it.
+Site header with dropdown menus. All its menus share one panel, which slides from word to word and takes the size of what is in it.
 
 ```tsx
 import { Header, HeaderLink, HeaderMenu } from "@/components/mystic/header"

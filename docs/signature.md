@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/signature`
 
-A place to sign with a finger, a pen or a mouse. The line gets thinner where the pen is fast, and what is taken back is written backwards, as it was written.
+Signature pad for finger, pen or mouse. The line gets thinner where the pen is fast, and what is taken back is written backwards, as it was written.
 
 ```tsx
 import { Signature } from "@/components/mystic/signature"

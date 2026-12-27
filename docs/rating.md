@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/rating`
 
-Stars that fill up to the pointer, one after the other. `Stars` shows a rating that is only read.
+Star rating, as an input or read-only. `Stars` shows a rating that is only read.
 
 ```tsx
 import { Rating, Stars } from "@/components/mystic/rating"

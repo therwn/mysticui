@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/sidebar`
 
-Leads through an app from the side of the page. Folds down to its icons without moving any of them, and becomes a drawer where there is no room beside the page.
+Collapsible app sidebar, and a drawer on phones. Folds down to its icons without moving any of them, and becomes a drawer where there is no room beside the page.
 
 ```tsx
 import {

@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/color-picker`
 
-A field that holds a color. It opens into the shades, and what is typed into it is read as a color too. `basic` is for a quick choice, `detailed` for people who work with colors.
+Color field with a basic and a detailed picker. It opens into the shades, and what is typed into it is read as a color too. `basic` is for a quick choice, `detailed` for people who work with colors.
 
 ```tsx
 import { ColorPanel, ColorPicker } from "@/components/mystic/color-picker"

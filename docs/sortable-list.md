@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/sortable-list`
 
-Rows that people put in order. One is lifted, the others make room while it is on its way, and a hollow shows where it will fall.
+Drag-and-drop list with keyboard support. One is lifted, the others make room while it is on its way, and a hollow shows where it will fall.
 
 ```tsx
 import { SortableList } from "@/components/mystic/sortable-list"

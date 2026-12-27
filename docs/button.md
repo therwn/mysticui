@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/button`
 
-Starts a task and shows how it went, in place. Renders a native `<button>` through Base UI, and accepts every prop that a button accepts.
+Button with loading, success and error states. Renders a native `<button>` through Base UI, and accepts every prop that a button accepts.
 
 ```tsx
 import { Button } from "@/components/mystic/button"

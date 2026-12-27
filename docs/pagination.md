@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/pagination`
 
-Goes through the pages of a list. The plate slides to the chosen page, and the numbers roll in place, so nothing moves under the pointer.
+Pagination for lists and tables. The plate slides to the chosen page, and the numbers roll in place, so nothing moves under the pointer.
 
 ```tsx
 import { Pagination } from "@/components/mystic/pagination"

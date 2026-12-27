@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/date-picker`
 
-Takes a day, or a range of two. The field grows into its calendar and back, and a day can simply be typed.
+Date and date range field with a calendar. The field grows into its calendar and back, and a day can simply be typed.
 
 ```tsx
 import { DatePicker } from "@/components/mystic/date-picker"

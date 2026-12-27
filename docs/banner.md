@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/banner`
 
-News for the whole site or app, in one line across the top of every page. It rolls up into the top when it is closed, and does not come back for who has closed it.
+Announcement bar at the top of the page. It rolls up into the top when it is closed, and does not come back for who has closed it.
 
 ```tsx
 import { Banner } from "@/components/mystic/banner"

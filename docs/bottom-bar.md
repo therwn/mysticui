@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/bottom-bar`
 
-The main places of an app, at the bottom of a phone where the thumb is. The patch slides to the one that is open.
+Bottom navigation for mobile apps. The patch slides to the one that is open.
 
 ```tsx
 import { BottomBar, BottomBarItem } from "@/components/mystic/bottom-bar"

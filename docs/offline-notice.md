@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/offline-notice`
 
-Comes up when the connection is gone, stays until it is back, and says so.
+Notice when the connection is lost.
 
 ```tsx
 import { OfflineNotice } from "@/components/mystic/offline-notice"

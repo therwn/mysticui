@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/choice-cards`
 
-Pick one of a few, where each needs a few words: a plan, a way of delivery, a kind of project. The card that is chosen gets a firm edge and its dot, where it stands.
+Selectable cards for options with a description. The card that is chosen gets a firm edge and its dot, where it stands.
 
 ```tsx
 import { ChoiceCards } from "@/components/mystic/choice-cards"

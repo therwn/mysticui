@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/language-select`
 
-The page in another language. Each one is called by its own name, because whoever looks for it may not read the page.
+Language select with native names. Each one is called by its own name, because whoever looks for it may not read the page.
 
 ```tsx
 import { LanguageSelect } from "@/components/mystic/language-select"

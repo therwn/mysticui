@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/scroll-area`
 
-A part of the page that scrolls by itself. What goes on dissolves at the end instead of being cut, and a thin bar says that there is more.
+Scrollable area with a thin scrollbar. What goes on dissolves at the end instead of being cut, and a thin bar says that there is more.
 
 ```tsx
 import { ScrollArea } from "@/components/mystic/scroll-area"

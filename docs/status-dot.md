@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/status-dot`
 
-Whether somebody is there: alone, with words, or at the corner of an Avatar.
+Presence indicator: online, away, busy or offline.
 
 ```tsx
 import { StatusDot } from "@/components/mystic/status-dot"

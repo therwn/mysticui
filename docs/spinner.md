@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/spinner`
 
-A small sign for a wait that has no place of its own. It goes on evenly while the page is busy.
+Loading spinner in two styles. It goes on evenly while the page is busy.
 
 ```tsx
 import { Spinner } from "@/components/mystic/spinner"

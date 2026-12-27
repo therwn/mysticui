@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/carousel`
 
-Slides side by side. They are swiped, dragged, or moved with the dots or two buttons below, and the gaps open a little on the way, as if each one pulled the next one in.
+Swipeable slides with dots or arrows. They are swiped, dragged, or moved with the dots or two buttons below, and the gaps open a little on the way, as if each one pulled the next one in.
 
 ```tsx
 import { Carousel } from "@/components/mystic/carousel"

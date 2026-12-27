@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/table`
 
-Shows rows that share the same columns, and lets people sort and choose them. Rows that stay travel to their new place, so the eye can follow them. The rows are data: there is no `TableRow` or `TableCell` to write.
+Table with sorting, selection and bulk actions. Rows that stay travel to their new place, so the eye can follow them. The rows are data: there is no `TableRow` or `TableCell` to write.
 
 ```tsx
 import { sortRows, Table, type TableColumn, type TableSort } from "@/components/mystic/table"

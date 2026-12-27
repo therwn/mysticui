@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/toggle-group`
 
-Two to five choices side by side. One of them, and a plate slides to it: a segmented control. Or with `multiple` any number of them, each on or off by itself: the buttons of a toolbar.
+Segmented control for one or several choices. One of them, and a plate slides to it: a segmented control. Or with `multiple` any number of them, each on or off by itself: the buttons of a toolbar.
 
 ```tsx
 import { ToggleGroup } from "@/components/mystic/toggle-group"

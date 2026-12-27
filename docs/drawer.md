@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/drawer`
 
-Slides in from the edge of the window with filters, details or a longer form. From the right on a wide window, from below on a phone. It is pulled back to that edge to close it.
+Panel that slides in from the side, or from below on phones. From the right on a wide window, from below on a phone. It is pulled back to that edge to close it.
 
 ```tsx
 import {

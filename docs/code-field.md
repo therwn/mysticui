@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/code-field`
 
-Takes a code from an email, a text message or an app. One field with a place for each character, and one patch that moves on to the place that is next. Others call it OTP input or PIN input.
+Input for one-time codes (OTP) and PINs. One field with a place for each character, and one patch that moves on to the place that is next. Others call it OTP input or PIN input.
 
 ```tsx
 import { CodeField } from "@/components/mystic/code-field"

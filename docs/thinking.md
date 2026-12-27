@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/thinking`
 
-What an assistant does before it answers. Every step is a stone on a thread. When the thought is done, all of them come together in one line.
+Thinking steps of an AI model. Every step is a stone on a thread. When the thought is done, all of them come together in one line.
 
 ```tsx
 import { Thinking } from "@/components/mystic/thinking"

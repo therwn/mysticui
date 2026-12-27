@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/tag-field`
 
-Every word that is finished becomes a tag: labels, topics, email addresses. The tags stand on one line that scrolls, so the field keeps its height.
+Text field for several tags. The tags stand on one line that scrolls, so the field keeps its height.
 
 ```tsx
 import { TagField } from "@/components/mystic/tag-field"

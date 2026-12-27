@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/calendar`
 
-A month to choose a day or a range from. The weeks are one tape that runs when the month changes, and a press on the name of the month steps back to all months and years.
+Inline calendar for a date or a range. The weeks are one tape that runs when the month changes, and a press on the name of the month steps back to all months and years.
 
 ```tsx
 import { Calendar, type DateRange } from "@/components/mystic/calendar"

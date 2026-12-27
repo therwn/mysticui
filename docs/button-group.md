@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/button-group`
 
-Buttons that belong together stand on one tray. Only the outer corners stay round.
+Group of related buttons. Only the outer corners stay round.
 
 ```tsx
 import { ButtonGroup } from "@/components/mystic/button-group"

@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/qr-code`
 
-A code that a phone is pointed at. It is worked out in the browser, and nothing is sent anywhere.
+QR code, generated in the browser. It is worked out in the browser, and nothing is sent anywhere.
 
 ```tsx
 import { QRCode } from "@/components/mystic/qr-code"

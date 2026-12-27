@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/hover-card`
 
-Shows who or what is behind a link before anyone goes there. The card unfolds from the words of the link.
+Preview card for a link. The card unfolds from the words of the link.
 
 ```tsx
 import { HoverCard, HoverCardGroup } from "@/components/mystic/hover-card"

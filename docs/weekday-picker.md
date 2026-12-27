@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/weekday-picker`
 
-The days of a week that something repeats on. Days beside each other melt into one stretch.
+Picker for the days of a week. Days beside each other melt into one stretch.
 
 ```tsx
 import { WeekdayPicker, type Weekday } from "@/components/mystic/weekday-picker"

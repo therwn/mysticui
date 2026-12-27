@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/tree`
 
-Folders inside folders, with one item chosen. A thin line shows what lies in a folder, and it is a little clearer in the folder that holds the chosen one. The rows below make room when a folder opens.
+Tree view for files and nested data. A thin line shows what lies in a folder, and it is a little clearer in the folder that holds the chosen one. The rows below make room when a folder opens.
 
 ```tsx
 import { Tree, type TreeItem } from "@/components/mystic/tree"

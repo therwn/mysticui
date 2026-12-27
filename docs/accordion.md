@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/accordion`
 
-Splits long content into titles that open in place. What is below moves along on the same spring.
+Collapsible sections. What is below moves along on the same spring.
 
 ```tsx
 import { Accordion, AccordionItem } from "@/components/mystic/accordion"

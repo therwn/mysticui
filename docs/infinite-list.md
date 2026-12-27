@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/infinite-list`
 
-A list that gets longer before its end is reached.
+List that loads more items on scroll.
 
 ```tsx
 import { InfiniteList } from "@/components/mystic/infinite-list"

@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/search-field`
 
-Finds while you type. It waits for a pause, stops the search before, turns its lens while something is on its way, and says how many were found.
+Search field with loading state and result count. It waits for a pause, stops the search before, turns its lens while something is on its way, and says how many were found.
 
 ```tsx
 import { SearchField } from "@/components/mystic/search-field"

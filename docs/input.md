@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/input`
 
-A text field with its label inside, one line of message below, and the same four statuses as Button. Renders a native `<input>` through Base UI, and accepts every prop that an input accepts.
+Text field with label, message and validation states. Renders a native `<input>` through Base UI, and accepts every prop that an input accepts.
 
 ```tsx
 import { Input, type InputStatus } from "@/components/mystic/input"

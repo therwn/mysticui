@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/command`
 
-Everything there is to do or to open, behind one search. The window grows out of the search button, also when it was opened with the keys. While typing, the rows that stay move together, and what was typed stands out in them.
+Command palette, opened with a button or Ctrl K. The window grows out of the search button, also when it was opened with the keys. While typing, the rows that stay move together, and what was typed stands out in them.
 
 ```tsx
 import { Command, CommandTrigger, type CommandGroup } from "@/components/mystic/command"

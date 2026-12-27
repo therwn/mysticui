@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/meter`
 
-How full something is, and what it is made of: storage, seats, a limit.
+Usage meter with segments, such as storage.
 
 ```tsx
 import { Meter } from "@/components/mystic/meter"

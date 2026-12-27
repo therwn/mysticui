@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/swipe-actions`
 
-A row that is pulled aside for what can be done with it. The actions grow out of the edge as far as it is pulled.
+List row with swipe actions. The actions grow out of the edge as far as it is pulled.
 
 ```tsx
 import { SwipeActions } from "@/components/mystic/swipe-actions"

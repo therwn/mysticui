@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/relative-time`
 
-How long ago something was, or how long until it is. It goes on by itself, exactly when its words change.
+Time such as “2 minutes ago” that updates itself. It goes on by itself, exactly when its words change.
 
 ```tsx
 import { RelativeTime } from "@/components/mystic/relative-time"

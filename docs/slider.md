@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/slider`
 
-Sets a number, or a range between two numbers, by dragging. The label, the value and a message are built in. Renders native `<input type="range">` elements through Base UI.
+Slider for one value or a range. The label, the value and a message are built in. Renders native `<input type="range">` elements through Base UI.
 
 ```tsx
 import { Slider, type SliderRange } from "@/components/mystic/slider"

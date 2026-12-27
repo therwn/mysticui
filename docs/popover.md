@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/popover`
 
-Holds a small task beside the button that opens it: a filter, a quick setting, a link to copy. The page behind it stays usable. It slides out from behind the button and goes back there.
+Panel for a small task next to its button. The page behind it stays usable. It slides out from behind the button and goes back there.
 
 ```tsx
 import {
