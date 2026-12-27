@@ -70,6 +70,13 @@ function SearchField({
   const value = ownValue ?? inner
   const typed = value !== ""
   const searching = loading ?? waiting
+  // Emptied from outside, the words leave as they do with the button
+  const before = React.useRef({ value, typed: value })
+  React.useLayoutEffect(() => {
+    const last = before.current
+    if (!value && last.value && last.typed) leave(old.current, last.value)
+    before.current = { value, typed: value }
+  }, [value])
   // The number that was there last stays readable while it fades
   const [count, setCount] = React.useState(found)
   if (found !== undefined && count !== found) setCount(found)
@@ -116,6 +123,7 @@ function SearchField({
   }
 
   function change(next: string, now = false) {
+    before.current.typed = next
     setInner(next)
     onValueChange?.(next)
     window.clearTimeout(timer.current)
