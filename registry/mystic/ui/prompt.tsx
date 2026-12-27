@@ -35,6 +35,8 @@ type PromptProps = {
   onSend: (text: string, files: File[]) => void | boolean
   /** An answer is on its way. The next question can be typed, but not sent. */
   busy?: boolean
+  /** Can be sent while busy too, into a MessageQueue. The button only stops while the field is empty. */
+  queue?: boolean
   /** Turns the send button into a stop button while busy. Escape does the same. */
   onStop?: () => void
   /** Files can be chosen, dropped and pasted. */
@@ -81,7 +83,8 @@ function Prompt({
   defaultValue = "",
   onValueChange,
   onSend,
-  busy = false,
+  busy: answering = false,
+  queue = false,
   onStop,
   attach = false,
   accept,
@@ -110,20 +113,35 @@ function Prompt({
   const locale = useLanguage(givenLocale)
   const surface = React.useRef<HTMLDivElement>(null)
   const field = React.useRef<HTMLTextAreaElement>(null)
+  const waits = React.useRef<Animation>(null)
   const chooser = React.useRef<HTMLInputElement>(null)
   const [inner, setInner] = React.useState(defaultValue)
   const [ownFiles, setOwnFiles] = React.useState<File[]>([])
   const [refused, setRefused] = React.useState<string | null>(null)
   const [sent, setSent] = React.useState({ count: 0, text: "", top: 0 })
   const text = value ?? inner
+  /** What the person has written here. Any other text was put in from outside. */
+  const typed = React.useRef(text)
   const files = givenFiles ?? ownFiles
   const empty = !text.trim() && files.length === 0
+  // What has been typed goes into the queue, so there is an arrow again
+  const busy = answering && (!queue || empty)
   const stops = busy && onStop !== undefined
 
   const write = (next: string) => {
+    typed.current = next
     setInner(next)
     onValueChange?.(next)
   }
+  React.useLayoutEffect(() => {
+    const before = typed.current
+    typed.current = text
+    // Words that are added to the end, as when someone dictates, only stand there
+    if (!field.current || !text || text === before) return
+    if (before && text.startsWith(before)) return
+    setSent((last) => (last.count ? { ...last, text: "" } : last))
+    comeIn(field.current)
+  }, [text])
   const keep = (next: File[]) => {
     setOwnFiles(next)
     onFilesChange?.(next)
@@ -151,10 +169,11 @@ function Prompt({
     write("")
     // The placeholder waits until the question has left
     if (text && !prefersReducedMotion())
-      field.current?.animate(
-        { opacity: [0, 0, 1], offset: [0, 0.35, 1] },
-        { duration: 450, easing: "ease-out" }
-      )
+      waits.current =
+        field.current?.animate(
+          { opacity: [0, 0, 1], offset: [0, 0.66, 1] },
+          { duration: 480, easing: "ease-out" }
+        ) ?? null
     if (files.length) keep([])
     // On touch the keyboard would come back up, over the answer
     if (!matchMedia("(pointer: coarse)").matches) field.current?.focus()
@@ -229,7 +248,12 @@ function Prompt({
                     placeholder={placeholder}
                     autoFocus={autoFocus}
                     enterKeyHint="enter"
-                    onChange={(event) => write(event.target.value)}
+                    onChange={(event) => {
+                      // Whoever writes on at once sees it at once
+                      waits.current?.cancel()
+                      if (sent.text) setSent({ ...sent, text: "" })
+                      write(event.target.value)
+                    }}
                     onPaste={(event) => {
                       const pasted = [...event.clipboardData.files]
                       if (!attach || !pasted.length) return
@@ -243,7 +267,7 @@ function Prompt({
                         event.keyCode === 229
                       )
                         return
-                      if (event.key === "Escape" && stops) {
+                      if (event.key === "Escape" && answering && onStop) {
                         event.preventDefault()
                         onStop()
                       }
@@ -317,6 +341,30 @@ function Prompt({
       </FieldMessage>
     </Field.Root>
   )
+}
+
+/**
+ * A text that was not typed, such as an idea that was picked, is written from its start to its end. Only the text
+ * itself moves. Nothing else lies above it on the way, so it can be read from the first moment.
+ */
+function comeIn(field: HTMLTextAreaElement) {
+  if (prefersReducedMotion()) return
+  const { direction, maskImage } = getComputedStyle(field)
+  const rtl = direction === "rtl"
+  const own = maskImage === "none" ? "linear-gradient(#000,#000)" : maskImage
+  const edge = `linear-gradient(${rtl ? -98 : 98}deg,#000 40%,transparent 60%)`
+  const wide = "100% 100%, 250% 100%"
+  field.animate(
+    {
+      maskImage: [`${own}, ${edge}`, `${own}, ${edge}`],
+      maskSize: [wide, wide],
+      maskRepeat: ["no-repeat", "no-repeat"],
+      maskComposite: ["intersect", "intersect"],
+      maskPosition: [`0 0, ${rtl ? 0 : 100}% 0`, `0 0, ${rtl ? 100 : 0}% 0`],
+    },
+    { duration: 640, easing: "cubic-bezier(.3,.1,.4,1)" }
+  )
+  springTo(field, { translate: ["0 .5rem", "0 0"] })
 }
 
 /** The arrow leaves upward with the question, and a ring turns around the square that stops the answer. */

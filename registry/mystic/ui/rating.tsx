@@ -179,7 +179,11 @@ function Words({
         <span
           key={text}
           className={cn(
-            "col-start-1 row-start-1 [transition:translate_var(--mystic-duration)_var(--mystic-ease),opacity_.18s_ease-out] motion-reduce:transition-none",
+            "col-start-1 row-start-1 motion-reduce:transition-none",
+            // One has gone before the next one can be read
+            index === at
+              ? "[transition:translate_var(--mystic-duration)_var(--mystic-ease),opacity_.2s_.08s_ease-out]"
+              : "[transition:translate_var(--mystic-duration)_var(--mystic-ease),opacity_.1s_ease-out]",
             index < at && "-translate-y-2 opacity-0",
             index > at && "translate-y-2 opacity-0"
           )}

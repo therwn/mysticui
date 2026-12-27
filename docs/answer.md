@@ -18,6 +18,7 @@ import { Answer } from "@/components/mystic/answer"
 | `copyable` | `boolean` | `true` | The button that copies the answer as Markdown |
 | `copyLabel`, `copiedLabel` | `string` | `"Copy answer"`, `"Copied"` | |
 | `renderCode` | `(code: string, language: string) => ReactNode` | | Colors code. `CodeColors` of CodeBlock does it: `(code, language) => <CodeColors code={code} language={language} />`. It gets as much of the code as is shown, so anything else has to be quick too |
+| `renderLink` | `({ href, text, children }) => ReactNode` | | Draws a link in your own way. `children` are its words, keep them. Return nothing for a normal link. `sourceLink` of Sources is made for it |
 | `follow` | `boolean` | `false` | Keeps the end in view while it is written, until the reader scrolls up |
 | `level` | `2` to `6` | `3` | The heading level that `#` gets. Deeper ones count on from there |
 | `size` | `"md" \| "sm"` | `"md"` | 16px or 14px text. The small one is for what stands beside something |

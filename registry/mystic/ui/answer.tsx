@@ -18,6 +18,14 @@ import { CopyButton } from "@/components/mystic/copy-button"
 import { CheckIcon } from "@/components/mystic/icons"
 import { fadeSides } from "@/components/mystic/list"
 
+type AnswerLink = {
+  href: string
+  /** The words of the link, as far as they are there. */
+  text: string
+  /** The same words as the Answer draws them. Keep them somewhere, or the stone loses its way. */
+  children: React.ReactNode
+}
+
 type AnswerProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** The whole answer so far, as Markdown. Not only the piece that has just come. */
   text: string
@@ -31,6 +39,8 @@ type AnswerProps = Omit<React.ComponentProps<"div">, "children"> & {
   copiedLabel?: string
   /** Colors code. Gets as much of it as is shown. */
   renderCode?: (code: string, language: string) => React.ReactNode
+  /** Draws a link in your own way, such as a small mark for a source. Without an answer, it is a normal link. */
+  renderLink?: (link: AnswerLink) => React.ReactNode
   /** While it is written, keeps its end in view, unless the reader has scrolled up. */
   follow?: boolean
   /** The heading level that the largest title of the answer gets. */
@@ -48,6 +58,7 @@ function Answer({
   copyLabel = "Copy answer",
   copiedLabel = "Copied",
   renderCode,
+  renderLink,
   follow: follows = false,
   level = 3,
   size = "md",
@@ -100,6 +111,7 @@ function Answer({
                 left={shown - starts[index]}
                 level={level}
                 renderCode={renderCode}
+                renderLink={renderLink}
               />
             ) : null
           )}
@@ -372,6 +384,7 @@ function scrollerOf(element: HTMLElement) {
 type Around = {
   level: number
   renderCode: AnswerProps["renderCode"]
+  renderLink: AnswerProps["renderLink"]
 }
 
 /** One part of the answer. As long as nothing in it changes, it is not drawn again. */
@@ -386,6 +399,7 @@ const Top = React.memo(
   (one, other) =>
     one.level === other.level &&
     one.renderCode === other.renderCode &&
+    one.renderLink === other.renderLink &&
     isBlock(one.piece) &&
     isBlock(other.piece) &&
     one.piece.kind === other.piece.kind &&
@@ -411,7 +425,21 @@ function draw(
       )
       left -= piece.words
     } else {
-      drawn.push(<One key={index} word={piece} />)
+      const next = pieces[index + 1]
+      drawn.push(
+        <One
+          key={index}
+          // The number of a source stays with the word it belongs to, and never starts a line
+          word={
+            piece.kind === "word" &&
+            around.renderLink &&
+            next?.kind === "link" &&
+            /^[\s[\]()\d]+$/.test(textOf(next.pieces))
+              ? { ...piece, text: piece.text.replace(/ $/, "\u00a0") }
+              : piece
+          }
+        />
+      )
       left -= 1
     }
   })
@@ -452,6 +480,14 @@ function One({ word }: { word: Word }) {
     case "break":
       return <br />
   }
+}
+
+function textOf(pieces: Piece[]): string {
+  return pieces
+    .map((piece) =>
+      isBlock(piece) ? textOf(piece.pieces) : "text" in piece ? piece.text : ""
+    )
+    .join("")
 }
 
 const space =
@@ -529,7 +565,13 @@ function frame(block: Block, left: number, around: Around): React.ReactNode {
       return <em>{inside()}</em>
     case "del":
       return <del className="text-mystic-mute">{inside()}</del>
-    case "link":
+    case "link": {
+      const own = around.renderLink?.({
+        href: block.href,
+        text: textOf(block.pieces),
+        children: inside(),
+      })
+      if (own) return own
       return (
         <a
           href={block.href}
@@ -541,6 +583,7 @@ function frame(block: Block, left: number, around: Around): React.ReactNode {
           {inside()}
         </a>
       )
+    }
     case "code":
       return (
         <CodeBlock block={block} left={left} renderCode={around.renderCode} />
@@ -705,4 +748,4 @@ function Sideways({ className, children }: React.ComponentProps<"div">) {
   )
 }
 
-export { Answer, type AnswerProps }
+export { Answer, type AnswerLink, type AnswerProps }

@@ -17,6 +17,7 @@ import { Prompt } from "@/components/mystic/prompt"
 | `onSend` | `(text: string, files: File[]) => void \| boolean` | required | The text without the space around it. The field is empty afterwards. Return `false` to keep everything |
 | `busy` | `boolean` | `false` | An answer is on its way. The next question can be typed, but not sent |
 | `onStop` | `() => void` | | While busy, the send button calls it, and so does Escape. Without it the button only waits |
+| `queue` | `boolean` | `false` | Can be sent while busy too. With something in the field the button sends, with nothing in it it stops |
 | `value`, `onValueChange` | `string`, `(value: string) => void` | | To hold the text yourself. Or `defaultValue` |
 | `attach` | `boolean` | `false` | A button for files. They can also be dropped and pasted |
 | `accept` | `string` | | As for a native input: `"image/*,.pdf"` |
@@ -36,7 +37,9 @@ import { Prompt } from "@/components/mystic/prompt"
 ## Behavior
 
 - It draws no conversation and talks to no model. With the AI SDK: `onSend={(text) => sendMessage({ text })}`, `busy={status === "submitted" || status === "streaming"}` and `onStop={stop}`.
+- A text that you put in with `value`, such as an idea that was picked, comes in from its start to its end by itself. Words that you add to the end, as with dictation, simply stand there.
 - `onSend` does not wait for a promise. Set `busy` at once. If sending fails later, put the text back with `value` and say so with `status="error"` and `message`.
+- With `queue`, put what comes while busy into a MessageQueue above it. Without it, people can type the next question but have to wait before they send it.
 - Enter sends, Shift and Enter makes a new line. On a phone, Enter makes a new line and the button sends. Words that are still being composed, in Japanese for example, are not sent. Do not add key handlers for any of this.
 - It is a form of its own. Do not put it inside another `<form>`, and do not add a second send button.
 - The `File`s come as they are. Upload them yourself. If each needs a progress of its own, use FileUpload.

@@ -243,7 +243,6 @@ function createEngine(
     if (!track.clientWidth) return
     side = sideOf(track)
     wide = track.clientWidth
-    const most = track.scrollWidth - track.clientWidth
     const zero = slides[0]?.offsetLeft ?? 0
     stops = []
     widths = slides.map((slide) => slide.offsetWidth)
@@ -251,6 +250,12 @@ function createEngine(
       side === 1
         ? slide.offsetLeft - zero
         : zero + widths[0] - slide.offsetLeft - widths[index]
+    )
+    // The gaps that open on the way make the track longer for a moment, so the slides say how far it goes
+    const end = (begins.at(-1) ?? 0) + (widths.at(-1) ?? 0)
+    const most = Math.max(
+      Math.min(track.scrollWidth, end) - track.clientWidth,
+      0
     )
     for (const at of begins) {
       const kept = Math.min(at, most)

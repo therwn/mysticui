@@ -110,7 +110,11 @@ function CopyButton({
                 key={name}
                 aria-hidden={name !== state}
                 className={cn(
-                  "col-start-1 row-start-1 [transition:translate_var(--mystic-duration)_var(--mystic-ease),opacity_.2s_ease-out] motion-reduce:transition-none",
+                  "col-start-1 row-start-1 motion-reduce:transition-none",
+                  // One has gone before the next one can be read
+                  name === state
+                    ? "[transition:translate_var(--mystic-duration)_var(--mystic-ease),opacity_.2s_.08s_ease-out]"
+                    : "[transition:translate_var(--mystic-duration)_var(--mystic-ease),opacity_.1s_ease-out]",
                   // The first words leave upward, the others come from below and go back there
                   name !== state &&
                     (index

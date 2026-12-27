@@ -233,7 +233,11 @@ function PasswordField({
                     key={word}
                     aria-hidden="true"
                     className={cn(
-                      "col-start-1 row-start-1 [transition:translate_var(--mystic-duration)_var(--mystic-ease),opacity_.2s_ease-out] motion-reduce:transition-none",
+                      "col-start-1 row-start-1 motion-reduce:transition-none",
+                      // One has gone before the next one can be read
+                      index + 1 === level
+                        ? "[transition:translate_var(--mystic-duration)_var(--mystic-ease),opacity_.2s_.08s_ease-out]"
+                        : "[transition:translate_var(--mystic-duration)_var(--mystic-ease),opacity_.1s_ease-out]",
                       index + 1 < level && "-translate-y-1.5 opacity-0",
                       index + 1 > level && "translate-y-1.5 opacity-0",
                       index === 3 && "text-mystic-success"

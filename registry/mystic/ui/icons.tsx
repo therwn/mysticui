@@ -243,6 +243,7 @@ const ChevronUpIcon = icon(["m7 14 5-5 5 5"], { y: -2.5 })
 const ChevronLeftIcon = icon(["m14 7-5 5 5 5"], { x: -2.5 })
 const ChevronRightIcon = icon(["m10 7 5 5-5 5"], { x: 2.5 })
 const ArrowUpIcon = icon(["M12 18V6.5M7.5 11 12 6.5l4.5 4.5"], { y: -2.5 })
+const ArrowOutIcon = icon(["M8 16l8-8M9.5 8H16v6.5"], { x: 1.8, y: -1.8 })
 const CloseIcon = icon(["m7 7 10 10M17 7 7 17"], { spin: 90 })
 const PlusIcon = icon(["M12 6.5v11M6.5 12h11"], { spin: 90 })
 const MinusIcon = icon(["M6.5 12h11"], { scale: [0.55, 1] })
@@ -478,7 +479,33 @@ const SettingsIcon = icon([
   "M14.7 12a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 0 1 5.4 0",
 ])
 
+const CodeIcon = icon([
+  ["M8.5 7.5 4 12l4.5 4.5", { x: -1.6 }],
+  ["M15.5 7.5 20 12l-4.5 4.5", { x: 1.6 }],
+])
+const DatabaseIcon = icon([
+  ["M19 6.5c0 1.7-3.1 3-7 3s-7-1.3-7-3 3.1-3 7-3 7 1.3 7 3", { y: -1.4 }],
+  "M5 6.5v11c0 1.7 3.1 3 7 3s7-1.3 7-3v-11M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3",
+])
+const PlugIcon = icon([
+  ["M9 4.5v4M15 4.5v4", { y: 1.8 }],
+  "M6.5 8.5h11V11a5.5 5.5 0 0 1-11 0zM12 16.5V20",
+])
+
 /* Arranging */
+/* The hand stays, and the thumb tips over a little */
+const ThumbUpIcon = icon(
+  [
+    "M8 11v8.5M8 11l3.4-6.2a1.6 1.6 0 0 1 1.4-.8c1.3 0 2.2 1.2 1.9 2.5L14 9.5h3.6a2.4 2.4 0 0 1 2.3 3l-1.4 5.2a2.4 2.4 0 0 1-2.3 1.8H6.5A2 2 0 0 1 4.5 17.5V13a2 2 0 0 1 2-2Z",
+  ],
+  { turn: -12, from: [6, 19] }
+)
+const ThumbDownIcon = icon(
+  [
+    "M16 13V4.5M16 13l-3.4 6.2a1.6 1.6 0 0 1-1.4.8c-1.3 0-2.2-1.2-1.9-2.5l.7-3H6.400a2.4 2.4 0 0 1-2.3-3l1.4-5.2a2.4 2.4 0 0 1 2.3-1.8h9.700a2 2 0 0 1 2 2V11a2 2 0 0 1-2 2Z",
+  ],
+  { turn: -12, from: [18, 5] }
+)
 const LayersIcon = icon([
   ["m12 4.5 8 4-8 4-8-4z", { y: -1.8 }],
   "M4.5 13l7.5 3.8 7.5-3.8",
@@ -571,6 +598,7 @@ export {
   AlignCenterIcon,
   AlignLeftIcon,
   AlignRightIcon,
+  ArrowOutIcon,
   ArrowUpIcon,
   AttachIcon,
   BellIcon,
@@ -583,7 +611,9 @@ export {
   ChevronUpIcon,
   ClockIcon,
   CloseIcon,
+  CodeIcon,
   CopyIcon,
+  DatabaseIcon,
   DotsIcon,
   DownloadIcon,
   ErrorIcon,
@@ -614,6 +644,7 @@ export {
   PersonIcon,
   PictureIcon,
   PipetteIcon,
+  PlugIcon,
   PlusIcon,
   RetryIcon,
   ScreenIcon,
@@ -627,6 +658,8 @@ export {
   SunIcon,
   TagIcon,
   TalkIcon,
+  ThumbDownIcon,
+  ThumbUpIcon,
   TicketIcon,
   TrashIcon,
   UnderlineIcon,
