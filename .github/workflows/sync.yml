@@ -31,7 +31,7 @@ jobs:
           TITLE: ${{ steps.sync.outputs.title }}
         run: |
           git diff --cached --quiet && echo "Nothing new" && exit 0
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "therwn"
+          git config user.email "97630878+therwn@users.noreply.github.com"
           git commit --message "$TITLE"
           git push
