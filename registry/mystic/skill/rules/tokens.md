@@ -12,6 +12,7 @@
 | Success and error | `text-mystic-success`, `text-mystic-error` | `--mystic-success`, `--mystic-error` |
 | Warning, only for a state such as "Pending" | `text-mystic-warning` | `--mystic-warning` |
 | Ground behind what has been picked, such as the chosen rows of a list | `bg-(--mystic-picked)` | `--mystic-picked` |
+| Series of a chart, the first one the darkest. Set them to give charts colors of their own | `bg-(--mystic-series-1)` to `5` | `--mystic-series-1` to `5` |
 | Space between neighbouring controls | `gap-(--mystic-gap)` | `--mystic-gap` |
 | The spring | `ease-mystic duration-(--mystic-duration)` | `--mystic-ease`, `--mystic-duration` |
 

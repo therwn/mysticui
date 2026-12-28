@@ -35,6 +35,7 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 - **Sharing the room.** A list and what is chosen in it, side by side, where people move the border often: Splitter. A menu beside the page: Sidebar.
 - **More than fits.** A few large things of the same kind, where nobody has to see all of them: Carousel. Small ones in a row: ScrollArea with `orientation="horizontal"`. What everybody has to see: a grid, never a Carousel.
 - **Numbers that change** while someone looks at them, such as a total or how many are online: LiveNumber. It stands there from the start and never counts up. In a sentence too, where it pushes the words. When something was: RelativeTime. How long until something real happens: Countdown. How much of something is used: Meter. How many like it, and to like it: LikeButton.
+- **Numbers to compare.** One that matters by itself: StatCard. Its course in a row or a sentence: Sparkline. Over time: Charts, with bars for amounts, a line for a state such as a price, a stacked area for what a total is made of. By names that are long: BarList. Shares of a total, up to five: DonutChart. Where a measured value stands and whether that is good: Gauge. How many get from step to step: Funnel. By day and hour: Heatmap. While it happens: LiveChart. When people need every number: Table.
 - **One thing and what is known about it.** An order, a person, a set of facts: DetailsList in the CardText of a Card, never a Table with two columns. A file: FileCard. A picture: Image, always with its proportion.
 - **Code, links and keys.** Code to read: CodeBlock. Data that people look into: JsonView. Lines that keep coming: LogView. A link for the phone of somebody who sits at a computer: QRCode, with the link beside it. When it shows how code changes step by step, keep one CodeBlock and change its `code`. A link or an id that people take along: the text itself with a CopyButton beside it, not a field that cannot be edited.
 - **Lines and keys.** Space sets parts apart first, a Separator only where they are close together or look alike. A shortcut is written with Kbd and `mod`, never as "Ctrl" or "⌘" in the text, and only if the keys do something.
@@ -181,6 +182,10 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | AgentCursor | The last thing in a `relative` box. Does nothing itself: act in `onArrive`, stop in `onTakeOver` |
 | AIMemory | A Card already. Hold `memories` and `enabled` yourself |
 | AgentBoard | Takes `agents` as data and puts them in order by their `state` |
+| Charts | No `recharts`, no ChartContainer or ChartTooltip. `BarChart`, `LineChart`, `AreaChart` and `BarList` take rows as `data`, and already have the legend and the numbers |
+| Sparkline, StatCard | StatCard is a Card already and takes `change` as a share: `0.12`, not `12` |
+| DonutChart, Funnel, Gauge, Heatmap | Take amounts and count the shares themselves. The list or the names beside them are the legend |
+| LiveChart | Takes `points` with a time each, and moves by itself between them |
 | ImageCompare | Two versions of the same picture. Two different ones stand next to each other |
 | AI chat, Agent workspace, Voice call, Image studio | Whole screens from data. What belongs to a chat goes into `panels` of AI chat, not into a second column of your own. Use one before you put a chat together from its parts. `h-dvh` by themselves, or `h-full` inside something |
 | Icons | From `@/components/mystic/icons`, such as `BellIcon`, not from `lucide-react` |
@@ -219,6 +224,7 @@ For a page that reads from right to left, `dir="rtl"` on `<html>` is not enough:
 | Success and error | `text-mystic-success`, `text-mystic-error` | `--mystic-success`, `--mystic-error` |
 | Warning, only for a state such as "Pending" | `text-mystic-warning` | `--mystic-warning` |
 | Ground behind what has been picked, such as the chosen rows of a list | `bg-(--mystic-picked)` | `--mystic-picked` |
+| Series of a chart, the first one the darkest. Set them to give charts colors of their own | `bg-(--mystic-series-1)` to `5` | `--mystic-series-1` to `5` |
 | Space between neighbouring controls | `gap-(--mystic-gap)` | `--mystic-gap` |
 | The spring | `ease-mystic duration-(--mystic-duration)` | `--mystic-ease`, `--mystic-duration` |
 
@@ -313,7 +319,7 @@ To shake it on an error, call `shake(element)` from `@/lib/mystic-motion` on the
 
 ## Motion and icons
 
-- **Motion.** One spring for movement and size. No other easing or bounce for them. Only Progress, Answer, Thinking, ToolCalls, AIVoice, AIImage, AgentHandoff and AgentCursor move by their own rules, such as a flowing bar, words that settle in, stones that go round each other, colors that drift like mist and paint that spreads, because they show work that goes on by itself. Colors and opacity fade with a plain ease. Nothing jumps from one state to the next, nothing slows to a stop and starts again, and nothing moves because the page is scrolled. A color changes in place and all at once, it does not run across. Two texts never lie on top of each other, not even on the way: the old one has faded before the new one can be read, and words that travel only go where the same words will stand. Respect `prefers-reduced-motion`.
+- **Motion.** One spring for movement and size. No other easing or bounce for them. Only Progress, Answer, Thinking, ToolCalls, AIVoice, AIImage, AgentHandoff, AgentCursor and LiveChart move by their own rules, such as a flowing bar, words that settle in, stones that go round each other, colors that drift like mist and paint that spreads, because they show work that goes on by itself. Colors and opacity fade with a plain ease. Nothing jumps from one state to the next, nothing slows to a stop and starts again, and nothing moves because the page is scrolled. A color changes in place and all at once, it does not run across. Two texts never lie on top of each other, not even on the way: the old one has faded before the new one can be read, and words that travel only go where the same words will stand. Respect `prefers-reduced-motion`.
 - **Typed text.** What is typed into a field of Mystic rises into its place and what is deleted falls. A secret that is shown turns its dots into letters, one after the other, and back the other way. Both come with the fields, so do not add your own. A text of yours that is shown and hidden uses `turnLetters` from `@/lib/mystic-typing` instead of a fade.
 - **Opening.** What opens grows out of the control that opened it and goes back into it. If the control stays in view, it comes out from behind it and never covers its label. The rest of the page keeps its place. A drawer comes from an edge of the window instead, and leaves to that edge. Only a dialog or a drawer may let the whole page step back a little, through `mystic-page`.
 - **Icons.** From `@/components/mystic/icons`, 18px, in the color of the text. They play once by themselves in buttons, links, tabs and rows, so no `group-hover` on them. Anything else plays them with `data-icon-trigger`. One set on a screen, and none that loops.

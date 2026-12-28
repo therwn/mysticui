@@ -329,6 +329,23 @@
       rgb(255 255 255 / 0.09)
     );
 
+    /* Charts: the first series, the second and so on. From dark to light, so they can be told apart without a
+       color. Set them on an element to give its charts colors of their own */
+    --mystic-series-1: light-dark(#292b32, #ececf0);
+    --mystic-series-2: light-dark(#7b7e89, #9a9ca6);
+    --mystic-series-3: light-dark(#a9acb6, #6d6f79);
+    --mystic-series-4: light-dark(#c6c8d0, #4e5058);
+    --mystic-series-5: light-dark(#dbdce2, #393a41);
+    /* What stands beside a scale, and the line at zero */
+    --mystic-chart-line: light-dark(
+      rgb(20 22 30 / 0.065),
+      rgb(255 255 255 / 0.065)
+    );
+    --mystic-chart-zero: light-dark(
+      rgb(20 22 30 / 0.16),
+      rgb(255 255 255 / 0.18)
+    );
+
     /* Code. Quiet colors: names and words lead, signs step back */
     --mystic-code-word: light-dark(#7c4d96, #c8a9e4);
     --mystic-code-name: light-dark(#2f6390, #95bfe6);
@@ -498,6 +515,19 @@
     --mystic-danger-edge: var(--mystic-edge);
 
     --mystic-space: 1rem;
+  }
+
+  /* With forced colors the shades of a chart are mixed from the two the system has,
+     or a dark first shade would lie on a dark ground */
+  @media (forced-colors: active) {
+    :root,
+    [data-surface] {
+      --mystic-series-1: CanvasText;
+      --mystic-series-2: color-mix(in srgb, CanvasText 68%, Canvas);
+      --mystic-series-3: color-mix(in srgb, CanvasText 48%, Canvas);
+      --mystic-series-4: color-mix(in srgb, CanvasText 32%, Canvas);
+      --mystic-series-5: color-mix(in srgb, CanvasText 20%, Canvas);
+    }
   }
 
   /* One step makes everything denser or roomier. A height takes the whole step, a side or a corner half of it.

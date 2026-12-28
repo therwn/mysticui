@@ -123,6 +123,10 @@
 | AgentCursor | The last thing in a `relative` box. Does nothing itself: act in `onArrive`, stop in `onTakeOver` |
 | AIMemory | A Card already. Hold `memories` and `enabled` yourself |
 | AgentBoard | Takes `agents` as data and puts them in order by their `state` |
+| Charts | No `recharts`, no ChartContainer or ChartTooltip. `BarChart`, `LineChart`, `AreaChart` and `BarList` take rows as `data`, and already have the legend and the numbers |
+| Sparkline, StatCard | StatCard is a Card already and takes `change` as a share: `0.12`, not `12` |
+| DonutChart, Funnel, Gauge, Heatmap | Take amounts and count the shares themselves. The list or the names beside them are the legend |
+| LiveChart | Takes `points` with a time each, and moves by itself between them |
 | ImageCompare | Two versions of the same picture. Two different ones stand next to each other |
 | AI chat, Agent workspace, Voice call, Image studio | Whole screens from data. What belongs to a chat goes into `panels` of AI chat, not into a second column of your own. Use one before you put a chat together from its parts. `h-dvh` by themselves, or `h-full` inside something |
 | Icons | From `@/components/mystic/icons`, such as `BellIcon`, not from `lucide-react` |
