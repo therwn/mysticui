@@ -52,6 +52,7 @@ import { Prompt } from "@/components/mystic/prompt"
 - More than two things to add go behind the plus, with `add`: files, commands, connected apps with `<MenuCheckboxItem mark="switch">`. Do not put a second plus into the row.
 - `dictate` is `(hear, end) => stop`. `hear` gets everything that was understood so far, not only the last word. What is said comes after what was typed, and is not sent by itself.
 - `browserDictation()` uses the browser: Chrome sends the sound to Google, Safari to Apple, Firefox cannot do it. Write that into your privacy policy, or send the sound to your own server.
+- It hears one language, that of the browser, also on a page in another one. Give it the one your user has chosen, if you know it: `browserDictation("tr-TR")`. In any other language it writes wrong words.
 - For a comment or a message in a form, use Textarea.
 
 ## Examples

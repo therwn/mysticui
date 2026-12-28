@@ -46,6 +46,9 @@ function withRegion(tag: string) {
 /**
  * Uses what the browser has built in. Chrome sends the sound to Google for it, Safari to Apple, and Firefox cannot do
  * it. For anything private, write a Dictate of your own that sends the sound to your server.
+ *
+ * It hears one language only, and writes wrong words for any other. Without `language` that is the one of the browser
+ * and not of the page: on an English page people still speak their own.
  */
 export function browserDictation(
   language?: string,
@@ -64,9 +67,7 @@ export function browserDictation(
     }
     const listener = new Recognition()
     let problem: string | undefined
-    listener.lang = withRegion(
-      language ?? (document.documentElement.lang || "en")
-    )
+    listener.lang = withRegion(language ?? (navigator.language || "en"))
     listener.continuous = true
     listener.interimResults = true
     listener.onresult = ({ results }) =>
