@@ -5,7 +5,7 @@ import { DetailsList } from "@/components/mystic/details-list"
 /** One card with facts and buttons, and two that are links. */
 export default function CardDemo() {
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-(--mystic-gap-card)">
       <Card title="Team plan" description="Renews on March 12.">
         <CardText>
           <DetailsList

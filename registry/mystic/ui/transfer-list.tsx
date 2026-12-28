@@ -248,7 +248,7 @@ function TransferList({
             }
           />
           {searchLabel ? (
-            <div className="relative mx-1 mt-1 h-(--mystic-height-small)">
+            <div className="relative mx-1 mt-1 h-(--mystic-height-small) pointer-coarse:mt-0 pointer-coarse:h-11">
               <SearchIcon className="pointer-events-none absolute start-[calc(var(--mystic-pad-small)-1px)] top-1/2 -translate-y-1/2 text-mystic-mute" />
               <input
                 type="search"
@@ -345,7 +345,7 @@ function Head({
   onAll: () => void
 }) {
   return (
-    <div className="flex min-h-(--mystic-height-button) items-center justify-between gap-2 ps-(--mystic-pad) pe-1 pt-1">
+    <div className="flex min-h-(--mystic-height-button) items-center justify-between gap-2 ps-(--mystic-pad) pe-1 pt-1 pointer-coarse:py-2">
       <span className="flex min-w-0 items-baseline gap-2 text-sm/5">
         <span className="truncate font-medium">{title}</span>
         <span className="text-[0.8125rem]/5 text-mystic-mute">

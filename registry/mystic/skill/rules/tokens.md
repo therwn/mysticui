@@ -27,6 +27,8 @@ Sizes. The numbers here and in the guides are those of medium. They change with 
 | `--mystic-pad-small` | 10, 12, 14px | Beside the text of a small button or a row, and inside a card |
 | `--mystic-pad-row` | 6, 8, 10px | Above and below the text of a row |
 | `--mystic-gap` | 8, 12, 16px on deep, 4px more on layered | Between neighbouring controls |
+| `--mystic-gap-tools` | 8px on deep, 12px on layered | Between icon buttons that belong together |
+| `--mystic-gap-card` | 12, 16, 20px | Between cards |
 | `--mystic-step`, `--mystic-half` | -4, 0, 4px and half of it | For a size of your own: `h-[calc(2.25rem+var(--mystic-step))]`. A height takes the step, a side or a corner the half |
 
 Corner variables, by the height of the control or the kind of surface, on medium:

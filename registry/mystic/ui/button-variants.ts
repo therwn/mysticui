@@ -9,8 +9,8 @@ const buttonVariants = cva(
       // The side that holds an icon is 4px tighter, because an icon brings its own air.
       // On touch both take presses on 44px, also where they are lower.
       size: {
-        sm: "h-(--mystic-height-small) rounded-(--mystic-radius-small) px-(--mystic-pad-small) text-[0.8125rem]/5 data-icon:ps-(--mystic-pad-row) data-collapsed:w-(--mystic-height-small) pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:inset-y-[calc(var(--mystic-half)-.375rem)]",
-        md: "h-(--mystic-height-button) rounded-(--mystic-radius-button) px-(--mystic-pad) text-sm/5 data-icon:ps-(--mystic-pad-small) data-collapsed:w-(--mystic-height-button) pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:inset-y-[calc(var(--mystic-half)-.125rem)]",
+        sm: "h-(--mystic-height-small) rounded-(--mystic-radius-small) px-(--mystic-pad-small) text-[0.8125rem]/5 data-icon:ps-(--mystic-pad-row) data-collapsed:w-(--mystic-height-small) pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:data-collapsed:after:inset-x-[calc(var(--mystic-half)-.375rem)] pointer-coarse:after:inset-y-[calc(var(--mystic-half)-.375rem)]",
+        md: "h-(--mystic-height-button) rounded-(--mystic-radius-button) px-(--mystic-pad) text-sm/5 data-icon:ps-(--mystic-pad-small) data-collapsed:w-(--mystic-height-button) pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:data-collapsed:after:inset-x-[calc(var(--mystic-half)-.125rem)] pointer-coarse:after:inset-y-[calc(var(--mystic-half)-.125rem)]",
       },
       fullWidth: {
         // Shrinks evenly, so two of them can share a row. A label that does not fit is cut

@@ -173,63 +173,66 @@ function PhoneField({
             className="flex text-sm/5"
           >
             {button}
-            <div className="relative min-w-0 flex-1 rounded-e-[inherit]">
-              <Field.Control
+            {/* The number and its label have an id of their own, or the label would lead to the country as well */}
+            <Field.Item className="contents">
+              <div className="relative min-w-0 flex-1 rounded-e-[inherit]">
+                <Field.Control
+                  className={cn(
+                    numberPlace,
+                    // The digits are drawn above it, so they can move. The browser still shows what it offers to fill in
+                    "size-full rounded-e-[inherit] bg-transparent text-transparent caret-mystic-ink outline-none selection:text-transparent placeholder:text-mystic-mute placeholder:opacity-60 autofill:transition-[background-color] autofill:duration-[99999s] disabled:cursor-not-allowed",
+                    shown
+                      ? "autofill:[-webkit-text-fill-color:transparent]"
+                      : "autofill:[-webkit-text-fill-color:var(--mystic-ink)]"
+                  )}
+                  // A number runs from left to right in every language
+                  dir="ltr"
+                  autoComplete="tel"
+                  inputMode="tel"
+                  {...props}
+                  ref={input}
+                  type="tel"
+                  aria-busy={status === "loading" || undefined}
+                  // How many digits there will be, without inventing a number
+                  placeholder={country.groups
+                    .map((size) => "0".repeat(size))
+                    .join(" ")}
+                  value={shown}
+                  onChange={(event) =>
+                    type(
+                      event.target.value,
+                      event.target.selectionStart ?? event.target.value.length
+                    )
+                  }
+                  onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
+                    onKeyDown?.(event)
+                    const { selectionStart: from, selectionEnd: to } =
+                      event.currentTarget
+                    // A space cannot be deleted: it would be back at once. So the digit beside it goes
+                    if (event.defaultPrevented || from === null || from !== to)
+                      return
+                    const back = event.key === "Backspace"
+                    if (!back && event.key !== "Delete") return
+                    if (shown[back ? from - 1 : from] !== " ") return
+                    event.preventDefault()
+                    const cut = back ? from - 2 : from + 1
+                    type(
+                      shown.slice(0, cut) + shown.slice(cut + 1),
+                      back ? cut : from
+                    )
+                  }}
+                />
+                <TypedText text={shown} input={input} className={numberPlace} />
+              </div>
+              <Field.Label
                 className={cn(
-                  numberPlace,
-                  // The digits are drawn above it, so they can move. The browser still shows what it offers to fill in
-                  "size-full rounded-e-[inherit] bg-transparent text-transparent caret-mystic-ink outline-none selection:text-transparent placeholder:text-mystic-mute placeholder:opacity-60 autofill:transition-[background-color] autofill:duration-[99999s] disabled:cursor-not-allowed",
-                  shown
-                    ? "autofill:[-webkit-text-fill-color:transparent]"
-                    : "autofill:[-webkit-text-fill-color:var(--mystic-ink)]"
+                  fieldLabel,
+                  "-translate-y-2 scale-[.857] group-data-status/field:max-w-[calc(100%-3.75rem)]"
                 )}
-                // A number runs from left to right in every language
-                dir="ltr"
-                autoComplete="tel"
-                inputMode="tel"
-                {...props}
-                ref={input}
-                type="tel"
-                aria-busy={status === "loading" || undefined}
-                // How many digits there will be, without inventing a number
-                placeholder={country.groups
-                  .map((size) => "0".repeat(size))
-                  .join(" ")}
-                value={shown}
-                onChange={(event) =>
-                  type(
-                    event.target.value,
-                    event.target.selectionStart ?? event.target.value.length
-                  )
-                }
-                onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
-                  onKeyDown?.(event)
-                  const { selectionStart: from, selectionEnd: to } =
-                    event.currentTarget
-                  // A space cannot be deleted: it would be back at once. So the digit beside it goes
-                  if (event.defaultPrevented || from === null || from !== to)
-                    return
-                  const back = event.key === "Backspace"
-                  if (!back && event.key !== "Delete") return
-                  if (shown[back ? from - 1 : from] !== " ") return
-                  event.preventDefault()
-                  const cut = back ? from - 2 : from + 1
-                  type(
-                    shown.slice(0, cut) + shown.slice(cut + 1),
-                    back ? cut : from
-                  )
-                }}
-              />
-              <TypedText text={shown} input={input} className={numberPlace} />
-            </div>
-            <Field.Label
-              className={cn(
-                fieldLabel,
-                "-translate-y-2 scale-[.857] group-data-status/field:max-w-[calc(100%-3.75rem)]"
-              )}
-            >
-              {label}
-            </Field.Label>
+              >
+                {label}
+              </Field.Label>
+            </Field.Item>
             {status === "idle" ? null : (
               <StatusIcon
                 status={status}

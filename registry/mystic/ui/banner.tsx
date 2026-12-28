@@ -89,7 +89,7 @@ function Banner({
           data-tone={tone}
           data-icon-trigger=""
           // The edges at the sides and at the top lie outside of the page. The tray below stays in it
-          className="mystic-note relative -mx-px -mt-px mb-[calc(var(--mystic-tray-gap)*1.25)] flex min-h-[calc(var(--mystic-height-button)+1px)] shrink-0 items-start gap-2 pt-1.25 pb-1 ps-[calc(var(--mystic-pad)+1px)] pe-[calc(0.25rem+1px)] text-sm/5 transition-opacity duration-200 group-data-closed/banner:opacity-0 @3xl:px-14"
+          className="mystic-note relative -mx-px -mt-px mb-[calc(var(--mystic-tray-gap)*1.25)] flex min-h-[calc(var(--mystic-height-button)+1px)] shrink-0 items-start gap-2 pt-1.25 pb-1 pointer-coarse:pt-1.75 pointer-coarse:pb-1.5 ps-[calc(var(--mystic-pad)+1px)] pe-[calc(0.25rem+1px)] text-sm/5 transition-opacity duration-200 group-data-closed/banner:opacity-0 @3xl:px-14"
         >
           <div className="flex min-w-0 flex-1 gap-2 @3xl:justify-center">
             {sign ? (
@@ -121,7 +121,7 @@ function Banner({
                 forget()
                 onClose?.()
               }}
-              className="relative grid size-(--mystic-height-small) shrink-0 cursor-pointer place-items-center rounded-(--mystic-radius-small) text-mystic-mute outline-0 outline-offset-[-2px] outline-(--mystic-ring) transition-colors duration-200 [-webkit-tap-highlight-color:transparent] hover:text-mystic-ink focus-visible:outline-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-1.5 @3xl:absolute @3xl:end-3"
+              className="relative grid size-(--mystic-height-small) shrink-0 cursor-pointer place-items-center rounded-(--mystic-radius-small) text-mystic-mute outline-0 outline-offset-[-2px] outline-(--mystic-ring) transition-colors duration-200 [-webkit-tap-highlight-color:transparent] hover:text-mystic-ink focus-visible:outline-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-2 @3xl:absolute @3xl:end-3"
             >
               <CloseIcon />
             </button>

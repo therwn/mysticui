@@ -253,7 +253,7 @@ function ColorTools({
             type="button"
             aria-label={words.pick}
             onClick={pick}
-            className="grid size-(--mystic-height-small) shrink-0 cursor-pointer place-items-center rounded-(--mystic-radius-small) text-mystic-mute outline-0 outline-(--mystic-ring) transition-colors duration-200 hover:text-mystic-ink focus-visible:outline-2"
+            className="relative grid size-(--mystic-height-small) shrink-0 cursor-pointer place-items-center rounded-(--mystic-radius-small) text-mystic-mute outline-0 outline-(--mystic-ring) transition-colors duration-200 hover:text-mystic-ink focus-visible:outline-2 pointer-coarse:after:absolute pointer-coarse:after:inset-[calc(var(--mystic-half)-.375rem)]"
           >
             <PipetteIcon />
           </button>
@@ -423,18 +423,22 @@ function Before({
       onClick={() => {
         if (before !== now) onBack()
       }}
-      className="mystic-spectrum relative flex size-(--mystic-height-small) shrink-0 cursor-pointer overflow-clip rounded-(--mystic-radius-small) outline-0 outline-offset-2 outline-(--mystic-ring) transition-[scale] duration-(--mystic-duration-fast) ease-mystic [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 active:not-aria-disabled:scale-92 aria-disabled:cursor-default motion-reduce:transition-none"
+      className="mystic-spectrum relative flex size-(--mystic-height-small) shrink-0 cursor-pointer rounded-(--mystic-radius-small) outline-0 outline-offset-2 outline-(--mystic-ring) transition-[scale] duration-(--mystic-duration-fast) ease-mystic [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 active:not-aria-disabled:scale-92 aria-disabled:cursor-default motion-reduce:transition-none pointer-coarse:before:absolute pointer-coarse:before:inset-[calc(var(--mystic-half)-.375rem)]"
     >
       {[before, now].map((color, index) => (
         <span
           key={index}
           style={{ "--mystic-swatch": color } as React.CSSProperties}
-          className="mystic-swatch h-full flex-1 shadow-none!"
+          className="mystic-swatch h-full flex-1 shadow-none! first:rounded-s-[inherit] last:rounded-e-[inherit]"
         />
       ))}
     </button>
   )
 }
+
+/** Around the input. On touch it takes the press above and below it too. */
+const cell =
+  "relative flex-1 pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:inset-y-[calc(var(--mystic-half)-.375rem)]"
 
 const cellInput =
   "absolute inset-0 size-full rounded-(--mystic-radius-small) bg-transparent text-[0.8125rem]/4 tabular-nums caret-mystic-ink outline-0 outline-(--mystic-ring) selection:bg-mystic-ink/15 focus-visible:outline-[1.5px] pointer-coarse:text-base/4"
@@ -459,7 +463,7 @@ function Code({
     return Boolean(hex) || !draft
   }
   return (
-    <div className="relative flex-1">
+    <label className={cell}>
       <input
         ref={field}
         aria-label={label}
@@ -489,7 +493,7 @@ function Code({
           "px-2 font-mono [font-variant-ligatures:none] [font-kerning:none]"
         )}
       />
-    </div>
+    </label>
   )
 }
 
@@ -556,7 +560,7 @@ function NumberCell({
   }
 
   return (
-    <div className="group/cell relative min-w-0 flex-1">
+    <label className={cn("group/cell min-w-0", cell)}>
       <input
         role="spinbutton"
         aria-label={label}
@@ -609,6 +613,8 @@ function NumberCell({
       ) : null}
       <span
         aria-hidden="true"
+        // It is there to be pulled, and does not lead into the field
+        onClick={(event) => event.preventDefault()}
         onPointerDown={(event) => {
           if (event.button) return
           event.preventDefault()
@@ -633,7 +639,7 @@ function NumberCell({
       >
         {sign}
       </span>
-    </div>
+    </label>
   )
 }
 
@@ -880,7 +886,8 @@ function Ground({
       }}
       className={cn(
         "relative cursor-pointer touch-none select-none [-webkit-tap-highlight-color:transparent]",
-        flat && "flex h-6 items-center pointer-coarse:h-9",
+        flat &&
+          "flex h-6 items-center pointer-coarse:h-9 pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-1",
         className
       )}
     >
@@ -995,7 +1002,7 @@ function Swatches({
           aria-pressed={swatches[chosen] === one}
           onClick={() => onPick(one.value)}
           style={{ "--mystic-swatch": one.value } as React.CSSProperties}
-          className="mystic-swatch size-6 cursor-pointer rounded-(--mystic-radius-key) outline-0 outline-offset-2 outline-(--mystic-ring) transition-[scale] duration-(--mystic-duration-fast) ease-mystic [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 active:scale-90 motion-reduce:transition-none pointer-coarse:size-9"
+          className="mystic-swatch size-6 cursor-pointer rounded-(--mystic-radius-key) outline-0 outline-offset-2 outline-(--mystic-ring) transition-[scale] duration-(--mystic-duration-fast) ease-mystic [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 active:scale-90 motion-reduce:transition-none pointer-coarse:relative pointer-coarse:size-9 pointer-coarse:after:absolute pointer-coarse:after:-inset-1"
         />
       ))}
       <span

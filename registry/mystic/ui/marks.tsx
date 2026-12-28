@@ -31,7 +31,7 @@ const drawn =
   "[stroke-dasharray:1] [transition:stroke-dashoffset_calc(.3s*var(--mystic-icons,1))_ease-out,opacity_.05s] motion-reduce:transition-none"
 /** Taken back along its own way. It is only gone once nothing of it is left. */
 const blank =
-  "opacity-0 [stroke-dashoffset:1] [transition:stroke-dashoffset_calc(.18s*var(--mystic-icons,1))_ease-in,opacity_.04s_calc(.16s*var(--mystic-icons,1))]"
+  "opacity-0 [stroke-dashoffset:1] [transition:stroke-dashoffset_calc(.18s*var(--mystic-icons,1))_ease-in,opacity_.04s_calc(.16s*var(--mystic-icons,1))] motion-reduce:transition-none"
 
 /** Comes back once the line that was in its place has been taken back. */
 const returning =

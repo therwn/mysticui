@@ -123,31 +123,33 @@ function Rating({
                 const { from, to } = wave
                 const turn = to > from ? stars - from - 1 : from - stars
                 return (
-                  <Radio.Root
-                    key={stars}
-                    value={stars}
-                    data-star={stars}
-                    aria-label={words?.[index] ?? starLabel(stars)}
-                    onPointerEnter={(event) => {
-                      if (event.pointerType === "mouse" && !disabled)
-                        setPointed(stars)
-                    }}
-                    onClick={(event) => {
-                      if (stars !== current || required || disabled) return
-                      // Pressed once more, it is taken back
-                      setPointed(null)
-                      change(null, event.currentTarget)
-                    }}
-                    className="grid size-(--mystic-height-small) cursor-pointer place-items-center rounded-(--mystic-radius-small) text-mystic-ink outline-0 outline-offset-[-2px] outline-(--mystic-ring) [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 data-disabled:cursor-not-allowed pointer-coarse:size-11"
-                  >
-                    <StarMark
-                      fill={stars <= shown ? 1 : 0}
-                      className="size-6"
-                      style={{
-                        transitionDelay: `${Math.min(Math.max(turn, 0), 8) * 35}ms`,
+                  // Each star needs an id of its own
+                  <Field.Item key={stars} className="contents">
+                    <Radio.Root
+                      value={stars}
+                      data-star={stars}
+                      aria-label={words?.[index] ?? starLabel(stars)}
+                      onPointerEnter={(event) => {
+                        if (event.pointerType === "mouse" && !disabled)
+                          setPointed(stars)
                       }}
-                    />
-                  </Radio.Root>
+                      onClick={(event) => {
+                        if (stars !== current || required || disabled) return
+                        // Pressed once more, it is taken back
+                        setPointed(null)
+                        change(null, event.currentTarget)
+                      }}
+                      className="grid size-(--mystic-height-small) cursor-pointer place-items-center rounded-(--mystic-radius-small) text-mystic-ink outline-0 outline-offset-[-2px] outline-(--mystic-ring) [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 data-disabled:cursor-not-allowed pointer-coarse:size-11"
+                    >
+                      <StarMark
+                        fill={stars <= shown ? 1 : 0}
+                        className="size-6"
+                        style={{
+                          transitionDelay: `${Math.min(Math.max(turn, 0), 8) * 35}ms`,
+                        }}
+                      />
+                    </Radio.Root>
+                  </Field.Item>
                 )
               })}
             </div>

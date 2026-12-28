@@ -116,6 +116,8 @@ function Button({
           collapsed && "px-0 data-icon:ps-0",
           // For as long as a label can be wider than the button
           rolls && "overflow-clip",
+          // On touch the label is cut instead, because the place that takes the press is higher than the button
+          !rolls && "pointer-coarse:overflow-visible",
           className
         )}
         {...props}
@@ -149,7 +151,7 @@ function Button({
           className={cn(
             "inline-block",
             // So a long label can be cut with dots. While labels roll, it keeps its width
-            !rolls && "min-w-0",
+            !rolls && "min-w-0 pointer-coarse:overflow-x-clip",
             leadingIcon && "ms-2",
             collapsed && "sr-only",
             rolls && !collapsed && "mystic-roll-in"

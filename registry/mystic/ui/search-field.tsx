@@ -169,7 +169,7 @@ function SearchField({
                 search(value)
             }}
             // On touch the text is 16px, or iOS zooms the page in
-            className="absolute inset-0 size-full rounded-[inherit] bg-transparent ps-[calc(2.375rem+var(--mystic-half))] text-inherit caret-mystic-ink outline-none disabled:cursor-not-allowed pointer-coarse:text-base/5 [font-kerning:none] [font-variant-ligatures:none] [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+            className="absolute inset-0 size-full rounded-[inherit] bg-transparent ps-[calc(2.375rem+var(--mystic-half))] text-inherit caret-mystic-ink outline-none disabled:cursor-not-allowed pointer-coarse:top-[calc(var(--mystic-half)-.125rem)] pointer-coarse:h-[calc(100%+.25rem-var(--mystic-step))] pointer-coarse:text-base/5 [font-kerning:none] [font-variant-ligatures:none] [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
           />
         </span>
         {/* Over the whole field: while it is empty there is no number and no cross */}

@@ -257,7 +257,8 @@ function EmojiPanel({
       data-slot="emoji-panel"
       className={cn("w-[18.5rem] max-w-full text-sm/5", className)}
     >
-      <div className="mystic-well relative h-(--mystic-height-button) rounded-(--mystic-radius-button) text-mystic-mute transition-colors duration-200 focus-within:text-mystic-ink">
+      {/* A label, because on touch it takes the press just above and below the field too */}
+      <label className="mystic-well relative block h-(--mystic-height-button) rounded-(--mystic-radius-button) text-mystic-mute transition-colors duration-200 focus-within:text-mystic-ink pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:inset-y-[calc(var(--mystic-half)-.125rem)]">
         <SearchIcon className="pointer-events-none absolute start-(--mystic-pad-small) top-1/2 -translate-y-1/2" />
         <input
           ref={field}
@@ -291,7 +292,7 @@ function EmojiPanel({
           // On touch the text is 16px, or iOS zooms the page in
           className="absolute inset-0 size-full rounded-[inherit] bg-transparent ps-[calc(2.625rem+var(--mystic-half))] pe-(--mystic-pad-small) text-sm/5 text-mystic-ink caret-mystic-ink outline-0 outline-offset-2 outline-(--mystic-ring) placeholder:text-mystic-mute focus-visible:outline-2 pointer-coarse:text-base/5 [font-kerning:none] [font-variant-ligatures:none]"
         />
-      </div>
+      </label>
       <div className="relative mt-1">
         <div
           ref={list}
@@ -400,7 +401,7 @@ function EmojiPanel({
                 setToning(!toning)
               }}
               className={cn(
-                "mystic-emoji relative grid size-9 cursor-pointer place-items-center rounded-(--mystic-radius-small) text-lg/none outline-0 outline-(--mystic-ring) transition-colors duration-200 hover:bg-(--mystic-ghost-hover) focus-visible:outline-2",
+                "mystic-emoji relative grid size-9 cursor-pointer place-items-center rounded-(--mystic-radius-small) text-lg/none outline-0 outline-(--mystic-ring) transition-colors duration-200 hover:bg-(--mystic-ghost-hover) focus-visible:outline-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-1",
                 toning && one === tone && "mystic-highlight",
                 toning && "mystic-swap-in"
               )}

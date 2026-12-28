@@ -155,7 +155,7 @@ function CipherCharacter({
                 ? ""
                 : undefined
             }
-            className="opacity-0 [stroke-dasharray:1] [stroke-dashoffset:1] [transition:stroke-dashoffset_.26s_ease-in-out,opacity_.12s_.12s] data-on:opacity-100 data-on:[stroke-dashoffset:0] data-on:[transition:stroke-dashoffset_.26s_ease-in-out,opacity_.08s] motion-reduce:transition-none"
+            className="opacity-0 [stroke-dasharray:1] [stroke-dashoffset:1] [transition:stroke-dashoffset_.26s_ease-in-out,opacity_.12s_.12s] data-on:opacity-100 data-on:[stroke-dashoffset:0] data-on:[transition:stroke-dashoffset_.26s_ease-in-out,opacity_.08s] motion-reduce:transition-none!"
           />
         ))}
       </svg>

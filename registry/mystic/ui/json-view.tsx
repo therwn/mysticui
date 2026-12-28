@@ -211,7 +211,7 @@ function Node({
               tabIndex={-1}
               text={() => (typeof value === "string" ? value : written(value))}
               label={`Copy ${name ?? "all"}`}
-              className="h-[calc(1.75rem+var(--mystic-step))] min-w-7"
+              className="h-[calc(1.75rem+var(--mystic-step))] min-w-7 pointer-coarse:after:-inset-y-2"
             />
           </span>
         ) : null}

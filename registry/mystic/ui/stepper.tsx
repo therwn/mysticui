@@ -210,9 +210,12 @@ function Stepper<Value extends string>({
                         {step.label}
                       </span>
                       {step.description ? (
-                        <span className="block text-[0.8125rem]/5 text-mystic-mute">
-                          {step.description}
-                        </span>
+                        <>
+                          <span className="sr-only">, </span>
+                          <span className="block text-[0.8125rem]/5 text-mystic-mute">
+                            {step.description}
+                          </span>
+                        </>
                       ) : null}
                       {isDone ? (
                         <span className="sr-only">, {doneText}</span>

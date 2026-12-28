@@ -543,7 +543,7 @@ function CalendarBoard({
                             }}
                             className={cn(
                               dayClass,
-                              parts.month !== month && "text-mystic-mute/55",
+                              parts.month !== month && "text-mystic-mute",
                               // Tells today apart without a second mark that would look chosen
                               day === today &&
                                 "font-semibold after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-mystic-ink after:transition-colors after:duration-200",
@@ -698,7 +698,7 @@ function Band({
     <span
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute h-(--day) rounded-[calc(.875rem+var(--mystic-half))] bg-(--mystic-picked) transition-[inset-inline-start,width,opacity] duration-(--mystic-duration-fast) ease-mystic motion-reduce:transition-none pointer-coarse:rounded-[1.125rem]",
+        "pointer-events-none absolute h-(--day) rounded-[calc(.875rem+var(--mystic-half))] bg-(--mystic-picked) transition-[inset-inline-start,width,opacity] duration-(--mystic-duration-fast) ease-mystic motion-reduce:transition-none pointer-coarse:rounded-[1.125rem] forced-colors:border forced-colors:border-[Highlight]",
         soft && "opacity-85",
         !there && "opacity-0"
       )}

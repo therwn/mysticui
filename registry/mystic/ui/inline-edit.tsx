@@ -207,7 +207,7 @@ function InlineEdit({
             if (!done.current && !loading) save(false)
             done.current = false
           }}
-          className="absolute inset-0 size-full resize-none overflow-clip rounded-[inherit] bg-transparent selection:bg-mystic-ink/15 py-[calc(0.375rem+var(--mystic-half))] ps-2 pe-8.5 text-ellipsis text-inherit caret-mystic-ink outline-none [font:inherit] [font-kerning:none] [font-variant-ligatures:none] [letter-spacing:inherit] placeholder:text-mystic-mute not-focus:cursor-pointer disabled:cursor-not-allowed"
+          className="absolute inset-0 size-full resize-none overflow-clip rounded-[inherit] bg-transparent selection:bg-mystic-ink/15 py-[calc(0.375rem+var(--mystic-half))] ps-2 pe-8.5 text-ellipsis text-inherit caret-mystic-ink outline-none [font:inherit] [font-kerning:none] [font-variant-ligatures:none] [letter-spacing:inherit] placeholder:text-mystic-mute not-focus:cursor-pointer disabled:cursor-not-allowed pointer-coarse:-top-1.5 pointer-coarse:h-[calc(100%+.75rem)] pointer-coarse:py-[calc(.75rem+var(--mystic-half))]"
         />
         <span className="pointer-events-none absolute end-2 top-[calc(0.375rem+var(--mystic-half))] grid h-lh w-4.5 place-items-center text-mystic-mute">
           {phase === "idle" ? (

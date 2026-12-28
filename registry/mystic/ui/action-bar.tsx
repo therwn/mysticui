@@ -189,7 +189,8 @@ function ActionBar({
             event.currentTarget.compareDocumentPosition(from) &
               Node.DOCUMENT_POSITION_FOLLOWING
           const next = back ? all.at(-1) : all[0]
-          next?.focus({ preventScroll: true })
+          // At the end of a box it may lie below the window
+          next?.focus({ preventScroll: inWindow })
           if (from instanceof HTMLElement && !bar.current?.contains(from))
             origin.current = from
         }}

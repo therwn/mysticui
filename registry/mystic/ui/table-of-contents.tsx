@@ -232,7 +232,7 @@ function Mark({ current, ids }: { current: string | undefined; ids: string }) {
       />
       <span
         ref={mark}
-        className="absolute start-0 top-0 w-0.5 rounded-full bg-mystic-ink opacity-0 [transition:translate_var(--mystic-duration)_var(--mystic-ease),height_var(--mystic-duration)_var(--mystic-ease),opacity_.2s_ease] motion-reduce:transition-none"
+        className="absolute start-0 top-0 w-0.5 rounded-full bg-mystic-ink forced-colors:bg-[Highlight] opacity-0 [transition:translate_var(--mystic-duration)_var(--mystic-ease),height_var(--mystic-duration)_var(--mystic-ease),opacity_.2s_ease] motion-reduce:transition-none"
       />
     </li>
   )

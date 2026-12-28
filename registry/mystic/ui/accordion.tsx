@@ -100,9 +100,12 @@ function AccordionItem({
           <span className="min-w-0 flex-1 text-pretty wrap-anywhere">
             {title}
             {description ? (
-              <span className="block text-[0.8125rem]/5 font-normal text-mystic-mute">
-                {description}
-              </span>
+              <>
+                <span className="sr-only">, </span>
+                <span className="block text-[0.8125rem]/5 font-normal text-mystic-mute">
+                  {description}
+                </span>
+              </>
             ) : null}
           </span>
           <ChevronDownIcon className="text-mystic-mute transition-[rotate,color] [transition-duration:calc(var(--mystic-duration)*var(--mystic-icons,1))] ease-mystic group-data-open/accordion:rotate-180 group-not-data-disabled/trigger:group-hover/trigger:text-mystic-ink motion-reduce:transition-none" />

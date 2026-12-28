@@ -300,7 +300,9 @@ function DurationField({
           />
         )}
       </FieldControl>
-      <FieldMessage status={status}>{message}</FieldMessage>
+      <div id={`${ids}-message`}>
+        <FieldMessage status={status}>{message}</FieldMessage>
+      </div>
     </Field.Root>
   )
 }

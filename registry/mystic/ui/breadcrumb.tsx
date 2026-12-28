@@ -155,7 +155,7 @@ function Breadcrumb({
       <ol
         ref={row}
         // The ring of a step needs room that the cut would take
-        className="-m-1 flex items-center overflow-clip p-1 whitespace-nowrap"
+        className="-m-1 flex items-center overflow-clip p-1 whitespace-nowrap pointer-coarse:-my-1.5 pointer-coarse:py-1.5"
       >
         {items.map((item, index) => {
           if (index > 0 && index <= hidden) {
@@ -322,11 +322,11 @@ function wantedWidth(face: HTMLElement) {
 
 function Chevron() {
   return (
-    <ChevronRightIcon className="mx-1 text-mystic-mute opacity-60 rtl:-scale-x-100" />
+    <ChevronRightIcon className="pointer-events-none mx-1 text-mystic-mute opacity-60 rtl:-scale-x-100" />
   )
 }
 
 const face =
-  "relative flex h-(--mystic-height-small) items-center gap-1.5 rounded-(--mystic-radius-key) outline-0 outline-(--mystic-ring) transition-colors duration-250 [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5 pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:inset-y-[calc(var(--mystic-half)-.375rem)]"
+  "relative flex h-(--mystic-height-small) items-center gap-1.5 rounded-(--mystic-radius-key) outline-0 outline-(--mystic-ring) transition-colors duration-250 [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5 pointer-coarse:after:absolute pointer-coarse:after:-inset-x-2.25 pointer-coarse:after:inset-y-[calc(var(--mystic-half)-.375rem)]"
 
 export { Breadcrumb, type BreadcrumbItem, type BreadcrumbProps }

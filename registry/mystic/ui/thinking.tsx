@@ -115,7 +115,7 @@ function Thinking({
           }}
           className={cn(
             row,
-            "relative cursor-pointer outline-0 outline-(--mystic-ring) [-webkit-tap-highlight-color:transparent] hover:text-mystic-ink focus-visible:outline-2 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:inset-y-[calc(var(--mystic-half)-.375rem)]",
+            "relative cursor-pointer outline-0 outline-(--mystic-ring) [-webkit-tap-highlight-color:transparent] hover:text-mystic-ink focus-visible:outline-2 pointer-coarse:after:absolute pointer-coarse:after:z-1 pointer-coarse:after:inset-x-0 pointer-coarse:after:inset-y-[calc(var(--mystic-half)-.375rem)]",
             !active && !open && "text-mystic-mute"
           )}
         >

@@ -316,7 +316,9 @@ function NestedSelect({
           </PopoverPrimitive.Positioner>
         </PopoverPrimitive.Portal>
       </PopoverPrimitive.Root>
-      <FieldMessage status={status}>{message}</FieldMessage>
+      <div id={`${ids}-message`}>
+        <FieldMessage status={status}>{message}</FieldMessage>
+      </div>
     </Field.Root>
   )
 }

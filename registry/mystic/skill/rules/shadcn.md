@@ -127,6 +127,11 @@
 | Sparkline, StatCard | StatCard is a Card already and takes `change` as a share: `0.12`, not `12` |
 | DonutChart, Funnel, Gauge, Heatmap | Take amounts and count the shares themselves. The list or the names beside them are the legend |
 | LiveChart | Takes `points` with a time each, and moves by itself between them |
+| WorldMap | `data` with two-letter codes. Knows the names of the countries itself |
+| Timeline | Takes `items` as data. `state` only for a plan, not for what has happened |
+| Filters | Holds plain data. Filter the rows with `passes`, or send `writeFilters` to the server |
+| Notifications, ActivityLog, WebStatus | Without a ground of their own: into a Card. Hold the data yourself |
 | ImageCompare | Two versions of the same picture. Two different ones stand next to each other |
 | AI chat, Agent workspace, Voice call, Image studio | Whole screens from data. What belongs to a chat goes into `panels` of AI chat, not into a second column of your own. Use one before you put a chat together from its parts. `h-dvh` by themselves, or `h-full` inside something |
+| Dashboard, Analytics, Status page | Whole screens from data as well. A panel of the Dashboard is a Card already |
 | Icons | From `@/components/mystic/icons`, such as `BellIcon`, not from `lucide-react` |

@@ -221,7 +221,7 @@ function TagField({
                       input.current?.focus({ preventScroll: true })
                     }}
                     onKeyDown={(event) => walk(event, index)}
-                    className="relative grid h-full w-5.5 shrink-0 cursor-pointer place-items-center rounded-(--mystic-radius-key) text-mystic-mute outline-0 -outline-offset-2 outline-(--mystic-ring) transition-colors duration-200 [-webkit-tap-highlight-color:transparent] hover:text-mystic-ink focus-visible:outline-2 disabled:cursor-not-allowed pointer-coarse:after:absolute pointer-coarse:after:-inset-y-3 pointer-coarse:after:-inset-x-2"
+                    className="relative grid h-full w-5.5 shrink-0 cursor-pointer place-items-center rounded-(--mystic-radius-key) text-mystic-mute outline-0 -outline-offset-2 outline-(--mystic-ring) transition-colors duration-200 [-webkit-tap-highlight-color:transparent] hover:text-mystic-ink focus-visible:outline-2 disabled:cursor-not-allowed pointer-coarse:after:absolute pointer-coarse:after:-inset-y-3 pointer-coarse:after:-inset-x-2.75"
                   >
                     <CloseIcon className="size-3.5" />
                   </button>

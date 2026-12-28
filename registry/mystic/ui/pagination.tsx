@@ -78,7 +78,11 @@ function Pagination({
       onClick: press(target),
       className: cn(
         key,
-        "w-(--mystic-height-small) text-mystic-mute hover:text-mystic-ink aria-disabled:cursor-not-allowed aria-disabled:opacity-38 aria-disabled:hover:text-mystic-mute"
+        "w-(--mystic-height-small) text-mystic-mute hover:text-mystic-ink aria-disabled:cursor-not-allowed aria-disabled:opacity-38 aria-disabled:hover:text-mystic-mute",
+        // Away from the numbers, which are right beside it
+        back
+          ? "pointer-coarse:after:-start-[calc(.75rem-var(--mystic-step))]"
+          : "pointer-coarse:after:-end-[calc(.75rem-var(--mystic-step))]"
       ),
       children: back ? (
         <ChevronLeftIcon className="rtl:-scale-x-100" />

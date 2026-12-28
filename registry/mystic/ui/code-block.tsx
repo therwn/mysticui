@@ -114,7 +114,7 @@ function CodeBlock({
         <div
           aria-hidden="true"
           className={cn(
-            "relative shrink-0 ps-(--mystic-pad) pb-(--code-top) text-end font-mono text-[0.8125rem]/5 text-mystic-mute tabular-nums opacity-70 select-none",
+            "relative shrink-0 ps-(--mystic-pad) pb-(--code-top) text-end font-mono text-[0.8125rem]/5 text-mystic-mute tabular-nums select-none",
             bare && "pt-(--code-top)"
           )}
         >
@@ -248,7 +248,7 @@ function CodeBlock({
             <Tabs.Tab
               key={one.name}
               value={one.name}
-              className="relative flex h-(--mystic-height-small) shrink-0 cursor-pointer items-center rounded-(--mystic-radius-small) px-(--mystic-pad-row) text-[0.8125rem]/5 whitespace-nowrap text-mystic-mute outline-0 -outline-offset-2 outline-(--mystic-ring) transition-colors duration-250 select-none [-webkit-tap-highlight-color:transparent] hover:text-mystic-ink focus-visible:outline-2 data-active:text-mystic-ink pointer-coarse:after:absolute pointer-coarse:after:-inset-y-1.5 pointer-coarse:after:inset-x-0"
+              className="relative flex h-(--mystic-height-small) shrink-0 cursor-pointer items-center rounded-(--mystic-radius-small) px-(--mystic-pad-row) text-[0.8125rem]/5 whitespace-nowrap text-mystic-mute outline-0 -outline-offset-2 outline-(--mystic-ring) transition-colors duration-250 select-none [-webkit-tap-highlight-color:transparent] hover:text-mystic-ink focus-visible:outline-2 data-active:text-mystic-ink pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:inset-y-[calc(var(--mystic-half)-.375rem)]"
             >
               {one.name}
             </Tabs.Tab>
@@ -287,13 +287,13 @@ function TabRow({ children }: { children: React.ReactNode }) {
       ref={row}
       activateOnFocus
       onScroll={(event) => fadeSides(event.currentTarget)}
-      className="relative isolate flex min-w-0 flex-1 overflow-x-auto overflow-y-hidden overscroll-x-contain mystic-fade-sides [scrollbar-width:none]"
+      className="relative isolate flex min-w-0 flex-1 overflow-x-auto overflow-y-hidden overscroll-x-contain mystic-fade-sides [scrollbar-width:none] pointer-coarse:my-[calc(var(--mystic-half)-.375rem)] pointer-coarse:py-[calc(.375rem-var(--mystic-half))]"
     >
       {children}
       {/* After the tabs, because its script looks for the chosen one while the page is still being read */}
       <Tabs.Indicator
         renderBeforeHydration
-        className="absolute top-0 left-0 -z-1 h-(--mystic-height-small) w-(--active-tab-width) translate-x-(--active-tab-left) rounded-(--mystic-radius-small) bg-(--mystic-highlight) transition-[translate,width] duration-(--mystic-duration) ease-mystic motion-reduce:transition-none"
+        className="absolute top-0 left-0 -z-1 h-(--mystic-height-small) w-(--active-tab-width) pointer-coarse:top-[calc(.375rem-var(--mystic-half))] translate-x-(--active-tab-left) rounded-(--mystic-radius-small) bg-(--mystic-highlight) transition-[translate,width] duration-(--mystic-duration) ease-mystic motion-reduce:transition-none"
       />
     </Tabs.List>
   )
