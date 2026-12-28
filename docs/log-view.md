@@ -15,7 +15,7 @@ import { LogView, type LogLine } from "@/components/mystic/log-view"
 | `label` | `string` | required | What is running. Stands above the lines |
 | `lines` | `(string \| LogLine)[]` | required | The oldest first. Hand over a new list when one comes |
 | `detail` | `ReactNode` |  | At the end of the head, such as a Badge that says how it goes |
-| `rows` | `number` | `10` | How many lines are seen. The height never changes |
+| `rows` | `number \| "fill"` | `10` | How many lines are seen. The height never changes. With `"fill"` it is as high as the place it stands in, which needs a height |
 | `wrap` | `boolean` | `true` | Breaks long lines. Without it they go on to the side |
 | `newLabel` | `string` | `"new"` | After the number on the button that leads to the end |
 | `endLabel` | `string` | `"To the end"` | On the same button when nothing new has come |

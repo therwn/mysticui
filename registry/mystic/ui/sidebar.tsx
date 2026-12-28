@@ -13,6 +13,7 @@ import {
   CloseIcon,
   PanelIcon,
 } from "@/components/mystic/icons"
+import { useMac } from "@/components/mystic/kbd"
 import { fadeEdges, ScrollBar } from "@/components/mystic/list"
 import {
   Menu,
@@ -27,28 +28,35 @@ import { Tooltip, TooltipGroup } from "@/components/mystic/tooltip"
 
 type SidebarState = {
   folded: boolean
+  /** Folded, nothing is left of it. */
+  away: boolean
   /** Whether there is room for it beside the page. Otherwise it is a drawer. */
   wide: boolean
   drawer: boolean
   setDrawer: (open: boolean) => void
   toggle: () => void
+  /** Whether Ctrl B folds it too. */
+  keys: boolean
   /** Where the parts are: on the page, in the panel, in the drawer, or in the menu of a folded row. */
   place: "page" | "panel" | "drawer" | "menu"
 }
 
 const SidebarContext = React.createContext<SidebarState>({
   folded: false,
+  away: false,
   wide: true,
   drawer: false,
   setDrawer: () => {},
   toggle: () => {},
+  keys: false,
   place: "page",
 })
 
 const SubContext = React.createContext(false)
 
 type SidebarFrameProps = React.ComponentProps<"div"> & {
-  /** Only the icons are left. */
+  /** What is left when it folds: its icons, or nothing. For nothing, put a SidebarToggle on the page. */
+  folds?: "icons" | "away"
   folded?: boolean
   defaultFolded?: boolean
   onFoldedChange?: (folded: boolean) => void
@@ -58,6 +66,7 @@ type SidebarFrameProps = React.ComponentProps<"div"> & {
 
 /** Holds the Sidebar and the page beside it. */
 function SidebarFrame({
+  folds = "icons",
   folded: given,
   defaultFolded = false,
   onFoldedChange,
@@ -68,8 +77,10 @@ function SidebarFrame({
 }: SidebarFrameProps) {
   const [own, setOwn] = React.useState(defaultFolded)
   const [drawer, setDrawer] = React.useState(false)
+  const frame = React.useRef<HTMLDivElement>(null)
   const wide = useWide()
   const folded = given ?? own
+  const away = folds === "away"
 
   const toggle = React.useCallback(() => {
     if (!wide) return setDrawer((open) => !open)
@@ -77,8 +88,17 @@ function SidebarFrame({
     onFoldedChange?.(!folded)
   }, [wide, folded, onFoldedChange])
   const context = React.useMemo<SidebarState>(
-    () => ({ folded, wide, drawer, setDrawer, toggle, place: "page" }),
-    [folded, wide, drawer, toggle]
+    () => ({
+      folded,
+      away,
+      wide,
+      drawer,
+      setDrawer,
+      toggle,
+      keys: shortcut,
+      place: "page",
+    }),
+    [folded, away, wide, drawer, toggle, shortcut]
   )
 
   const press = React.useEffectEvent((event: KeyboardEvent) => {
@@ -88,6 +108,9 @@ function SidebarFrame({
     // There, these keys make the text bold
     if (event.target instanceof HTMLElement && event.target.isContentEditable)
       return
+    // With several on one page, the one that is seen
+    const place = frame.current?.getBoundingClientRect()
+    if (!place || place.bottom <= 0 || place.top >= window.innerHeight) return
     event.preventDefault()
     toggle()
   })
@@ -99,9 +122,12 @@ function SidebarFrame({
 
   return (
     <div
+      ref={frame}
       data-slot="sidebar-frame"
       className={cn(
         "flex min-h-(--frame) w-full gap-2 [--frame:100dvh] md:p-2",
+        // It waits outside, past the edge
+        away && "md:overflow-x-clip",
         className
       )}
       {...props}
@@ -127,10 +153,12 @@ function Sidebar({
   ...props
 }: SidebarProps) {
   const context = React.useContext(SidebarContext)
-  const { folded, wide, drawer, setDrawer } = context
+  const { folded, away, wide, drawer, setDrawer } = context
+  const gone = folded && away
   const inPanel = React.useMemo<SidebarState>(
-    () => ({ ...context, place: "panel" }),
-    [context]
+    // Where all of it goes, its rows stay as they are on the way
+    () => ({ ...context, folded: folded && !away, place: "panel" }),
+    [context, folded, away]
   )
   const inDrawer = React.useMemo<SidebarState>(
     () => ({ ...context, folded: false, place: "drawer" }),
@@ -142,11 +170,13 @@ function Sidebar({
       <TooltipGroup>
         <nav
           data-slot="sidebar"
-          data-folded={folded ? "" : undefined}
+          data-folded={folded && !away ? "" : undefined}
+          data-gone={gone ? "" : undefined}
+          inert={gone}
           aria-label={label}
           className={cn(
             // Rows of 36px and 12px around them: folded it is 60px wide, and no icon leaves its place
-            "group/sidebar sticky top-2 flex h-[calc(var(--frame)-1rem)] w-60 shrink-0 flex-col self-start overflow-clip rounded-(--mystic-radius-card) bg-mystic-card text-start text-sm/5 text-mystic-ink shadow-[inset_0_0_0_1px_var(--mystic-edge)] [transition:width_var(--mystic-duration)_var(--mystic-ease),background-color_.35s,box-shadow_.35s] data-folded:w-[calc(3.75rem+2*var(--mystic-step))] max-md:hidden motion-reduce:transition-none forced-colors:border",
+            "group/sidebar sticky top-2 flex h-[calc(var(--frame)-1rem)] w-(--wide) shrink-0 flex-col self-start overflow-clip rounded-(--mystic-radius-card) bg-mystic-card text-start text-sm/5 text-mystic-ink shadow-[inset_0_0_0_1px_var(--mystic-edge)] [--wide:15rem] [transition:width_var(--mystic-duration)_var(--mystic-ease),margin_var(--mystic-duration)_var(--mystic-ease),background-color_.35s,box-shadow_.35s] data-folded:w-[calc(3.75rem+2*var(--mystic-step))] data-gone:-ms-[calc(var(--wide)+0.5rem)] max-md:hidden motion-reduce:transition-none forced-colors:border",
             className
           )}
           {...props}
@@ -223,7 +253,10 @@ function SidebarBody({
         onScroll={(event) => fadeEdges(event.currentTarget)}
         className="min-h-0 flex-1 overflow-x-clip overflow-y-auto overscroll-contain px-(--mystic-pad-small) py-1 [mask-image:linear-gradient(transparent,#000_var(--above,0px),#000_calc(100%-var(--below,0px)),transparent)] [scrollbar-width:none] first:pt-(--mystic-pad-small) [&:has(+[data-slot=scroll-bar]:last-child)]:pb-(--mystic-pad-small) in-data-[slot=drawer]:-mx-(--mystic-pad-small)"
       >
-        <Region className={cn("grid gap-4", className)} {...props}>
+        <Region
+          className={cn("grid grid-cols-[minmax(0,1fr)] gap-4", className)}
+          {...props}
+        >
           {children}
         </Region>
       </div>
@@ -301,7 +334,7 @@ function Face({ icon, badge, end, children }: FaceProps) {
       ) : null}
       <span
         className={cn(
-          "min-w-0 flex-1 truncate pe-(--mystic-pad-small)",
+          "min-w-0 flex-1 truncate pe-(--mystic-pad-small) in-data-[slot=sidebar-row]:pe-9 pointer-coarse:in-data-[slot=sidebar-row]:pe-11 pointer-coarse:in-data-ends:pe-19",
           icon
             ? "ps-0.75"
             : inSub
@@ -357,6 +390,8 @@ type SidebarItemProps = Omit<
   badge?: number | string
   /** Anything else at the end of the row, such as the arrows of a menu. */
   end?: React.ReactNode
+  /** A small ghost Button that belongs to the row, such as the dots of a Menu. It comes with the pointer, in place of `end`. */
+  actions?: React.ReactNode
   /** This page. */
   active?: boolean
   href?: string
@@ -381,6 +416,7 @@ function Row({
   icon,
   badge,
   end,
+  actions,
   active,
   href,
   render,
@@ -388,8 +424,15 @@ function Row({
   children,
   ref,
   tip = children,
+  tips = false,
+  shortcut,
   ...props
-}: SidebarItemProps & { tip?: React.ReactNode }) {
+}: SidebarItemProps & {
+  tip?: React.ReactNode
+  /** Its bubble comes also while it is not folded. */
+  tips?: boolean
+  shortcut?: string
+}) {
   const { folded } = React.useContext(SidebarContext)
   const element = useRender({
     render: render ?? (href === undefined ? <button type="button" /> : <a />),
@@ -401,22 +444,50 @@ function Row({
       ...props,
       className: cn(row, className),
       children: (
-        <Face icon={icon} badge={badge} end={end}>
+        <Face icon={icon} badge={badge} end={actions ? undefined : end}>
           {children}
         </Face>
       ),
     },
   })
-  return (
-    <Tooltip content={tip} side="right" away={12} disabled={!folded}>
+  const line = (
+    <Tooltip
+      content={tip}
+      shortcut={shortcut}
+      side="right"
+      away={12}
+      disabled={!folded && !tips}
+    >
       {element}
     </Tooltip>
+  )
+  if (!actions) return line
+  return (
+    <div
+      data-slot="sidebar-row"
+      data-ends={end ? "" : undefined}
+      className="group/row relative"
+    >
+      {line}
+      {/* Both have the same place, so the words never move. A finger does not hover: there they stand side by side */}
+      <span className="pointer-events-none absolute inset-y-0 end-0.5 flex items-center transition-opacity duration-200 group-data-folded/sidebar:invisible group-data-folded/sidebar:opacity-0">
+        {end ? (
+          <span className="flex w-8 justify-center transition-opacity duration-150 group-focus-within/row:opacity-0 group-hover/row:opacity-0 group-has-data-popup-open/row:opacity-0 pointer-fine:absolute pointer-fine:end-0 pointer-coarse:opacity-100!">
+            {end}
+          </span>
+        ) : null}
+        <span className="pointer-events-auto flex opacity-0 transition-opacity duration-150 group-focus-within/row:opacity-100 group-hover/row:opacity-100 group-has-data-popup-open/row:opacity-100 pointer-coarse:opacity-100">
+          {actions}
+        </span>
+      </span>
+    </div>
   )
 }
 
 /** The same row in the menu that a folded SidebarSub opens. */
 function MenuRow({
   icon,
+  end,
   active,
   href,
   render,
@@ -424,8 +495,16 @@ function MenuRow({
   disabled,
   target,
   rel,
-  children,
+  children: text,
 }: SidebarItemProps) {
+  const children = end ? (
+    <span className="flex items-center gap-3">
+      <span className="min-w-0 flex-1 truncate">{text}</span>
+      {end}
+    </span>
+  ) : (
+    text
+  )
   if (href === undefined && !render)
     return (
       <MenuItem icon={icon} onClick={onClick} disabled={disabled}>
@@ -448,6 +527,8 @@ function MenuRow({
 type SidebarSubProps = {
   label: string
   icon?: React.ReactNode
+  /** How many of its rows have something new. Only seen while they are not. Folded, it is a dot on the icon. */
+  badge?: number
   open?: boolean
   /** Without it, it is open when this page is one of its rows. */
   defaultOpen?: boolean
@@ -460,6 +541,7 @@ type SidebarSubProps = {
 function SidebarSub({
   label,
   icon,
+  badge,
   open: given,
   defaultOpen,
   onOpenChange,
@@ -520,6 +602,7 @@ function SidebarSub({
           >
             <Face
               icon={icon}
+              badge={badge && !shown ? badge : undefined}
               end={
                 <ChevronDownIcon className="transition-[rotate] [transition-duration:calc(var(--mystic-duration)*var(--mystic-icons,1))] ease-mystic group-data-shown/sub:rotate-180 motion-reduce:transition-none" />
               }
@@ -564,39 +647,48 @@ type SidebarToggleProps = {
 }
 
 /**
- * Folds the sidebar, and opens the drawer on a phone. In the sidebar it is a row, on the page a ghost
- * button with only an icon.
+ * Folds the sidebar, and opens the drawer on a phone. It is only an icon, everywhere. In the sidebar it keeps its
+ * place when that folds, and on the page it is a ghost button.
  */
 function SidebarToggle({
   foldLabel = "Fold sidebar",
   openLabel = "Open sidebar",
   className,
 }: SidebarToggleProps) {
-  const { folded, wide, toggle, place } = React.useContext(SidebarContext)
+  const mac = useMac()
+  const { folded, wide, toggle, keys, place } = React.useContext(SidebarContext)
   // The drawer has a button of its own that closes it
   if (place === "drawer") return null
   const label = wide && !folded ? foldLabel : openLabel
   const icon = <PanelIcon className="rtl:-scale-x-100" />
+  const shortcut = keys ? (mac ? "⌘B" : "Ctrl B") : undefined
   if (place === "panel")
     return (
       <Row
         icon={icon}
         onClick={toggle}
-        tip={openLabel}
+        tip={label}
+        tips
+        shortcut={shortcut}
         aria-label={label}
-        className={className}
+        className={cn(
+          "w-[calc(2.25rem+var(--mystic-step))] overflow-clip pointer-coarse:w-11",
+          className
+        )}
       >
-        {foldLabel}
+        {null}
       </Row>
     )
   return (
-    <Button
-      variant="ghost"
-      icon={icon}
-      aria-label={label}
-      onClick={toggle}
-      className={className}
-    />
+    <Tooltip content={label} shortcut={shortcut}>
+      <Button
+        variant="ghost"
+        icon={icon}
+        aria-label={label}
+        onClick={toggle}
+        className={className}
+      />
+    </Tooltip>
   )
 }
 

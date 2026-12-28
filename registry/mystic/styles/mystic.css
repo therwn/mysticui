@@ -99,6 +99,9 @@
     /* Ground and text */
     --mystic-canvas: light-dark(#f2f2f4, #121214);
     --mystic-card: light-dark(#f9f9fa, #1a1a1d);
+    /* A chat and the panels beside it, see bg-mystic-room */
+    --mystic-room: light-dark(#fdfdfe, #121214);
+    --mystic-side: light-dark(#f3f3f5, #1a1a1d);
     --mystic-ink: light-dark(#141518, #f5f5f7);
     --mystic-mute: light-dark(#61636b, #a3a4ab);
     --mystic-accent: light-dark(#2f66c8, #8db4f7);
@@ -120,7 +123,8 @@
     --mystic-press-scale: 0.97;
 
     /* Well: carved into the ground */
-    --mystic-well: light-dark(#eeeef1, #0c0c0e);
+    --mystic-well-card: light-dark(#eeeef1, #0c0c0e);
+    --mystic-well: var(--mystic-well-card);
     --mystic-well-edge: light-dark(
       rgb(20 22 30 / 0.04),
       rgb(255 255 255 / 0.035)
@@ -135,10 +139,13 @@
     --mystic-well-near: light-dark(#fbfbfc, #202023);
 
     /* Field: on deep it is carved in, and focus shows on its edge */
-    --mystic-field: var(--mystic-well);
+    --mystic-field-card: var(--mystic-well-card);
     /* Under the pointer it is already on its way to the focus color */
-    --mystic-field-hover: light-dark(#f1f1f3, #111113);
-    --mystic-field-focus: light-dark(#f1f1f3, #0a0a0c);
+    --mystic-field-hover-card: light-dark(#f1f1f3, #111113);
+    --mystic-field-focus-card: light-dark(#f1f1f3, #0a0a0c);
+    --mystic-field: var(--mystic-field-card);
+    --mystic-field-hover: var(--mystic-field-hover-card);
+    --mystic-field-focus: var(--mystic-field-focus-card);
     /* In the light theme a red line around a gray ground looks dirty, so the ground clears up */
     --mystic-field-error: light-dark(#fff, #0c0c0e);
     --mystic-field-edge: var(--mystic-well-edge);
@@ -159,6 +166,13 @@
     --mystic-field-top-error: 0 2px 5px
       light-dark(rgb(20 22 30 / 0.02), rgb(0 0 0 / 0.55));
     --mystic-field-lo: transparent;
+
+    /* The same on the ground of the page. It is darker than a card, so what is carved into it has to be
+       darker still, and a field is lighter: paper in the light theme, a card in the dark one. bg-mystic-canvas switches to these */
+    --mystic-well-canvas: light-dark(#e8e8eb, #070708);
+    --mystic-field-canvas: light-dark(#fff, #1c1c1f);
+    --mystic-field-hover-canvas: light-dark(#fff, #1f1f22);
+    --mystic-field-focus-canvas: light-dark(#fff, #1a1a1d);
     --mystic-focus-tray: transparent;
     --mystic-focus-line: transparent;
     --mystic-accent-tray: transparent;
@@ -367,7 +381,8 @@
     --mystic-press-lo: initial;
     --mystic-press-scale: 0.98;
 
-    --mystic-well: light-dark(#f2f2f4, #131315);
+    --mystic-well-card: light-dark(#f2f2f4, #131315);
+    --mystic-well: var(--mystic-well-card);
     --mystic-well-edge: light-dark(#e7e7ea, #29292d);
     --mystic-well-error: light-dark(#fff, #131315);
     --mystic-well-edge-error: var(--mystic-error-line);
@@ -381,9 +396,12 @@
     --mystic-tray-focus: light-dark(#fff, #0b0b0c);
 
     /* Field: a plate in its tray. Focus and state only color the tray */
-    --mystic-field: var(--mystic-fill);
-    --mystic-field-hover: var(--mystic-fill-hover);
-    --mystic-field-focus: var(--mystic-fill);
+    --mystic-field-card: var(--mystic-fill);
+    --mystic-field-hover-card: var(--mystic-fill-hover);
+    --mystic-field-focus-card: var(--mystic-fill);
+    --mystic-field: var(--mystic-field-card);
+    --mystic-field-hover: var(--mystic-field-hover-card);
+    --mystic-field-focus: var(--mystic-field-focus-card);
     --mystic-field-error: var(--mystic-fill);
     --mystic-field-edge: light-dark(
       rgb(20 22 30 / 0.045),
@@ -396,6 +414,11 @@
     --mystic-field-top-focus: var(--mystic-field-top);
     --mystic-field-top-error: var(--mystic-field-top);
     --mystic-field-lo: var(--mystic-lo);
+
+    --mystic-well-canvas: light-dark(#e9e9ed, #0a0a0b);
+    --mystic-field-canvas: var(--mystic-field-card);
+    --mystic-field-hover-canvas: var(--mystic-field-hover-card);
+    --mystic-field-focus-canvas: var(--mystic-field-focus-card);
     --mystic-focus-tray: light-dark(#fff, #0b0b0c);
     --mystic-focus-line: light-dark(
       rgb(20 22 30 / 0.3),
@@ -594,6 +617,8 @@
 @theme inline {
   --color-mystic-canvas: var(--mystic-canvas);
   --color-mystic-card: var(--mystic-card);
+  --color-mystic-room: var(--mystic-room);
+  --color-mystic-side: var(--mystic-side);
   --color-mystic-ink: var(--mystic-ink);
   --color-mystic-mute: var(--mystic-mute);
   --color-mystic-accent: var(--mystic-accent);
@@ -607,6 +632,65 @@
   --radius-mystic-toast: var(--mystic-radius-toast);
   --radius-mystic-card: var(--mystic-radius-card);
   --ease-mystic: var(--mystic-ease);
+}
+
+/* What is carved in, and a field, stand out from what they lie on. So whatever paints a ground also says which
+   one it is. These two are for a ground that is painted by something else, such as an element beside it */
+@utility mystic-on-canvas {
+  --mystic-well: var(--mystic-well-canvas);
+  --mystic-field: var(--mystic-field-canvas);
+  --mystic-field-hover: var(--mystic-field-hover-canvas);
+  --mystic-field-focus: var(--mystic-field-focus-canvas);
+}
+
+@utility mystic-on-card {
+  --mystic-well: var(--mystic-well-card);
+  --mystic-field: var(--mystic-field-card);
+  --mystic-field-hover: var(--mystic-field-hover-card);
+  --mystic-field-focus: var(--mystic-field-focus-card);
+}
+
+@utility bg-mystic-canvas {
+  @apply mystic-on-canvas;
+  background-color: var(--mystic-canvas);
+}
+
+@utility bg-mystic-card {
+  @apply mystic-on-card;
+  background-color: var(--mystic-card);
+}
+
+/* Where people read and write for a long time, such as a chat, and the panels beside it. In the light theme the
+   middle is the brightest part, in the dark one it is the darkest. The field one writes in has the color of the
+   panels */
+@utility bg-mystic-room {
+  /* Or there would be two grays side by side */
+  --mystic-bubble: var(--mystic-side);
+  --mystic-well: light-dark(var(--mystic-side), var(--mystic-well-canvas));
+  --mystic-field: var(--mystic-side);
+  --mystic-field-hover: var(--mystic-side);
+  --mystic-field-focus: var(--mystic-side);
+  --mystic-field-top: 0 0 0 transparent;
+  --mystic-field-top-focus: 0 0 0 transparent;
+  background-color: var(--mystic-room);
+}
+
+@utility bg-mystic-side {
+  /* A panel is mostly well, such as a file or a page. There a gray one would be heavy */
+  --mystic-well: light-dark(#fbfbfc, var(--mystic-well-card));
+  --mystic-field: light-dark(
+    var(--mystic-field-canvas),
+    var(--mystic-field-card)
+  );
+  --mystic-field-hover: light-dark(
+    var(--mystic-field-hover-canvas),
+    var(--mystic-field-hover-card)
+  );
+  --mystic-field-focus: light-dark(
+    var(--mystic-field-focus-canvas),
+    var(--mystic-field-focus-card)
+  );
+  background-color: var(--mystic-side);
 }
 
 /* The raised surface. Add data-tone or data-status to color it, data-pressable to make it react */
@@ -848,6 +932,8 @@
 /* A surface that floats above the page: an open list, a dialog, a toast. Add data-status to color its
    tray, and data-from="field" when it grows out of a field, so its edge starts as the edge of that field */
 @utility mystic-sheet {
+  @apply mystic-on-card;
+
   --sheet-edge: var(--mystic-sheet-edge);
   --sheet-top: var(--mystic-sheet-top);
   --tray: var(--mystic-tray);
@@ -912,6 +998,8 @@
 /* The page behind a dialog or a drawer. It takes one step back while one of them is open, seen from the middle of
    the window. Goes on one element around everything that is not position: fixed */
 @utility mystic-page {
+  @apply mystic-on-canvas;
+
   transition: scale var(--mystic-duration) var(--mystic-ease);
 
   :root:has([data-slot="dialog"][data-open], [data-slot="drawer"][data-open])
@@ -2020,6 +2108,22 @@
 /* The same without movement */
 @utility mystic-breathe {
   animation: mystic-breathe 2s ease-in-out infinite;
+}
+
+/* A line of the waves while someone dictates. Each has a time of its own, so they never stand in step */
+@utility mystic-hears {
+  transform-origin: 12px 12px;
+  animation: mystic-hears 1s ease-in-out infinite alternate;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes mystic-hears {
+  from {
+    transform: scaleY(0.35);
+  }
 }
 
 @keyframes mystic-breathe {

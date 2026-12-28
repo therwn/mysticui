@@ -4,10 +4,10 @@ export default function ImageDemo() {
   return (
     <Image
       src="https://mysticui.com/pictures/fjord.webp"
-      alt="A lake between dark hills"
-      width={960}
-      height={640}
-      caption="The lake behind the harbor"
+      alt="A fjord between steep mountains"
+      width={1200}
+      height={800}
+      caption="The fjord behind the harbor"
       className="max-w-md"
     />
   )

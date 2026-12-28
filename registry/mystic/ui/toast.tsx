@@ -172,7 +172,7 @@ function ToastItem({
       swipeDirection="down"
       data-slot="toast"
       className={cn(
-        "group/toast relative z-[calc(50-var(--toast-index))] col-start-1 row-start-1 h-(--toast-frontmost-height) w-full origin-bottom cursor-grab touch-none self-end text-start text-mystic-ink outline-none select-none active:cursor-grabbing",
+        "group/toast mystic-on-card relative z-[calc(50-var(--toast-index))] col-start-1 row-start-1 h-(--toast-frontmost-height) w-full origin-bottom cursor-grab touch-none self-end text-start text-mystic-ink outline-none select-none active:cursor-grabbing",
         // Each one behind the first looks out a little above it, and is a little smaller
         "[transform:translateY(calc(var(--toast-swipe-movement-y)+var(--toast-index)*-11px))_scale(calc(1-var(--toast-index)*.055))]",
         "[transition:transform_var(--mystic-duration)_var(--mystic-ease),height_var(--mystic-duration)_var(--mystic-ease),opacity_.25s] motion-reduce:transition-none",

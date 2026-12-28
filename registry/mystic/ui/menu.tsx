@@ -5,6 +5,7 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/mystic/button"
+import { markFill } from "@/components/mystic/choice"
 import { ChevronRightIcon } from "@/components/mystic/icons"
 import { fadeEdges, Highlight, ScrollBar, Tick } from "@/components/mystic/list"
 import { GrowingSheet, useJoinedRef, usePlace } from "@/components/mystic/popup"
@@ -334,10 +335,15 @@ type MenuCheckboxItemProps = Omit<
   MenuPrimitive.CheckboxItem.Props,
   "className" | "render" | "nativeButton" | "onCheckedChange"
 > &
-  RowProps & { onCheckedChange?: (checked: boolean) => void }
+  RowProps & {
+    onCheckedChange?: (checked: boolean) => void
+    /** What shows whether it is on. A switch for what is used from now on, such as a connected app. */
+    mark?: "check" | "switch"
+  }
 
 /** Turns something on or off. The menu stays open. */
 function MenuCheckboxItem({
+  mark = "check",
   icon,
   description,
   className,
@@ -349,10 +355,33 @@ function MenuCheckboxItem({
       {...rowProps({ icon, description, className })}
       {...props}
     >
-      <RowFace icon={icon} description={description} end={<Tick />}>
+      <RowFace
+        icon={icon}
+        description={description}
+        end={mark === "switch" ? <SwitchFace /> : <Tick />}
+      >
         {children}
       </RowFace>
     </MenuPrimitive.CheckboxItem>
+  )
+}
+
+/** A small Switch to look at. The whole row is what is pressed. */
+function SwitchFace() {
+  return (
+    <span
+      aria-hidden="true"
+      className="mystic-well relative ms-2 h-5 w-8 shrink-0 rounded-[7px] [--mystic-well:var(--mystic-track)] contrast-more:shadow-[inset_0_0_0_1.5px_var(--mystic-mute)] forced-colors:border"
+    >
+      <span
+        data-tone="primary"
+        className={cn(
+          markFill,
+          "opacity-0 transition-opacity duration-280 group-data-checked/item:opacity-100"
+        )}
+      />
+      <span className="mystic-knob absolute top-[3px] start-[3px] size-3.5 rounded-[4.5px] [--mystic-knob:var(--mystic-thumb)] [--way:1] [transition:translate_var(--mystic-duration)_var(--mystic-ease),background-color_.28s_ease] group-data-checked/item:translate-x-[calc(var(--way)*.75rem)] group-data-checked/item:[--mystic-knob:var(--mystic-thumb-on)] motion-reduce:transition-none rtl:[--way:-1]" />
+    </span>
   )
 }
 
@@ -452,11 +481,14 @@ type MenuSubProps = Omit<
   RowProps & {
     /** What the row says that opens it. */
     label: string
+    /** What is chosen in it now, in a word. Stands quietly at the end of the row. */
+    hint?: string
   }
 
 /** A row that opens another menu beside it. Its children are the rows of that menu. */
 function MenuSub({
   label,
+  hint,
   icon,
   description,
   className,
@@ -487,7 +519,14 @@ function MenuSub({
           icon={icon}
           description={description}
           end={
-            <ChevronRightIcon className="text-mystic-mute rtl:-scale-x-100" />
+            <span className="flex shrink-0 items-center gap-1 ps-3 text-[0.8125rem]/5 text-mystic-mute">
+              {hint ? (
+                <span key={hint} className="mystic-swap-in">
+                  {hint}
+                </span>
+              ) : null}
+              <ChevronRightIcon className="rtl:-scale-x-100" />
+            </span>
           }
         >
           {label}

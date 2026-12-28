@@ -171,7 +171,7 @@ function DrawerContent({
             className={cn(
               // The mouse selects text in the content, so it pulls the drawer by the space around that.
               // Off the window it still has a shadow, so it goes a little further than its own size
-              "group/drawer relative flex max-h-full w-full flex-col px-(--mystic-pad-small) pt-[calc(1.25rem+var(--mystic-step))] pb-(--mystic-pad-small) text-start text-sm/5 text-mystic-ink outline-none select-none [scale:calc(1-var(--nested-drawers,0)*0.04)] [transform:translate(var(--drawer-swipe-movement-x,0px),var(--drawer-swipe-movement-y,0px))] [transition:transform_var(--mystic-duration)_var(--mystic-ease),scale_var(--mystic-duration)_var(--mystic-ease),opacity_.2s]",
+              "group/drawer mystic-on-card relative flex max-h-full w-full flex-col px-(--mystic-pad-small) pt-[calc(1.25rem+var(--mystic-step))] pb-(--mystic-pad-small) text-start text-sm/5 text-mystic-ink outline-none select-none [scale:calc(1-var(--nested-drawers,0)*0.04)] [transform:translate(var(--drawer-swipe-movement-x,0px),var(--drawer-swipe-movement-y,0px))] [transition:transform_var(--mystic-duration)_var(--mystic-ease),scale_var(--mystic-duration)_var(--mystic-ease),opacity_.2s]",
               "data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*464ms)] data-swiping:duration-0",
               "motion-reduce:transition-opacity motion-reduce:duration-200 motion-reduce:data-ending-style:opacity-0 motion-reduce:data-starting-style:opacity-0",
               side === "bottom" &&

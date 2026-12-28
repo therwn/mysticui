@@ -39,8 +39,9 @@ function Highlight({ item }: { item: unknown }) {
     }
     let placed = ""
     const place = () => {
-      placed = `${target.offsetTop}/${target.offsetHeight}`
-      element.style.translate = `0 ${target.offsetTop}px`
+      const top = topOf(target, element.offsetParent)
+      placed = `${top}/${target.offsetHeight}`
+      element.style.translate = `0 ${top}px`
       element.style.height = `${target.offsetHeight}px`
     }
     const jump = () => {
@@ -57,7 +58,8 @@ function Highlight({ item }: { item: unknown }) {
     const observer = new ResizeObserver(() => {
       // It was taken out of the list, and is nowhere
       if (!target.isConnected) return
-      if (placed !== `${target.offsetTop}/${target.offsetHeight}`) jump()
+      const top = topOf(target, element.offsetParent)
+      if (placed !== `${top}/${target.offsetHeight}`) jump()
     })
     observer.observe(target)
     if (element.parentElement) observer.observe(element.parentElement)
@@ -75,6 +77,17 @@ function Highlight({ item }: { item: unknown }) {
       className="mystic-highlight pointer-events-none absolute inset-x-1 top-0 rounded-(--mystic-radius-button) opacity-0 transition-[translate,height,left,right,opacity] duration-(--mystic-duration-fast) ease-mystic in-data-bar:end-3 motion-reduce:transition-none"
     />
   )
+}
+
+/** How far down in the list it is, also when it lies in a group that has a place of its own. */
+function topOf(target: HTMLElement, list: Element | null) {
+  let top = 0
+  let at: Element | null = target
+  while (at instanceof HTMLElement && at !== list) {
+    top += at.offsetTop
+    at = at.offsetParent
+  }
+  return top
 }
 
 /**

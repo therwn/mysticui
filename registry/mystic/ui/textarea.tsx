@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Field } from "@base-ui/react/field"
 
+import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
 import { cn } from "@/lib/utils"
 import {
   FieldControl,
@@ -219,7 +220,32 @@ function Sizer({
   )
 }
 
+/**
+ * A text that was not typed, such as an idea that was picked, is written from its start to its end. Only the text
+ * itself moves. Nothing else lies above it on the way, so it can be read from the first moment.
+ */
+function comeIn(field: HTMLTextAreaElement) {
+  if (prefersReducedMotion()) return
+  const { direction, maskImage } = getComputedStyle(field)
+  const rtl = direction === "rtl"
+  const own = maskImage === "none" ? "linear-gradient(#000,#000)" : maskImage
+  const edge = `linear-gradient(${rtl ? -98 : 98}deg,#000 40%,transparent 60%)`
+  const wide = "100% 100%, 250% 100%"
+  field.animate(
+    {
+      maskImage: [`${own}, ${edge}`, `${own}, ${edge}`],
+      maskSize: [wide, wide],
+      maskRepeat: ["no-repeat", "no-repeat"],
+      maskComposite: ["intersect", "intersect"],
+      maskPosition: [`0 0, ${rtl ? 0 : 100}% 0`, `0 0, ${rtl ? 100 : 0}% 0`],
+    },
+    { duration: 640, easing: "cubic-bezier(.3,.1,.4,1)" }
+  )
+  springTo(field, { translate: ["0 .5rem", "0 0"] })
+}
+
 export {
+  comeIn,
   Sizer,
   Textarea,
   type FieldStatus as TextareaStatus,

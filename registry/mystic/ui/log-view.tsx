@@ -28,8 +28,8 @@ type LogViewProps = Omit<React.ComponentProps<"div">, "children"> & {
   lines: readonly (string | LogLine)[]
   /** Something at the end of the head, such as a Badge that says how it goes. */
   detail?: React.ReactNode
-  /** Lines that are seen at once. The height never changes. */
-  rows?: number
+  /** How many lines are seen. The height never changes. With `"fill"` it is as high as the place it stands in. */
+  rows?: number | "fill"
   /** Breaks long lines. Without it they go on to the side. */
   wrap?: boolean
   /** On the button that leads back to the end, after the number. */
@@ -125,11 +125,12 @@ function LogView({
       data-slot="log-view"
       className={cn(
         "mystic-well relative w-full min-w-0 rounded-(--mystic-radius-control) text-start",
+        rows === "fill" && "flex h-full flex-col",
         className
       )}
       {...props}
     >
-      <div className="flex min-h-(--mystic-height-control) items-center gap-3 ps-(--mystic-pad) pe-2 text-sm/5">
+      <div className="flex min-h-(--mystic-height-control) shrink-0 items-center gap-3 ps-(--mystic-pad) pe-2 text-sm/5">
         <span className="min-w-0 flex-1 truncate font-medium">{label}</span>
         {detail}
         <CopyButton
@@ -145,7 +146,7 @@ function LogView({
           }
         />
       </div>
-      <div className="relative">
+      <div className={cn("relative", rows === "fill" && "min-h-0 flex-1")}>
         <div
           ref={list}
           role="log"
@@ -172,9 +173,12 @@ function LogView({
             following.current = true
             setSeen(null)
           }}
-          className="overflow-auto overscroll-contain rounded-(--mystic-radius-control) pb-(--mystic-pad-small) text-left font-mono text-[0.8125rem]/5 outline-0 -outline-offset-2 outline-(--mystic-ring) [mask-image:linear-gradient(transparent,#000_var(--above,0px),#000_calc(100%-var(--below,0px)),transparent)] [scrollbar-width:none] focus-visible:outline-2"
+          className="relative overflow-auto overscroll-contain rounded-(--mystic-radius-control) pb-(--mystic-pad-small) text-left font-mono text-[0.8125rem]/5 outline-0 -outline-offset-2 outline-(--mystic-ring) [mask-image:linear-gradient(transparent,#000_var(--above,0px),#000_calc(100%-var(--below,0px)),transparent)] [scrollbar-width:none] focus-visible:outline-2"
           style={{
-            height: `calc(${rows} * 1.25rem + var(--mystic-pad-small))`,
+            height:
+              rows === "fill"
+                ? "100%"
+                : `calc(${rows} * 1.25rem + var(--mystic-pad-small))`,
           }}
         >
           <div className={cn(!wrap && "w-max min-w-full")}>

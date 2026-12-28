@@ -319,6 +319,33 @@ const RetryIcon = icon(["M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4"], { spin: 360 })
 const UndoIcon = icon(["M8.5 5 4.5 9l4 4M4.5 9H14a5 5 0 0 1 0 10H9"], {
   x: -2.5,
 })
+const BrushIcon = icon(
+  [
+    "M19.5 4.5c-4.2 1.4-7.9 4.5-9.8 7.7l2.4 2.4c3.2-1.9 6.1-5.8 7.4-10.1",
+    "M9.7 12.2a3.4 3.4 0 0 0-3.4 3.4c0 1.7-.7 2.7-1.8 3.3 1.2.4 2.4.6 3.5.6a4.2 4.2 0 0 0 4.1-4.9",
+  ],
+  { turn: -12, waves: 2, from: [6, 19] }
+)
+const EraserIcon = icon([
+  [
+    "m9 19.5-4-4a2 2 0 0 1 0-2.8l7.7-7.6a2 2 0 0 1 2.8 0l4 4a2 2 0 0 1 0 2.8l-7.7 7.6M8.7 9l6.8 6.8",
+    { x: 1.8 },
+  ],
+  ["M9 19.5h10.5", { scale: [0.6, 1], from: [9, 19.5] }],
+])
+const WandIcon = icon([
+  ["M4.5 19.5 13 11", { x: 1, y: -1 }],
+  ["M16.5 4v7M13 7.5h7", { scale: [0.6, 0.6], from: [16.5, 7.5] }],
+  ["M19 15.5v3M17.5 17h3", { scale: [0.4, 0.4], from: [19, 17], after: 90 }],
+  ["M8 4.5v3M6.5 6h3", { scale: [0.4, 0.4], from: [8, 6], after: 160 }],
+])
+const InvertIcon = icon(
+  [
+    "M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0",
+    "M12 4v16M12 8h6.5M12 12h8M12 16h6.5",
+  ],
+  { turn: 14, waves: 2 }
+)
 const PipetteIcon = icon(
   [
     "m13 7.5-7.6 7.6a2 2 0 0 0-.6 1.2l-.3 3.2 3.2-.3a2 2 0 0 0 1.2-.6l7.6-7.6M11.5 6l6.5 6.5M14.2 8.7l2.4-3a2.05 2.05 0 0 1 3 2.8l-2.9 2.7",
@@ -523,6 +550,34 @@ const PlugIcon = icon([
   ["M9 4.5v4M15 4.5v4", { y: 1.8 }],
   "M6.5 8.5h11V11a5.5 5.5 0 0 1-11 0zM12 16.5V20",
 ])
+const CloudIcon = icon([
+  [
+    "M7.6 18.5a4.1 4.1 0 0 1-.7-8.1 5.4 5.4 0 0 1 10.4 1.1 3.5 3.5 0 0 1-.6 7z",
+    { x: 1.6 },
+  ],
+])
+/* The new branch grows out of the old one */
+const BranchIcon = icon([
+  "M9.2 6.2a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 0 1 4.4 0M9.2 17.8a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 0 1 4.4 0M7 8.4v7.2",
+  [
+    "M19.2 6.2a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 0 1 4.4 0M17 8.4c0 3.4-2 4.6-5 4.6-2.8 0-5 .6-5 2.6",
+    { x: 1.4, y: -1.4, from: [7, 15] },
+  ],
+])
+const CommandIcon = icon([
+  "M8 4.5h8A3.5 3.5 0 0 1 19.5 8v8a3.5 3.5 0 0 1-3.5 3.5H8A3.5 3.5 0 0 1 4.5 16V8A3.5 3.5 0 0 1 8 4.5",
+  ["M13.8 8.5l-3.6 7", { x: 1.4 }],
+])
+const PinIcon = icon(
+  [
+    "M9.2 4.5h5.6l-.6 5.1c1.7.8 2.8 2.2 2.8 3.9H7c0-1.7 1.1-3.1 2.8-3.9zM12 13.5v6",
+  ],
+  { y: 1.8, turn: -8, from: [12, 19] }
+)
+const ShieldIcon = icon([
+  "M12 3.7l6.2 2.2c.5.2.8.6.8 1.1V11c0 4.4-2.8 7.6-7 9.3-4.2-1.7-7-4.9-7-9.3V7c0-.5.3-.9.8-1.1z",
+  ["m9 11.8 2.1 2.1 3.9-3.9", { y: -1.4 }],
+])
 
 /* Arranging */
 /* The hand stays, and the thumb tips over a little */
@@ -635,6 +690,8 @@ export {
   AttachIcon,
   BellIcon,
   BoldIcon,
+  BranchIcon,
+  BrushIcon,
   CalendarIcon,
   CheckIcon,
   ChevronDownIcon,
@@ -643,11 +700,14 @@ export {
   ChevronUpIcon,
   ClockIcon,
   CloseIcon,
+  CloudIcon,
   CodeIcon,
+  CommandIcon,
   CopyIcon,
   DatabaseIcon,
   DotsIcon,
   DownloadIcon,
+  EraserIcon,
   ErrorIcon,
   ExpandIcon,
   EyeIcon,
@@ -660,6 +720,7 @@ export {
   HeartIcon,
   HouseIcon,
   InfoIcon,
+  InvertIcon,
   ItalicIcon,
   KeyIcon,
   LayersIcon,
@@ -678,6 +739,7 @@ export {
   PencilIcon,
   PersonIcon,
   PictureIcon,
+  PinIcon,
   PipetteIcon,
   PlayIcon,
   PlugIcon,
@@ -687,6 +749,7 @@ export {
   ScreenIcon,
   SearchIcon,
   SettingsIcon,
+  ShieldIcon,
   ShareIcon,
   SmileIcon,
   SoundIcon,
@@ -702,6 +765,7 @@ export {
   TrashIcon,
   UnderlineIcon,
   UndoIcon,
+  WandIcon,
   WarningIcon,
   drawIcon,
   playIcon,

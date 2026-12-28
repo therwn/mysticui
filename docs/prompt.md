@@ -20,6 +20,9 @@ import { Prompt } from "@/components/mystic/prompt"
 | `queue` | `boolean` | `false` | Can be sent while busy too. With something in the field the button sends, with nothing in it it stops |
 | `value`, `onValueChange` | `string`, `(value: string) => void` | | To hold the text yourself. Or `defaultValue` |
 | `attach` | `boolean` | `false` | A button for files. They can also be dropped and pasted |
+| `add` | `ReactNode` | | Rows of a Menu. The button for files turns into a plus that opens them, and files are the first row |
+| `dictate` | `Dictate` | | A microphone beside the send button. `browserDictation()` from `@/lib/mystic-dictation`, or a function of your own |
+| `below` | `ReactNode` | | One row under the field, such as the folder, the branch and the model |
 | `accept` | `string` | | As for a native input: `"image/*,.pdf"` |
 | `maxSize`, `maxFiles` | `number` | | Bytes for each file, and how many |
 | `files`, `onFilesChange` | `File[]`, `(files: File[]) => void` | | To hold the files yourself |
@@ -29,7 +32,7 @@ import { Prompt } from "@/components/mystic/prompt"
 | `status` | `"idle" \| "error"` | `"idle"` | |
 | `message` | `ReactNode` | | One line below. Makes its own room |
 | `disabled`, `autoFocus`, `id`, `ref`, `className` | | | `ref` is the textarea |
-| `sendLabel`, `stopLabel`, `attachLabel` | `string` | `"Send"`, `"Stop"`, `"Add files"` | Names of the buttons |
+| `sendLabel`, `stopLabel`, `attachLabel`, `addLabel`, `dictateLabel` | `string` | `"Send"`, `"Stop"`, `"Add files"`, `"Add"`, `"Dictate"` | Names of the buttons |
 | `removeLabel` | `(name: string) => string` | `"Remove …"` | |
 | `rejectText` | `(file: File, reason: "type" \| "size" \| "count") => string` | in English | Why a file was left out |
 | `locale` | `string` | the page's | For the sizes of the files |
@@ -45,6 +48,9 @@ import { Prompt } from "@/components/mystic/prompt"
 - The `File`s come as they are. Upload them yourself. If each needs a progress of its own, use FileUpload.
 - A switch in the lower row, such as searching the web, is a small ghost Button with `aria-pressed` and `className="aria-pressed:bg-(--mystic-picked)"`. Two or three buttons at most: the row has to fit a phone.
 - Under a conversation it stays at the bottom of the window: `sticky bottom-4`, as wide as the text above it, usually `max-w-2xl`.
+- More than two things to add go behind the plus, with `add`: files, commands, connected apps with `<MenuCheckboxItem mark="switch">`. Do not put a second plus into the row.
+- `dictate` is `(hear, end) => stop`. `hear` gets everything that was understood so far, not only the last word. What is said comes after what was typed, and is not sent by itself.
+- `browserDictation()` uses the browser: Chrome sends the sound to Google, Safari to Apple, Firefox cannot do it. Write that into your privacy policy, or send the sound to your own server.
 - For a comment or a message in a form, use Textarea.
 
 ## Examples

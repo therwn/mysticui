@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 
 /* Signs with two states. One turns into the other, so nobody has to look for it again. Where data-icons is
    "static" they change at once. CopyButton, PasswordField, Rating, SearchField, TimePicker, Tree, StatusDot,
-   OfflineNotice, ThemeSwitch and LikeButton share them. */
+   OfflineNotice, ThemeSwitch, LikeButton, Prompt and VoiceCall share them. */
 
 type MarkProps = { className?: string }
 
@@ -91,6 +91,63 @@ function EyeMark({ shut, className }: MarkProps & { shut: boolean }) {
         pathLength={1}
         className={cn(drawn, shut ? "delay-120" : blank)}
       />
+    </svg>
+  )
+}
+
+/** A line goes across the microphone, and is taken back. */
+function MicMark({ muted, className }: MarkProps & { muted: boolean }) {
+  return (
+    <svg data-slot="mark" {...drawing} className={cn(size, className)}>
+      <g className={cn(moves, muted && "opacity-55")}>
+        <path d="M12 4a2.75 2.75 0 0 1 2.75 2.75v4.5a2.75 2.75 0 0 1-5.5 0v-4.5A2.75 2.75 0 0 1 12 4" />
+        <path d="M6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3" />
+      </g>
+      <path
+        d="M4.5 4.5l15 15"
+        pathLength={1}
+        className={cn(drawn, !muted && blank)}
+      />
+    </svg>
+  )
+}
+
+/** The microphone turns into the waves it hears, and back. */
+function DictateMark({ hears, className }: MarkProps & { hears: boolean }) {
+  return (
+    <svg data-slot="mark" {...drawing} className={cn(size, className)}>
+      <g
+        className={cn(
+          moves,
+          "[transform-origin:12px_12px]",
+          hears && "scale-50 opacity-0"
+        )}
+      >
+        <path d="M12 4a2.75 2.75 0 0 1 2.75 2.75v4.5a2.75 2.75 0 0 1-5.5 0v-4.5A2.75 2.75 0 0 1 12 4" />
+        <path d="M6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3" />
+      </g>
+      {[
+        ["M5 9v6", 0.86],
+        ["M9.7 5.5v13", 1.12],
+        ["M14.3 7.5v9", 0.74],
+        ["M19 9.5v5", 0.98],
+      ].map(([d, time], index) => (
+        <g
+          key={d}
+          className={cn(
+            moves,
+            "[transform-origin:12px_12px]",
+            !hears && "scale-y-0 opacity-0"
+          )}
+          style={{ transitionDelay: hears ? `${index * 40}ms` : undefined }}
+        >
+          <path
+            d={d as string}
+            className={cn("mystic-hears", !hears && "[animation:none]")}
+            style={{ animationDuration: `${time}s` }}
+          />
+        </g>
+      ))}
     </svg>
   )
 }
@@ -398,9 +455,11 @@ function HeartMark({ full, className }: MarkProps & { full: boolean }) {
 export {
   ClockMark,
   CopyMark,
+  DictateMark,
   EyeMark,
   FolderMark,
   HeartMark,
+  MicMark,
   PresenceMark,
   SearchMark,
   SignalMark,

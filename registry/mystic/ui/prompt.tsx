@@ -4,6 +4,7 @@ import * as React from "react"
 import { Field } from "@base-ui/react/field"
 
 import { cn } from "@/lib/utils"
+import type { Dictate } from "@/lib/mystic-dictation"
 import {
   fits,
   saysNo,
@@ -20,9 +21,18 @@ import {
   AttachIcon,
   CloseIcon,
   FileIcon,
+  PlusIcon,
 } from "@/components/mystic/icons"
+import { useMac } from "@/components/mystic/kbd"
+import { DictateMark } from "@/components/mystic/marks"
+import {
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuTrigger,
+} from "@/components/mystic/menu"
 import { StatusIcon } from "@/components/mystic/status-icon"
-import { Sizer } from "@/components/mystic/textarea"
+import { comeIn, Sizer } from "@/components/mystic/textarea"
 
 type PromptProps = {
   /** Names the field for screen readers. It is not shown, the placeholder is. */
@@ -48,6 +58,12 @@ type PromptProps = {
   maxFiles?: number
   files?: File[]
   onFilesChange?: (files: File[]) => void
+  /** Rows of a Menu: MenuItem, MenuSub, MenuCheckboxItem. The button for files turns into a plus that opens them. */
+  add?: React.ReactNode
+  /** Writes down what is said. A microphone appears beside the send button. */
+  dictate?: Dictate
+  /** One row under the field: where it works, such as the folder and the branch, or which model answers. */
+  below?: React.ReactNode
   /** Buttons at the start of the lower row, after the one for files: `size="sm" variant="ghost"`. */
   children?: React.ReactNode
   /** Beside the send button: which model answers, for example. */
@@ -68,6 +84,8 @@ type PromptProps = {
   sendLabel?: string
   stopLabel?: string
   attachLabel?: string
+  addLabel?: string
+  dictateLabel?: string
   removeLabel?: (name: string) => string
   /** Says why a file was left out, in your language. */
   rejectText?: (file: File, reason: RejectReason) => string
@@ -92,6 +110,9 @@ function Prompt({
   maxFiles = Infinity,
   files: givenFiles,
   onFilesChange,
+  add,
+  dictate,
+  below,
   children,
   end,
   rows = 1,
@@ -106,6 +127,8 @@ function Prompt({
   sendLabel = "Send",
   stopLabel = "Stop",
   attachLabel = "Add files",
+  addLabel = "Add",
+  dictateLabel = "Dictate",
   removeLabel = (name) => `Remove ${name}`,
   rejectText = saysNo,
   className,
@@ -118,6 +141,8 @@ function Prompt({
   const [inner, setInner] = React.useState(defaultValue)
   const [ownFiles, setOwnFiles] = React.useState<File[]>([])
   const [refused, setRefused] = React.useState<string | null>(null)
+  const [hears, setHears] = React.useState(false)
+  const mac = useMac()
   const [sent, setSent] = React.useState({ count: 0, text: "", top: 0 })
   const text = value ?? inner
   /** What the person has written here. Any other text was put in from outside. */
@@ -155,6 +180,37 @@ function Prompt({
     if (good.length) keep([...files, ...good])
     field.current?.focus({ preventScroll: true })
   }
+
+  // What is heard is added to what already stands there
+  const start = React.useRef("")
+  const hear = React.useEffectEvent((heard: string) =>
+    write([start.current, heard].filter(Boolean).join(" "))
+  )
+  const quiet = React.useEffectEvent((problem?: string) => {
+    setHears(false)
+    if (problem) setRefused(problem)
+  })
+  const listen = React.useEffectEvent((...then: Parameters<Dictate>) => {
+    start.current = text.trim()
+    return dictate?.(...then)
+  })
+  React.useEffect(() => {
+    if (!hears) return
+    let gone = false
+    const stop = listen(
+      (heard) => {
+        if (!gone) hear(heard)
+      },
+      (problem) => {
+        if (!gone) quiet(problem)
+      }
+    )
+    return () => {
+      gone = true
+      stop?.()
+    }
+  }, [hears])
+
   const { near } = useDragging(surface, disabled || !attach, take)
 
   const send = () => {
@@ -166,6 +222,7 @@ function Prompt({
       top: field.current?.scrollTop ?? 0,
     })
     setRefused(null)
+    setHears(false)
     write("")
     // The placeholder waits until the question has left
     if (text && !prefersReducedMotion())
@@ -205,10 +262,11 @@ function Prompt({
               event.currentTarget.dataset.pointer = ""
           }}
           onClick={(event) => {
-            // The space around the words belongs to them
-            const { target } = event
+            // The space around the words belongs to them. A window that a button in here opened does not
+            const { target, currentTarget } = event
             if (
               target instanceof Element &&
+              currentTarget.contains(target) &&
               !target.closest("button, a, input")
             )
               field.current?.focus()
@@ -251,6 +309,8 @@ function Prompt({
                     onChange={(event) => {
                       // Whoever writes on at once sees it at once
                       waits.current?.cancel()
+                      // Whoever types has gone over from speaking to writing
+                      setHears(false)
                       if (sent.text) setSent({ ...sent, text: "" })
                       write(event.target.value)
                     }}
@@ -270,6 +330,16 @@ function Prompt({
                       if (event.key === "Escape" && answering && onStop) {
                         event.preventDefault()
                         onStop()
+                      }
+                      if (
+                        attach &&
+                        event.key.toLowerCase() === "u" &&
+                        (mac ? event.metaKey : event.ctrlKey) &&
+                        !event.shiftKey &&
+                        !event.altKey
+                      ) {
+                        event.preventDefault()
+                        chooser.current?.click()
                       }
                       if (event.key !== "Enter" || event.shiftKey) return
                       // A keyboard on the screen has no other key for a new line
@@ -294,17 +364,50 @@ function Prompt({
             ) : null}
           </div>
           <div className="flex items-end gap-1 p-2 pt-0">
+            {add ? (
+              <Menu>
+                <MenuTrigger
+                  disabled={disabled}
+                  render={
+                    <Button
+                      data-inner=""
+                      size="sm"
+                      variant="ghost"
+                      // The plus leans over into a cross while the menu is open
+                      icon={
+                        <PlusIcon className="transition-[rotate] duration-(--mystic-duration) ease-mystic in-data-popup-open:rotate-45 motion-reduce:transition-none" />
+                      }
+                      aria-label={addLabel}
+                    />
+                  }
+                />
+                <MenuContent side="top" className="min-w-60">
+                  {attach ? (
+                    <MenuItem
+                      icon={<AttachIcon />}
+                      shortcut={mac ? "⌘U" : "Ctrl U"}
+                      onClick={() => chooser.current?.click()}
+                    >
+                      {attachLabel}
+                    </MenuItem>
+                  ) : null}
+                  {add}
+                </MenuContent>
+              </Menu>
+            ) : null}
             {attach ? (
               <>
-                <Button
-                  data-inner=""
-                  size="sm"
-                  variant="ghost"
-                  disabled={disabled}
-                  icon={<AttachIcon />}
-                  aria-label={attachLabel}
-                  onClick={() => chooser.current?.click()}
-                />
+                {add ? null : (
+                  <Button
+                    data-inner=""
+                    size="sm"
+                    variant="ghost"
+                    disabled={disabled}
+                    icon={<AttachIcon />}
+                    aria-label={attachLabel}
+                    onClick={() => chooser.current?.click()}
+                  />
+                )}
                 <input
                   ref={chooser}
                   type="file"
@@ -323,6 +426,22 @@ function Prompt({
               {children}
             </div>
             {end}
+            {dictate ? (
+              <Button
+                data-inner=""
+                size="sm"
+                variant="ghost"
+                disabled={disabled}
+                icon={<DictateMark hears={hears} />}
+                aria-label={dictateLabel}
+                aria-pressed={hears}
+                className="aria-pressed:bg-(--mystic-picked)"
+                onClick={() => {
+                  setRefused(null)
+                  setHears(!hears)
+                }}
+              />
+            ) : null}
             <Button
               data-inner=""
               size="sm"
@@ -339,32 +458,11 @@ function Prompt({
       <FieldMessage status={refused ? "error" : status}>
         {refused ?? message}
       </FieldMessage>
+      {below ? (
+        <div className="flex min-w-0 items-center gap-1 px-1 pt-1">{below}</div>
+      ) : null}
     </Field.Root>
   )
-}
-
-/**
- * A text that was not typed, such as an idea that was picked, is written from its start to its end. Only the text
- * itself moves. Nothing else lies above it on the way, so it can be read from the first moment.
- */
-function comeIn(field: HTMLTextAreaElement) {
-  if (prefersReducedMotion()) return
-  const { direction, maskImage } = getComputedStyle(field)
-  const rtl = direction === "rtl"
-  const own = maskImage === "none" ? "linear-gradient(#000,#000)" : maskImage
-  const edge = `linear-gradient(${rtl ? -98 : 98}deg,#000 40%,transparent 60%)`
-  const wide = "100% 100%, 250% 100%"
-  field.animate(
-    {
-      maskImage: [`${own}, ${edge}`, `${own}, ${edge}`],
-      maskSize: [wide, wide],
-      maskRepeat: ["no-repeat", "no-repeat"],
-      maskComposite: ["intersect", "intersect"],
-      maskPosition: [`0 0, ${rtl ? 0 : 100}% 0`, `0 0, ${rtl ? 100 : 0}% 0`],
-    },
-    { duration: 640, easing: "cubic-bezier(.3,.1,.4,1)" }
-  )
-  springTo(field, { translate: ["0 .5rem", "0 0"] })
 }
 
 /** The arrow leaves upward with the question, and a ring turns around the square that stops the answer. */

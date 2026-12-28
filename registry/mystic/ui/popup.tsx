@@ -186,7 +186,7 @@ function GrowingSheet({
           className
         )}
       />
-      <div ref={uncovered} className="relative">
+      <div ref={uncovered} className="mystic-on-card relative">
         <div ref={content}>{children}</div>
       </div>
     </>

@@ -25,9 +25,9 @@ import {
 | `MenuLink` | Goes to a page. `href`, or `render={<Link href="/settings" />}` for the link of a framework. `current` marks the page that is open |
 | `MenuSeparator` | A faint line. Goes before what deletes something |
 | `MenuGroup` | Rows under a quiet heading, given as `label`. There is no `MenuLabel` |
-| `MenuCheckboxItem` | Turns something on or off: `checked` and `onCheckedChange`. The menu stays open |
+| `MenuCheckboxItem` | Turns something on or off: `checked` and `onCheckedChange`. The menu stays open. `mark="switch"` shows a switch instead of a check, for what takes effect at once, such as a connected app |
 | `MenuRadioGroup`, `MenuRadioItem` | One of a few: `label`, `value` and `onValueChange` on the group, `value` on each item. The menu stays open |
-| `MenuSub` | A row that opens another menu beside it. The row says `label`, the children are the rows of the second menu. There is no `MenuSubTrigger` or `MenuSubContent` |
+| `MenuSub` | A row that opens another menu beside it. The row says `label`, and `hint` what is chosen in it. The children are the rows of the second menu. There is no `MenuSubTrigger` or `MenuSubContent` |
 
 ## Props of a row
 
@@ -47,7 +47,7 @@ Only on `MenuItem`: `variant="danger"` for what destroys something, `shortcut="F
 - Arrow keys, Home, End and typing the first letters work by themselves. Escape and a click outside close it. Focus goes back to the button.
 - A long menu scrolls, and fades at the edge where it goes on. Without room below the button, it opens above it.
 - A `MenuItem` can open a dialog: set the state of the dialog in `onClick`, and put the `Dialog` beside the `Menu`, not inside it. The dialog grows out of the row. When it closes, it goes back into the button of the menu, and so does the focus.
-- To choose one of a few in a second menu, put a `MenuRadioGroup` without a `label` inside `MenuSub`. The row already says what is chosen: `<MenuSub label="Role"><MenuRadioGroup value={role} onValueChange={setRole}>…`.
+- To choose one of a few in a second menu, put a `MenuRadioGroup` without a `label` inside `MenuSub`. The row already says what it is about: `<MenuSub label="Role" hint={role}><MenuRadioGroup value={role} onValueChange={setRole}>…`.
 - A trigger with only an icon needs an `aria-label`. That name is also the name of the menu.
 - A menu is for actions. To pick a value of a form, use Select. For fields or text, use Popover.
 - Two to seven rows are easy to read. One level of `MenuSub` is enough, and it works badly on a phone. Prefer a dialog for more.

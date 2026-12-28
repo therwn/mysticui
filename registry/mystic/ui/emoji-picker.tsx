@@ -184,7 +184,13 @@ function EmojiPanel({
       return
     }
     const place = () => {
-      element.style.translate = `${cell.offsetLeft}px ${cell.offsetTop}px`
+      // A group that is not drawn yet counts as the place its signs lie in, so offsetTop would begin there
+      const [one, all] = [cell, list.current!].map((part) =>
+        part.getBoundingClientRect()
+      )
+      const scale = all.width / list.current!.offsetWidth || 1
+      const down = (one.top - all.top) / scale + list.current!.scrollTop
+      element.style.translate = `${(one.left - all.left) / scale}px ${down}px`
     }
     if (getComputedStyle(element).opacity === "0") {
       element.style.transition = "none"

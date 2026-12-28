@@ -27,6 +27,8 @@ type SliderProps<Value extends number | SliderRange> = {
   min?: number
   max?: number
   step?: number
+  /** Where the fill begins, for a value that goes to both sides: 0 between -100 and 100. Not for a range. */
+  origin?: number
   /** How the value reads: options for a number, or your own words. */
   format?: Intl.NumberFormatOptions | ((value: number) => string)
   /** The language of the numbers. Without it, the one of the page. */
@@ -51,6 +53,7 @@ function Slider<Value extends number | SliderRange = number>({
   min = 0,
   max = 100,
   step = 1,
+  origin,
   format,
   locale: givenLocale,
   message,
@@ -68,6 +71,8 @@ function Slider<Value extends number | SliderRange = number>({
   const current = value ?? inner
   const range = Array.isArray(current)
   const words = typeof format === "function" ? format : undefined
+  const middle =
+    origin === undefined || range ? undefined : (origin - min) / (max - min)
   const sharesOf = (values: number | readonly number[]) =>
     [values].flat().map((one) => (max > min ? (one - min) / (max - min) : 0))
   const {
@@ -132,6 +137,12 @@ function Slider<Value extends number | SliderRange = number>({
             className="relative h-2 w-full"
           >
             <span className="mystic-well absolute inset-x-[-0.625rem] inset-y-0 rounded-sm [--mystic-well:var(--mystic-track)] contrast-more:shadow-[inset_0_0_0_1.5px_var(--mystic-mute)] forced-colors:border" />
+            {middle === undefined ? null : (
+              <span
+                className="absolute inset-y-0 -ms-px w-0.5 bg-mystic-ink/25"
+                style={{ insetInlineStart: `${middle * 100}%` }}
+              />
+            )}
             <span
               data-slot="slider-fill"
               className="absolute inset-y-0 rounded-sm bg-mystic-ink forced-colors:bg-[Highlight]"
@@ -141,10 +152,15 @@ function Slider<Value extends number | SliderRange = number>({
                       insetInlineStart: `calc(${spot(0)} * 100%)`,
                       width: `calc((${spot(1)} - ${spot(0)}) * 100%)`,
                     }
-                  : {
-                      insetInlineStart: "-0.625rem",
-                      width: `calc(${spot(0)} * 100% + 0.625rem)`,
-                    }
+                  : middle !== undefined
+                    ? {
+                        insetInlineStart: `calc(min(${spot(0)}, ${middle}) * 100%)`,
+                        width: `calc(max(${spot(0)} - ${middle}, ${middle} - ${spot(0)}) * 100%)`,
+                      }
+                    : {
+                        insetInlineStart: "-0.625rem",
+                        width: `calc(${spot(0)} * 100% + 0.625rem)`,
+                      }
               }
             />
             <Thumb

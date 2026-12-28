@@ -17,6 +17,7 @@ import { Slider, type SliderRange } from "@/components/mystic/slider"
 | `onValueChange` | `(value) => void` | | Called for every step while dragging. Gets what you passed in: a number or a pair, not an array for one value |
 | `onValueCommitted` | `(value) => void` | | Called once, when it is let go or after a key. Save or search here |
 | `min`, `max`, `step` | `number` | `0`, `100`, `1` | |
+| `origin` | `number` | | Where the fill begins, for a value that goes to both sides: `min={-100} max={100} origin={0}`. Not for a range |
 | `format` | `Intl.NumberFormatOptions` or `(value: number) => string` | | How the value reads. Options such as `{ style: "currency", currency: "EUR" }`, or your own words: `(count) => `${count} people``. In a range it is used for both ends. A word there reads twice, "0 years – 30 years", so put it in the label: "Experience in years" |
 | `locale` | `string` | `lang` of the page | The language of the numbers |
 | `message` | `ReactNode` | | One line below: help, or what the value means. Empty takes no space |

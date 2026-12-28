@@ -161,6 +161,18 @@
       ]
     },
     {
+      "name": "dictation",
+      "type": "registry:lib",
+      "title": "Mystic dictation",
+      "description": "Speech turned into text by the browser. Prompt takes it, or one of your own.",
+      "files": [
+        {
+          "path": "registry/mystic/lib/mystic-dictation.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "words",
       "type": "registry:lib",
       "title": "Mystic words",
@@ -334,7 +346,7 @@
       "name": "marks",
       "type": "registry:ui",
       "title": "Marks",
-      "description": "Signs that turn into another one: copy and check, open and closed eye, folder, lens, clock, star, heart, sun and moon, signal and presence. Installed along with what uses them.",
+      "description": "Signs that turn into another one: copy and check, open and closed eye, folder, lens, clock, star, heart, sun and moon, microphone, signal and presence. Installed along with what uses them.",
       "registryDependencies": [
         "@mystic/theme"
       ],
@@ -428,6 +440,56 @@
           "path": "registry/mystic/skill/SKILL.md",
           "type": "registry:file",
           "target": "~/.claude/skills/mystic-ui/SKILL.md"
+        },
+        {
+          "path": "registry/mystic/skill/rules/assistants.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/rules/assistants.md"
+        },
+        {
+          "path": "registry/mystic/skill/rules/building.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/rules/building.md"
+        },
+        {
+          "path": "registry/mystic/skill/rules/choosing.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/rules/choosing.md"
+        },
+        {
+          "path": "registry/mystic/skill/rules/feedback.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/rules/feedback.md"
+        },
+        {
+          "path": "registry/mystic/skill/rules/forms.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/rules/forms.md"
+        },
+        {
+          "path": "registry/mystic/skill/rules/layout.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/rules/layout.md"
+        },
+        {
+          "path": "registry/mystic/skill/rules/motion.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/rules/motion.md"
+        },
+        {
+          "path": "registry/mystic/skill/rules/shadcn.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/rules/shadcn.md"
+        },
+        {
+          "path": "registry/mystic/skill/rules/surfaces.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/rules/surfaces.md"
+        },
+        {
+          "path": "registry/mystic/skill/rules/tokens.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/rules/tokens.md"
         },
         {
           "path": "docs/button.md",
@@ -2346,10 +2408,14 @@
       ],
       "registryDependencies": [
         "@mystic/button",
+        "@mystic/dictation",
         "@mystic/field",
         "@mystic/files",
         "@mystic/icons",
+        "@mystic/kbd",
         "@mystic/language",
+        "@mystic/marks",
+        "@mystic/menu",
         "@mystic/motion",
         "@mystic/status-icon",
         "@mystic/textarea"
@@ -3072,6 +3138,7 @@
       ],
       "registryDependencies": [
         "@mystic/button",
+        "@mystic/choice",
         "@mystic/icons",
         "@mystic/list",
         "@mystic/popup"
@@ -4179,6 +4246,7 @@
         "@mystic/button",
         "@mystic/drawer",
         "@mystic/icons",
+        "@mystic/kbd",
         "@mystic/list",
         "@mystic/menu",
         "@mystic/motion",

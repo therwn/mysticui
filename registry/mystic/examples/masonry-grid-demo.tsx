@@ -2,10 +2,10 @@ import { Image } from "@/components/mystic/image"
 import { MasonryGrid } from "@/components/mystic/masonry-grid"
 
 const pictures = [
-  { name: "dawn", width: 720, height: 960 },
-  { name: "fjord", width: 960, height: 640 },
-  { name: "mist", width: 720, height: 720 },
-  { name: "dusk", width: 960, height: 560 },
+  { name: "dawn", width: 900, height: 1200 },
+  { name: "fjord", width: 1200, height: 800 },
+  { name: "mist", width: 900, height: 900 },
+  { name: "dusk", width: 1200, height: 700 },
 ]
 
 export default function MasonryGridDemo() {

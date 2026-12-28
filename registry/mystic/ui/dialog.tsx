@@ -393,7 +393,7 @@ function GrowingPopup({
       data-slot="dialog"
       finalFocus={finalFocus}
       className={cn(
-        "group/dialog relative w-full text-start text-sm/5 text-mystic-ink outline-none",
+        "group/dialog mystic-on-card relative w-full text-start text-sm/5 text-mystic-ink outline-none",
         className
       )}
       {...props}
