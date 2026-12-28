@@ -1,0 +1,9 @@
+name: An idea
+description: A component or an option that is missing
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you want to build, and what is missing for it
+    validations:
+      required: true

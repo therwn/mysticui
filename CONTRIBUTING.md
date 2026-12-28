@@ -4,7 +4,7 @@ Thank you for helping. The quickest way is an [issue](https://github.com/therwn/
 
 ## Changing code
 
-Pull requests are welcome. For something bigger, open an issue first, so that nobody works in vain.
+Pull requests are welcome. For something bigger, open an issue first, so that we can agree on it.
 
 ```bash
 npm install

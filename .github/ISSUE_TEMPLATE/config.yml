@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Mystic Pro
+    url: https://mysticui.com/pro
+    about: For your key, an order or a refund, write to support@mysticui.com.
+  - name: Security
+    url: https://github.com/therwn/mysticui/security/advisories/new
+    about: Report a security problem in private.
