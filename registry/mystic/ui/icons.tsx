@@ -641,6 +641,19 @@ const ExpandIcon = icon([
   ["M14 5h5v5M19 5l-5.5 5.5", { x: 1.8, y: -1.8 }],
   ["M10 19H5v-5M5 19l5.5-5.5", { x: -1.8, y: 1.8 }],
 ])
+const ShrinkIcon = icon([
+  ["M19 10h-5V5M14 10l5.5-5.5", { x: -1.8, y: 1.8 }],
+  ["M5 14h5v5M10 14l-5.5 5.5", { x: 1.8, y: -1.8 }],
+])
+/** The same picture with more pixels. */
+const EnlargeIcon = icon([
+  "M5 9.5V7a2.5 2.5 0 0 1 2.5-2.5H17A2.5 2.5 0 0 1 19.5 7v9.5a2.5 2.5 0 0 1-2.5 2.5h-2.5",
+  [
+    "M6 13.5h3.5A1.5 1.5 0 0 1 11 15v3.5A1.5 1.5 0 0 1 9.5 20H6a1.5 1.5 0 0 1-1.5-1.5V15A1.5 1.5 0 0 1 6 13.5",
+    { scale: [0.75, 0.75], from: [4.5, 20] },
+  ],
+  ["M12 12l3.5-3.5M12.5 8.5h3v3", { x: 1.6, y: -1.6 }],
+])
 const MotionIcon = icon([
   [
     "M13.5 4.5h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2",
@@ -707,6 +720,7 @@ export {
   DatabaseIcon,
   DotsIcon,
   DownloadIcon,
+  EnlargeIcon,
   EraserIcon,
   ErrorIcon,
   ExpandIcon,
@@ -751,6 +765,7 @@ export {
   SettingsIcon,
   ShieldIcon,
   ShareIcon,
+  ShrinkIcon,
   SmileIcon,
   SoundIcon,
   StarIcon,

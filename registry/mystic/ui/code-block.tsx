@@ -289,11 +289,12 @@ function TabRow({ children }: { children: React.ReactNode }) {
       onScroll={(event) => fadeSides(event.currentTarget)}
       className="relative isolate flex min-w-0 flex-1 overflow-x-auto overflow-y-hidden overscroll-x-contain mystic-fade-sides [scrollbar-width:none]"
     >
+      {children}
+      {/* After the tabs, because its script looks for the chosen one while the page is still being read */}
       <Tabs.Indicator
         renderBeforeHydration
         className="absolute top-0 left-0 -z-1 h-(--mystic-height-small) w-(--active-tab-width) translate-x-(--active-tab-left) rounded-(--mystic-radius-small) bg-(--mystic-highlight) transition-[translate,width] duration-(--mystic-duration) ease-mystic motion-reduce:transition-none"
       />
-      {children}
     </Tabs.List>
   )
 }

@@ -62,9 +62,11 @@ function ThemeSwitch({
 }: ThemeSwitchProps) {
   const own = useTheme()
   const box = React.useRef<HTMLDivElement>(null)
-  const choice = value ?? own.choice
+  // What holds the theme elsewhere knows it in the browser, but not on the server. Both have to begin alike
+  const here = own.theme !== null
+  const choice = here ? (value ?? own.choice) : null
   const theme = value === undefined || value === "system" ? resolved : value
-  const dark = (theme ?? own.theme) === "dark"
+  const dark = here && (theme ?? own.theme) === "dark"
 
   function choose(next: ThemeChoice, from?: Element | null) {
     if (value === undefined) chooseTheme(next, from)

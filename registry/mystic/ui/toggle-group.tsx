@@ -102,6 +102,7 @@ function OneOf<Value extends string>({
     // It slides from where it can be seen. The first time it is simply there
     if (plate.style.opacity !== "1") jump()
     else place()
+    area.dataset.placed = ""
     // A font that arrives, or a window that changes, moves everything at once
     let seen = area.offsetWidth
     let wide = find()?.offsetWidth
@@ -130,7 +131,12 @@ function OneOf<Value extends string>({
           setInner(next as Value)
           onValueChange?.(next as Value)
         }}
-        className={cn(wellClass, fullWidth && "flex w-full", className)}
+        className={cn(
+          "group/one",
+          wellClass,
+          fullWidth && "flex w-full",
+          className
+        )}
         {...props}
       >
         <span
@@ -147,6 +153,8 @@ function OneOf<Value extends string>({
               className={cn(
                 keyClass,
                 "data-checked:text-mystic-ink",
+                // Until the plate has been measured, the chosen one has it itself
+                "group-not-data-placed/one:data-checked:mystic-knob",
                 iconOnly && "w-[calc(2.25rem+var(--mystic-step))] px-0",
                 fullWidth && "flex-1"
               )}

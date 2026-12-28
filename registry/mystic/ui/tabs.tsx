@@ -99,14 +99,15 @@ function TabsList({
           fadeSides(event.currentTarget)
         }}
         // The base brings the active tab into view, and has to stop short of the 56px that dissolve
-        className="group/tabs relative flex scroll-px-14 overflow-x-auto overscroll-x-contain rounded-[inherit] p-1 mystic-fade-sides [scrollbar-width:none]"
+        className="group/tabs relative isolate flex scroll-px-14 overflow-x-auto overscroll-x-contain rounded-[inherit] p-1 mystic-fade-sides [scrollbar-width:none]"
         {...props}
       >
+        {children}
+        {/* After the tabs, because its script looks for the chosen one while the page is still being read */}
         <TabsPrimitive.Indicator
           renderBeforeHydration
-          className="mystic-knob absolute top-1 left-0 h-(--mystic-height-small) w-(--active-tab-width) translate-x-(--active-tab-left) rounded-(--mystic-radius-small) [transition:translate_var(--mystic-duration)_var(--mystic-ease),width_var(--mystic-duration)_var(--mystic-ease)] motion-reduce:transition-none"
+          className="mystic-knob absolute top-1 left-0 -z-1 h-(--mystic-height-small) w-(--active-tab-width) translate-x-(--active-tab-left) rounded-(--mystic-radius-small) [transition:translate_var(--mystic-duration)_var(--mystic-ease),width_var(--mystic-duration)_var(--mystic-ease)] motion-reduce:transition-none"
         />
-        {children}
       </TabsPrimitive.List>
     </div>
   )

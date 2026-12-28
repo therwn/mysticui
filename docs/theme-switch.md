@@ -24,7 +24,7 @@ import { themeScript } from "@/lib/mystic-theme"
 
 - It does everything by itself: it puts `dark` or `light` on `<html>`, keeps the choice in this browser and follows the system. No provider.
 - So that the page is not light for a moment first, put the script into the `<head>` of the root layout: `<script dangerouslySetInnerHTML={{ __html: themeScript }} />`, and `suppressHydrationWarning` on `<html>`. It has to be the first thing there.
-- With next-themes already in the project: `<ThemeSwitch value={theme} resolved={resolvedTheme} onValueChange={setTheme} />`, without the script. The name in the storage is the same, so either can take over.
+- With next-themes already in the project, as in one that was set up with shadcn: `<ThemeSwitch value={theme as ThemeChoice} resolved={resolvedTheme as Theme} onValueChange={setTheme} />`, with the `useTheme` of next-themes, both types from `@/lib/mystic-theme`, and without the script. It waits for the browser by itself, so no `mounted` around it. The name in the storage is the same, so either can take over.
 - `useTheme()` gives `choice`, `theme` and `chooseTheme` for a button of your own. The first two are `null` on the server.
 - The row belongs in the settings or a footer, the button in a header. Not both on one screen.
 - Never use `dark:` for the colors of Mystic. They change by themselves.

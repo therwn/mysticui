@@ -41,7 +41,7 @@ import { SearchField } from "@/components/mystic/search-field"
 
 - Handle your own errors in `onSearch`. The field only stops the lens.
 - It is as high as a Button, to stand beside one above a list. It is not made for a form: there it would be an Input.
-- To search a list that is here already, compare with `lib/mystic-words.ts`, which finds "Çanakkale" for "canakkale" and several words in any order. It is installed with Combobox and Command, or by itself: `npx shadcn@latest add @mystic/words`.
+- To search a list that is here already, compare with `@/lib/mystic-words`, which finds "Çanakkale" for "canakkale" and several words in any order. It is installed with Combobox and Command, or by itself: `npx shadcn@latest add @mystic/words`.
 
 ```tsx
 import { fitOf, wordsOf } from "@/lib/mystic-words"

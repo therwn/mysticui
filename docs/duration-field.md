@@ -30,7 +30,7 @@ import { DurationField } from "@/components/mystic/duration-field"
 - 90 minutes turn into 1 hour and 30 minutes when the field is left.
 - "1:30", "1h 30", "1.5 h" and "90 min" can be pasted.
 - After two digits it goes on to the next unit. A colon, a space or a comma do that too, and Backspace goes back.
-- `durationText(90, "en")` from `lib/mystic-durations.ts` writes "1 hr 30 min" in any language, for a table or a card.
+- `durationText(90, "en")` from `@/lib/mystic-durations` writes "1 hr 30 min" in any language, for a table or a card.
 
 ## Examples
 

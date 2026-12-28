@@ -224,7 +224,9 @@ function PasswordField({
             <span
               className={cn(
                 "grid text-end text-[0.8125rem]/5 whitespace-nowrap text-mystic-mute transition-[grid-template-columns,margin] duration-(--mystic-duration) ease-mystic motion-reduce:transition-none",
-                level ? "ms-3 grid-cols-[1fr]" : "grid-cols-[0fr]"
+                level
+                  ? "ms-3 grid-cols-[minmax(0,1fr)]"
+                  : "grid-cols-[minmax(0,0fr)]"
               )}
             >
               <span className="grid min-w-0 overflow-x-clip">

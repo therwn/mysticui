@@ -35,7 +35,8 @@ import { Answer } from "@/components/mystic/answer"
 - It reads paragraphs, headings, lists, tasks, quotes, tables, code, links, bold, italic and crossed out text. HTML is shown as the text it is. An image becomes a link to it, so an answer cannot load anything from elsewhere. Only `http`, `https`, `mailto`, `tel`, paths and `#` can be followed.
 - Long code and wide tables scroll sideways in themselves. The page never does.
 - A screen reader hears it once it is whole.
-- Below a Prompt that sticks to the bottom, set `follow` on the last Answer only.
+- After a stop, keep the text that is there and set `streaming` to `false`. A stop before the first word leaves nothing: take that Answer away, or say that it was stopped.
+- `follow` scrolls the box around it, or the page. Set it on the last Answer only. It holds on to the end, but does not go there by itself: when a question is sent, scroll to the end once.
 
 ## Examples
 

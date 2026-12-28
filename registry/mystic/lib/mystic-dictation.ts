@@ -29,6 +29,20 @@ const english = {
   failed: "It could not hear you. Try again.",
 }
 
+/** Edge listens to "en-US", but gives up at "en". The country comes from the browser if it speaks the same language. */
+function withRegion(tag: string) {
+  try {
+    const { language, region } = new Intl.Locale(tag)
+    if (region) return tag
+    const own = navigator.languages.find((one) =>
+      one.startsWith(`${language}-`)
+    )
+    return own ?? `${language}-${new Intl.Locale(tag).maximize().region}`
+  } catch {
+    return tag
+  }
+}
+
 /**
  * Uses what the browser has built in. Chrome sends the sound to Google for it, Safari to Apple, and Firefox cannot do
  * it. For anything private, write a Dictate of your own that sends the sound to your server.
@@ -50,7 +64,9 @@ export function browserDictation(
     }
     const listener = new Recognition()
     let problem: string | undefined
-    listener.lang = language ?? (document.documentElement.lang || "en")
+    listener.lang = withRegion(
+      language ?? (document.documentElement.lang || "en")
+    )
     listener.continuous = true
     listener.interimResults = true
     listener.onresult = ({ results }) =>

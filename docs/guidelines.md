@@ -257,7 +257,7 @@ These utilities draw the surfaces. They set color, edges and transitions. Size, 
 - `mystic-badge`: a flat patch behind a word or two that are only read. `data-tone="accent"`, `"success"`, `"warning"` or `"error"` colors it. The Badge component draws it.
 - `mystic-note`: a message that lies in the page. `data-tone` colors its tray or, for `"error"`, its line. The Alert component draws it.
 - `mystic-tip`: a few words about a button. Dark in both themes, 10px corner, `text-xs/5`.
-- `mystic-fade-sides`: for a row that scrolls sideways. Its content dissolves where the row goes on. Call `fadeSides(row)` from `ui/list.tsx` when it scrolls and when its size changes, and put its surface on an element around it.
+- `mystic-fade-sides`: for a row that scrolls sideways. Its content dissolves where the row goes on. Call `fadeSides(row)` from `@/components/mystic/list` when it scrolls and when its size changes, and put its surface on an element around it.
 
 Two rules for color:
 
@@ -309,7 +309,7 @@ Mystic does not have everything. Then build it from the tokens, see "Tokens". Fo
 To shake it on an error, call `shake(element)` from `@/lib/mystic-motion` on the `mystic-field` element. It is already there once any component is installed.
 
 - **Focus.** A 2px line in `--mystic-ring`, 2px away from the control. `mystic-field` and `mystic-plate` with `data-pressable` have it built in. Everything else needs `outline-0 outline-offset-2 outline-(--mystic-ring) focus-visible:outline-2`. Do not fade the color. It is a neutral gray in both themes, above 3:1 contrast.
-- **Scrolling.** What scrolls up and down inside a surface shows that it does. Put `<ScrollBar />` from `ui/list.tsx` right after the part that scrolls, in the same `relative` box, and give that part `[scrollbar-width:none]`. It is only there when something is hidden. For a menu that stays on the page, pass `quiet`: then it comes with the pointer. Select, Combobox, Menu, Popover, Command, Drawer and Sidebar have it already. For a part of your own there is ScrollArea, which also dissolves the ends.
+- **Scrolling.** What scrolls up and down inside a surface shows that it does. Put `<ScrollBar />` from `@/components/mystic/list` right after the part that scrolls, in the same `relative` box, and give that part `[scrollbar-width:none]`. It is only there when something is hidden. For a menu that stays on the page, pass `quiet`: then it comes with the pointer. Select, Combobox, Menu, Popover, Command, Drawer and Sidebar have it already. For a part of your own there is ScrollArea, which also dissolves the ends.
 
 ## Motion and icons
 

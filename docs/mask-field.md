@@ -31,7 +31,7 @@ All other props go to the `<input>`, such as `autoComplete="cc-number"`.
 - `A`, `0` and `*` always mean a place, so a mask cannot have a fixed capital A or zero in it. Write what is always the same into the label or the message instead.
 - It does not check whether the number exists. For a card or an IBAN do that on the server or with your payment provider, and show the answer with `status` and `message`.
 - Set `autoComplete` for cards: `cc-number`, `cc-exp`, `cc-csc`. Without it nobody gets their card offered. The default is `off`.
-- `lib/mystic-masks.ts` has `writeMask(value, mask)` to show a stored value as text elsewhere, on a server too.
+- `@/lib/mystic-masks` has `writeMask(value, mask)` to show a stored value as text elsewhere, on a server too.
 - Never for a phone number: PhoneField. Never for a code that was sent: CodeField. Never for an amount: CurrencyField.
 
 ## Examples

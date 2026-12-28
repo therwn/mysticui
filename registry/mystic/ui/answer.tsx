@@ -232,6 +232,8 @@ function createFlow(
   let rest = 0
   let atEnd = false
   let scrolled = 0
+  /** How far down one could scroll before the last words came. */
+  let end = -1
 
   function run(now: number) {
     if (!goal) return
@@ -305,6 +307,19 @@ function createFlow(
   })
   sizes.observe(room)
 
+  /** The words are there at once, and so is the end. Who was at the end before they came stays there. */
+  function jump(follows: boolean) {
+    const scroller = follows ? scrollerOf(room) : null
+    if (!scroller) return
+    const most = scroller.scrollHeight - scroller.clientHeight
+    if (scroller.scrollTop > Math.min(end < 0 ? most : end, most) - 6)
+      atEnd = true
+    else if (scroller.scrollTop < scrolled - 1) atEnd = false
+    if (atEnd) scroller.scrollTop = most
+    scrolled = scroller.scrollTop
+    end = most
+  }
+
   function leave() {
     if (stone.style.opacity !== "1") return
     stone.style.opacity = "0"
@@ -331,6 +346,7 @@ function createFlow(
         const spot = next.whole ? null : spotOf(content)
         stone.style.opacity = spot ? "1" : "0"
         if (spot) stone.style.translate = `${spot.x}px ${spot.y}px`
+        jump(next.follows)
         return
       }
       if (frame) return

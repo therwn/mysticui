@@ -50,7 +50,7 @@ These utilities draw the surfaces. They set color, edges and transitions. Size, 
 - `mystic-badge`: a flat patch behind a word or two that are only read. `data-tone="accent"`, `"success"`, `"warning"` or `"error"` colors it. The Badge component draws it.
 - `mystic-note`: a message that lies in the page. `data-tone` colors its tray or, for `"error"`, its line. The Alert component draws it.
 - `mystic-tip`: a few words about a button. Dark in both themes, 10px corner, `text-xs/5`.
-- `mystic-fade-sides`: for a row that scrolls sideways. Its content dissolves where the row goes on. Call `fadeSides(row)` from `ui/list.tsx` when it scrolls and when its size changes, and put its surface on an element around it.
+- `mystic-fade-sides`: for a row that scrolls sideways. Its content dissolves where the row goes on. Call `fadeSides(row)` from `@/components/mystic/list` when it scrolls and when its size changes, and put its surface on an element around it.
 
 Two rules for color:
 
