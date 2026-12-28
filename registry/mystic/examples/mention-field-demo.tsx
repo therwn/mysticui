@@ -8,7 +8,7 @@ import { Card } from "@/components/mystic/card"
 import { MentionField } from "@/components/mystic/mention-field"
 
 const team = [
-  { value: "mara", label: "Mara Lindqvist", description: "Design" },
+  { value: "maren", label: "Maren Solvik", description: "Design" },
   { value: "tom", label: "Tom Okafor", description: "Operations" },
   { value: "june", label: "June Park", description: "Photography" },
   { value: "elias", label: "Elias Brandt", description: "Finance" },

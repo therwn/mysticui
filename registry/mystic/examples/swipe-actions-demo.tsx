@@ -16,7 +16,7 @@ import { toast } from "@/components/mystic/toast"
 
 const mails = [
   { id: "plan", from: "Ada Yılmaz", text: "The new floor plan is ready" },
-  { id: "call", from: "Jonas Weber", text: "Can we move the call to four?" },
+  { id: "call", from: "Jorin Falk", text: "Can we move the call to four?" },
   { id: "photos", from: "Mira Costa", text: "Photos from the opening" },
 ]
 

@@ -8,7 +8,7 @@ import { ScrollArea } from "@/components/mystic/scroll-area"
 import { Splitter } from "@/components/mystic/splitter"
 
 const mails = [
-  { id: "1", from: "Mara Lindqvist", title: "Keys for Friday" },
+  { id: "1", from: "Maren Solvik", title: "Keys for Friday" },
   { id: "2", from: "Tom Okafor", title: "Quote for the roof" },
   { id: "3", from: "Harbor Office", title: "Your invoice for March" },
   { id: "4", from: "June Park", title: "Photos of the garden" },

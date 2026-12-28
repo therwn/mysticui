@@ -4,7 +4,7 @@ import { Carousel } from "@/components/mystic/carousel"
 
 const voices = [
   {
-    name: "Mara Lindqvist",
+    name: "Maren Solvik",
     from: "Stayed four nights",
     text: "The house was exactly as we saw it, and the harbor wakes you up in the best way.",
   },

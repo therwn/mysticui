@@ -38,7 +38,7 @@ const order = {
   paid: true,
   total: 281.4,
   coupon: null,
-  customer: { name: "Mara Lindqvist", city: "Gothenburg" },
+  customer: { name: "Maren Solvik", city: "Gothenburg" },
   nights: ["2027-06-12", "2027-06-13"],
 }
 

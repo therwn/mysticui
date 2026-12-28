@@ -51,7 +51,7 @@ export default function DetailsListDemo() {
               label: "Status",
               value: <Badge tone="success">On its way</Badge>,
             },
-            { label: "Customer", value: "Mara Lindqvist" },
+            { label: "Customer", value: "Maren Solvik" },
             { label: "Note" },
           ]}
         />

@@ -2,7 +2,7 @@ import { Avatar } from "@/components/mystic/avatar"
 import { StatusDot, type Presence } from "@/components/mystic/status-dot"
 
 const people: { name: string; status: Presence; note: string }[] = [
-  { name: "Mara Lindqvist", status: "online", note: "Here" },
+  { name: "Maren Solvik", status: "online", note: "Here" },
   { name: "Tom Okafor", status: "busy", note: "In a meeting until three" },
   { name: "June Park", status: "away", note: "Back in ten minutes" },
 ]

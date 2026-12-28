@@ -20,7 +20,7 @@ import { StatusDot } from "@/components/mystic/status-dot"
 ## Behavior
 
 - Each state has a form of its own, so it can be told without seeing the color. One turns into the next.
-- Around an Avatar: `<StatusDot status="away"><Avatar name="Mara" /></StatusDot>`. The gap is really cut out, so it needs no ground color and works on any surface. It follows the size of the Avatar.
+- Around an Avatar: `<StatusDot status="away"><Avatar name="Maren" /></StatusDot>`. The gap is really cut out, so it needs no ground color and works on any surface. It follows the size of the Avatar.
 - Only for people, and for machines that are like them. For the state of a thing, such as "Paid", there is Badge.
 - Not inside an AvatarGroup: the next one lies over the corner.
 
@@ -31,7 +31,7 @@ import { Avatar } from "@/components/mystic/avatar"
 import { StatusDot, type Presence } from "@/components/mystic/status-dot"
 
 const people: { name: string; status: Presence; note: string }[] = [
-  { name: "Mara Lindqvist", status: "online", note: "Here" },
+  { name: "Maren Solvik", status: "online", note: "Here" },
   { name: "Tom Okafor", status: "busy", note: "In a meeting until three" },
   { name: "June Park", status: "away", note: "Back in ten minutes" },
 ]
