@@ -68,7 +68,7 @@ The MCP server gives your agent the guide, the props and the design rules of eve
 claude mcp add --transport http mystic-ui https://mysticui.com/mcp
 ```
 
-For Cursor and other tools, see [AI agents](https://mysticui.com/agents).
+For Grok Build and other tools, see [AI agents](https://mysticui.com/agents).
 
 ## In this repository
 
