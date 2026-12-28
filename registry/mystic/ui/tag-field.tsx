@@ -242,7 +242,7 @@ function TagField({
             readOnly={readOnly || tags.length >= max}
             placeholder={tags.length ? undefined : placeholder}
             value={word}
-            className="h-5 min-w-20 flex-1 bg-transparent text-sm/5 caret-mystic-ink outline-none placeholder:text-mystic-mute placeholder:opacity-0 placeholder:transition-opacity placeholder:duration-200 focus:placeholder:opacity-85 disabled:cursor-not-allowed pointer-coarse:text-base/5"
+            className="h-5 min-w-20 flex-1 bg-transparent text-sm/5 caret-mystic-ink outline-none placeholder:text-mystic-mute placeholder:opacity-0 placeholder:transition-opacity placeholder:duration-200 focus:placeholder:opacity-85 disabled:cursor-not-allowed pointer-coarse:text-base/5 [font-kerning:none] [font-variant-ligatures:none]"
             onChange={(event) => {
               const { value } = event.target
               setWrong(undefined)

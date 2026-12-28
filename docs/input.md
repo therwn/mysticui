@@ -23,6 +23,7 @@ import { Input, type InputStatus } from "@/components/mystic/input"
 ## Behavior
 
 - It is 48px high and fills its container. Set the width on the container.
+- What is typed rises into its place, letter by letter, and what is deleted falls. This is built in. While it moves, the letters are drawn over the input, so do not set `-webkit-text-fill-color` on it. `value`, selection and autofill work as in a native input.
 - `label`, `message` and the error wiring (`aria-invalid`, `aria-describedby`) are built in. Do not add your own `<label>`, error text or status icon.
 - There is no `error` prop. An error is `status="error"` with a `message`.
 - The message opens on the spring and pushes what is below it. Do not reserve space for it. While the pointer is down it waits, so a check on blur does not move the button that is being pressed.

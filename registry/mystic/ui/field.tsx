@@ -6,6 +6,7 @@ import { Field } from "@base-ui/react/field"
 
 import { cn } from "@/lib/utils"
 import { prefersReducedMotion, shake, springTo } from "@/lib/mystic-motion"
+import { useTyping } from "@/lib/mystic-typing"
 
 /* What Input, Textarea, Select and the choices share. Not used on its own. */
 
@@ -63,6 +64,7 @@ function FieldControl({
 }: FieldControlProps) {
   const element = React.useRef<HTMLDivElement>(null)
   useStatusMotion(element, status)
+  useTyping(element)
 
   return (
     <div

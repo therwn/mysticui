@@ -197,6 +197,21 @@
       ]
     },
     {
+      "name": "typing",
+      "type": "registry:lib",
+      "title": "Mystic typing",
+      "description": "Lets the letters that are typed into a text field rise into their place. Every field uses it.",
+      "registryDependencies": [
+        "@mystic/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mystic/lib/mystic-typing.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "masks",
       "type": "registry:lib",
       "title": "Mystic masks",
@@ -400,7 +415,8 @@
       ],
       "registryDependencies": [
         "@mystic/theme",
-        "@mystic/motion"
+        "@mystic/motion",
+        "@mystic/typing"
       ],
       "files": [
         {
@@ -1424,8 +1440,8 @@
       "registryDependencies": [
         "@mystic/field",
         "@mystic/marks",
-        "@mystic/motion",
-        "@mystic/status-icon"
+        "@mystic/status-icon",
+        "@mystic/typing"
       ],
       "type": "registry:ui",
       "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/password-field.md",
@@ -1467,7 +1483,6 @@
         "@mystic/icons",
         "@mystic/kbd",
         "@mystic/marks",
-        "@mystic/motion",
         "@mystic/rolling-number"
       ],
       "type": "registry:ui",
@@ -1591,6 +1606,7 @@
         "@mystic/icons",
         "@mystic/list",
         "@mystic/popover",
+        "@mystic/typing",
         "@mystic/words"
       ],
       "type": "registry:ui",
@@ -1698,6 +1714,7 @@
         "@mystic/motion",
         "@mystic/scope",
         "@mystic/status-icon",
+        "@mystic/typing",
         "@mystic/words"
       ],
       "type": "registry:ui",
@@ -1871,6 +1888,7 @@
         "@mystic/rolling-number",
         "@mystic/status-icon",
         "@mystic/typed-text",
+        "@mystic/typing",
         "@mystic/words"
       ],
       "type": "registry:ui",
@@ -2627,6 +2645,7 @@
         "@mystic/list",
         "@mystic/motion",
         "@mystic/rolling-number",
+        "@mystic/typing",
         "@mystic/words"
       ],
       "type": "registry:ui",
@@ -2754,7 +2773,8 @@
         "@mystic/rolling-number",
         "@mystic/scope",
         "@mystic/status-icon",
-        "@mystic/toggle-group"
+        "@mystic/toggle-group",
+        "@mystic/typing"
       ],
       "type": "registry:ui",
       "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/color-picker.md",
@@ -2880,7 +2900,8 @@
       "registryDependencies": [
         "@mystic/field",
         "@mystic/icons",
-        "@mystic/status-icon"
+        "@mystic/status-icon",
+        "@mystic/typing"
       ],
       "type": "registry:ui",
       "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/inline-edit.md",
@@ -3281,6 +3302,7 @@
         "@mystic/motion",
         "@mystic/popup",
         "@mystic/status-icon",
+        "@mystic/typing",
         "@mystic/words"
       ],
       "type": "registry:ui",

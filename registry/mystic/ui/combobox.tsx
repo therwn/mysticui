@@ -8,6 +8,7 @@ import { Field } from "@base-ui/react/field"
 import { cn } from "@/lib/utils"
 import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
 import { scopeOf, type Scope } from "@/lib/mystic-scope"
+import { useTyping } from "@/lib/mystic-typing"
 import { plain, wordsOf } from "@/lib/mystic-words"
 import {
   FieldControl,
@@ -117,6 +118,7 @@ function Combobox<Value extends string>({
   const trigger = React.useRef<HTMLButtonElement>(null)
   React.useImperativeHandle(ref, () => trigger.current!)
   const search = React.useRef<HTMLInputElement>(null)
+  useTyping(search)
   const actions = React.useRef<ComboboxPrimitive.Root.Actions>(null)
   const picked = React.useRef<Picked | null>(null)
   const labelId = React.useId()
@@ -410,7 +412,7 @@ function Combobox<Value extends string>({
                   spellCheck={false}
                   // On touch the text is 16px, or iOS zooms the page in
                   className={cn(
-                    "absolute inset-0 size-full rounded-[inherit] bg-transparent selection:bg-mystic-ink/15 pt-[calc(1.375rem+var(--mystic-half))] pe-[calc(2.625rem+var(--mystic-half))] pb-[calc(0.375rem+var(--mystic-half))] ps-(--mystic-pad) text-sm/5 text-inherit caret-mystic-ink outline-none pointer-coarse:text-base/5",
+                    "absolute inset-0 size-full rounded-[inherit] bg-transparent selection:bg-mystic-ink/15 pt-[calc(1.375rem+var(--mystic-half))] pe-[calc(2.625rem+var(--mystic-half))] pb-[calc(0.375rem+var(--mystic-half))] ps-(--mystic-pad) text-sm/5 text-inherit caret-mystic-ink outline-none pointer-coarse:text-base/5 [font-kerning:none] [font-variant-ligatures:none]",
                     status !== "idle" &&
                       "pe-[calc(4.25rem+var(--mystic-half))]",
                     !open && "opacity-0"

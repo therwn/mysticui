@@ -93,6 +93,11 @@ function CodeField({
     last.current = current
   }, [current])
 
+  // A code that was wrong is corrected in its places, so it never stops being full. It counts as typed with its
+  // last place, or once nobody has typed for two seconds: reading the next one in the email takes a while
+  const corrected = React.useRef(0)
+  React.useEffect(() => () => clearTimeout(corrected.current), [])
+
   return (
     <Field.Root
       ref={root}
@@ -117,12 +122,26 @@ function CodeField({
           normalizeValue={letters ? capitals : undefined}
           mask={hidden}
           value={current}
-          onValueChange={(next) => {
-            firstNewRef.current = differsAt(last.current, next)
+          onValueChange={(next, { reason }) => {
+            const before = last.current
+            firstNewRef.current = differsAt(before, next)
             setInner(next)
             onValueChange?.(next)
+            clearTimeout(corrected.current)
+            if (
+              reason === "input-change" &&
+              before.length === length &&
+              next.length === length
+            )
+              corrected.current = window.setTimeout(
+                () => onComplete?.(next),
+                before.at(-1) === next.at(-1) ? 2000 : 0
+              )
           }}
-          onValueComplete={(next) => onComplete?.(next)}
+          onValueComplete={(next) => {
+            clearTimeout(corrected.current)
+            onComplete?.(next)
+          }}
           required={required}
           readOnly={loading}
         >
@@ -214,6 +233,7 @@ function Patch({ active, all }: { active: number | null; all: boolean }) {
       const from = all ? places[0] : places[active ?? 0]
       const to = all ? places[places.length - 1] : from
       if (!from || !to) return
+      // Both take the same time, or its end runs out of the field when it lets go of all places
       element.style.translate = `${from.offsetLeft}px 0`
       element.style.width = `${to.offsetLeft + to.offsetWidth - from.offsetLeft}px`
     }
@@ -244,7 +264,7 @@ function Patch({ active, all }: { active: number | null; all: boolean }) {
     <span
       ref={patch}
       aria-hidden="true"
-      className="mystic-highlight pointer-events-none absolute top-1 left-0 h-(--mystic-height-button) rounded-(--mystic-radius-button) opacity-0 [transition:translate_var(--mystic-duration-fast)_var(--mystic-ease),width_var(--mystic-duration)_var(--mystic-ease),opacity_.2s_ease] motion-reduce:transition-none"
+      className="mystic-highlight pointer-events-none absolute top-1 left-0 h-(--mystic-height-button) rounded-(--mystic-radius-button) opacity-0 [transition:translate_var(--mystic-duration-fast)_var(--mystic-ease),width_var(--mystic-duration-fast)_var(--mystic-ease),opacity_.2s_ease] motion-reduce:transition-none"
     />
   )
 }

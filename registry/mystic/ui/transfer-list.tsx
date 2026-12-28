@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 import { prefersReducedMotion, springOf, springTo } from "@/lib/mystic-motion"
+import { useTyping } from "@/lib/mystic-typing"
 import { plain, wordsOf } from "@/lib/mystic-words"
 import { Button } from "@/components/mystic/button"
 import { useFormReset } from "@/components/mystic/field"
@@ -80,6 +81,7 @@ function TransferList({
 }: TransferListProps) {
   const root = React.useRef<HTMLDivElement>(null)
   React.useImperativeHandle(ref, () => root.current!)
+  useTyping(root)
   const sky = React.useRef<HTMLDivElement>(null)
   const seen = React.useRef<Seen>(null)
   const next = React.useRef<{ side: string; index: number } | null>(null)
@@ -258,7 +260,7 @@ function TransferList({
                   look()
                   setQuery(event.target.value)
                 }}
-                className="absolute inset-0 size-full appearance-none rounded-(--mystic-radius-button) bg-transparent ps-[calc(2.625rem+var(--mystic-half))] pe-(--mystic-pad-small) text-sm/5 caret-mystic-ink outline-0 -outline-offset-2 outline-(--mystic-ring) placeholder:text-mystic-mute focus-visible:outline-2 pointer-coarse:text-base/5 [&::-webkit-search-cancel-button]:hidden"
+                className="absolute inset-0 size-full appearance-none rounded-(--mystic-radius-button) bg-transparent ps-[calc(2.625rem+var(--mystic-half))] pe-(--mystic-pad-small) text-sm/5 caret-mystic-ink outline-0 -outline-offset-2 outline-(--mystic-ring) placeholder:text-mystic-mute focus-visible:outline-2 pointer-coarse:text-base/5 [font-kerning:none] [font-variant-ligatures:none] [&::-webkit-search-cancel-button]:hidden"
               />
             </div>
           ) : null}

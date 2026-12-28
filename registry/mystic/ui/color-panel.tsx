@@ -18,6 +18,7 @@ import {
   type Shade,
 } from "@/lib/mystic-colors"
 import { prefersReducedMotion, shake, springTo } from "@/lib/mystic-motion"
+import { useTyping } from "@/lib/mystic-typing"
 import { Button } from "@/components/mystic/button"
 import { CopyButton } from "@/components/mystic/copy-button"
 import { PipetteIcon } from "@/components/mystic/icons"
@@ -448,6 +449,8 @@ function Code({
   value: string
   onTake: (hex: string) => void
 }) {
+  const field = React.useRef<HTMLInputElement>(null)
+  useTyping(field, true)
   const [draft, setDraft] = React.useState<string | null>(null)
   const settle = () => {
     const hex = draft && readColor(draft)
@@ -458,6 +461,7 @@ function Code({
   return (
     <div className="relative flex-1">
       <input
+        ref={field}
         aria-label={label}
         autoComplete="off"
         autoCapitalize="off"
@@ -480,7 +484,10 @@ function Code({
           event.preventDefault()
           if (!settle() && !prefersReducedMotion()) shake(event.currentTarget)
         }}
-        className={cn(cellInput, "px-2 font-mono")}
+        className={cn(
+          cellInput,
+          "px-2 font-mono [font-variant-ligatures:none] [font-kerning:none]"
+        )}
       />
     </div>
   )

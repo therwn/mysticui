@@ -5,7 +5,7 @@ import { flushSync } from "react-dom"
 import { Field } from "@base-ui/react/field"
 
 import { cn } from "@/lib/utils"
-import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
+import { stopTurning, stopTyping, turnLetters } from "@/lib/mystic-typing"
 import {
   FieldControl,
   fieldLabel,
@@ -110,7 +110,7 @@ function PasswordField({
     flushSync(() => setRevealed(next))
     if (field && document.activeElement === field)
       field.setSelectionRange(from ?? null, to ?? null)
-    turnOver(field, letters.current, next)
+    turnDots(field, letters.current, next)
   }
 
   // Sent as plain text, the browser would keep it with everything else that was ever typed there
@@ -157,7 +157,7 @@ function PasswordField({
           ref={setRef}
           value={current}
           onValueChange={(next) => {
-            stopTurning(input.current, letters.current)
+            stopDots(input.current, letters.current)
             setInner(next)
             onValueChange?.(next)
           }}
@@ -304,75 +304,32 @@ function Bar({
 
 /* Turning the dots over */
 
-function stopTurning(input: HTMLElement | null, layer: HTMLElement | null) {
-  if (!input || !layer?.firstChild) return
-  layer.replaceChildren()
+function stopDots(input: HTMLElement | null, layer: HTMLElement | null) {
+  if (!input) return
+  stopTurning(layer)
   delete input.dataset.turning
 }
 
 /** Dots become letters from the first to the last, and letters become dots from the last to the first. */
-function turnOver(
+function turnDots(
   input: HTMLInputElement | null,
   layer: HTMLElement | null,
   shows: boolean
 ) {
   if (!input || !layer) return
-  stopTurning(input, layer)
+  stopTyping(input)
   const signs = [...input.value]
   // What does not fit into the field is scrolled, and then nobody knows where a letter stands
   const fits = input.scrollWidth <= input.clientWidth + 1
-  if (!signs.length || signs.length > 40 || !fits || prefersReducedMotion())
-    return
-
-  const cells = signs.map((sign) => {
-    const cell = document.createElement("span")
-    cell.style.cssText = "position:relative;flex:none"
-    const [letter, dot] = [sign, sign].map((text) => {
-      const face = document.createElement("span")
-      face.textContent = text
-      face.style.cssText = "display:inline-block"
-      cell.append(face)
-      return face
-    })
-    dot.style.cssText +=
-      ";position:absolute;inset:0 auto auto 0;-webkit-text-security:disc"
-    return { cell, letter, dot }
-  })
-  layer.replaceChildren(...cells.map(({ cell }) => cell))
-  input.dataset.turning = ""
-
-  const widths = cells.map(({ letter, dot }) => [
-    dot.getBoundingClientRect().width,
-    letter.getBoundingClientRect().width,
-  ])
-  const each = Math.min(24, 320 / signs.length)
-  let last: Animation | undefined
-  cells.forEach(({ cell, letter, dot }, index) => {
-    const delay = (shows ? index : signs.length - 1 - index) * each
-    const [small, wide] = widths[index]
-    const from = shows ? small : wide
-    const to = shows ? wide : small
-    const move = springTo(
-      cell,
-      { width: [`${from}px`, `${to}px`] },
-      { delay, fill: "both" }
-    )
-    const [comes, goes] = shows ? [letter, dot] : [dot, letter]
-    springTo(
-      comes,
-      { opacity: [0, 1], transform: ["translateY(45%) scale(.5)", "none"] },
-      { delay, fill: "both" }
-    )
-    goes.animate(
-      { opacity: [1, 0], transform: ["none", "translateY(-35%) scale(.6)"] },
-      { duration: 140, delay, fill: "both", easing: "ease-out" }
-    )
-    if (index === (shows ? signs.length - 1 : 0)) last = move
-  })
-  if (last)
-    last.onfinish = () => {
-      if (cells[0].cell.parentElement === layer) stopTurning(input, layer)
-    }
+  if (!signs.length || signs.length > 40 || !fits) return stopDots(input, layer)
+  const turns = turnLetters(
+    layer,
+    signs.map((sign) =>
+      shows ? [{ dot: sign }, sign] : [sign, { dot: sign }]
+    ),
+    { backwards: !shows, done: () => delete input.dataset.turning }
+  )
+  if (turns) input.dataset.turning = ""
 }
 
 /* Guessing */

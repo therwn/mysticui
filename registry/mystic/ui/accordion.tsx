@@ -77,7 +77,7 @@ function AccordionItem({
       data-slot="accordion-item"
       className={cn(
         // The whole plate answers to its title row. The content inside is not a button
-        "group/accordion mystic-plate rounded-(--mystic-radius-control) text-sm/5 outline-0 outline-offset-2 outline-(--mystic-ring) has-[>*>[data-slot=accordion-trigger]:focus-visible]:outline-2 [@media(hover:hover)]:not-data-disabled:has-[>*>[data-slot=accordion-trigger]:hover]:[--plate:var(--mystic-fill-hover)] [@media(hover:hover)]:not-data-disabled:has-[>*>[data-slot=accordion-trigger]:hover]:[--plate-lift:var(--mystic-lift)] [@media(hover:hover)]:not-data-disabled:has-[>*>[data-slot=accordion-trigger]:hover]:[--tray-gap:var(--mystic-tray-gap-hover)] data-disabled:opacity-42",
+        "group/accordion mystic-plate rounded-(--mystic-radius-control) text-sm/5 outline-0 outline-offset-2 outline-(--mystic-ring) has-[>*>[data-slot=accordion-trigger]:focus-visible]:outline-2 [@media(hover:hover)]:not-data-disabled:has-[>*>[data-slot=accordion-trigger]:hover]:[--plate:var(--mystic-fill-hover)] [@media(hover:hover)]:not-data-disabled:has-[>*>[data-slot=accordion-trigger]:hover]:[--tray-gap:var(--mystic-tray-gap-hover)] data-disabled:opacity-42",
         className
       )}
       {...props}

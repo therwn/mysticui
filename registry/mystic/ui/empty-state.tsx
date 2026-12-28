@@ -59,7 +59,7 @@ function EmptyState({
       ref={root}
       data-slot="empty-state"
       className={cn(
-        "group/empty grid w-full justify-items-center px-(--mystic-pad) py-[calc(1.5rem+var(--mystic-step))] text-center text-sm/5 text-mystic-ink",
+        "group/empty grid w-full content-center justify-items-center px-(--mystic-pad) py-[calc(1.5rem+var(--mystic-step))] text-center text-sm/5 text-mystic-ink",
         // Below the title of a Card there is space already. The same goes below it, so it hangs in the middle
         "in-[[data-slot=card-header]~*]:pt-0 [[data-slot=card-header]~&]:pt-0 in-[[data-slot=card-header]~*]:pb-(--mystic-pad-small) [[data-slot=card-header]~&]:pb-(--mystic-pad-small)",
         className

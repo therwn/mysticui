@@ -15,6 +15,7 @@ import {
   writePhone,
   type PhoneCountry,
 } from "@/lib/mystic-phones"
+import { useTyping } from "@/lib/mystic-typing"
 import { plain, wordsOf } from "@/lib/mystic-words"
 import {
   FieldControl,
@@ -280,6 +281,8 @@ function CountryList({
   children: (button: React.ReactNode) => React.ReactNode
 }) {
   const language = useLanguage()
+  const search = React.useRef<HTMLInputElement>(null)
+  useTyping(search)
   const [open, setOpen] = React.useState(false)
   const [query, setQuery] = React.useState("")
   const [highlighted, setHighlighted] = React.useState<{
@@ -403,11 +406,12 @@ function CountryList({
                   className="pointer-events-none absolute start-(--mystic-pad-small) text-mystic-mute"
                 />
                 <Combobox.Input
+                  ref={search}
                   aria-label={searchLabel}
                   placeholder={searchLabel}
                   autoComplete="off"
                   spellCheck={false}
-                  className="size-full rounded-t-[inherit] bg-transparent selection:bg-mystic-ink/15 ps-[calc(2.375rem+var(--mystic-half))] pe-(--mystic-pad-small) text-sm/5 caret-mystic-ink outline-none placeholder:text-mystic-mute pointer-coarse:text-base/5"
+                  className="size-full rounded-t-[inherit] bg-transparent selection:bg-mystic-ink/15 ps-[calc(2.375rem+var(--mystic-half))] pe-(--mystic-pad-small) text-sm/5 caret-mystic-ink outline-none placeholder:text-mystic-mute pointer-coarse:text-base/5 [font-kerning:none] [font-variant-ligatures:none]"
                 />
               </div>
               <Combobox.Empty className="text-mystic-mute">

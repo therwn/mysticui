@@ -9,6 +9,7 @@ import {
   type Emoji,
   type EmojiGroup,
 } from "@/lib/mystic-emojis"
+import { useTyping } from "@/lib/mystic-typing"
 import { fitOf, wordsOf } from "@/lib/mystic-words"
 import { Button } from "@/components/mystic/button"
 import { SearchIcon, SmileIcon } from "@/components/mystic/icons"
@@ -123,6 +124,8 @@ function EmojiPanel({
   className,
 }: EmojiPanelProps) {
   const ids = React.useId()
+  const field = React.useRef<HTMLInputElement>(null)
+  useTyping(field)
   const list = React.useRef<HTMLDivElement>(null)
   const patch = React.useRef<HTMLSpanElement>(null)
   const [query, setQuery] = React.useState("")
@@ -257,6 +260,7 @@ function EmojiPanel({
       <div className="mystic-well relative h-(--mystic-height-button) rounded-(--mystic-radius-button) text-mystic-mute transition-colors duration-200 focus-within:text-mystic-ink">
         <SearchIcon className="pointer-events-none absolute start-(--mystic-pad-small) top-1/2 -translate-y-1/2" />
         <input
+          ref={field}
           role="combobox"
           aria-label={label}
           aria-expanded="true"
@@ -285,7 +289,7 @@ function EmojiPanel({
             event.preventDefault()
           }}
           // On touch the text is 16px, or iOS zooms the page in
-          className="absolute inset-0 size-full rounded-[inherit] bg-transparent ps-[calc(2.625rem+var(--mystic-half))] pe-(--mystic-pad-small) text-sm/5 text-mystic-ink caret-mystic-ink outline-0 outline-offset-2 outline-(--mystic-ring) placeholder:text-mystic-mute focus-visible:outline-2 pointer-coarse:text-base/5"
+          className="absolute inset-0 size-full rounded-[inherit] bg-transparent ps-[calc(2.625rem+var(--mystic-half))] pe-(--mystic-pad-small) text-sm/5 text-mystic-ink caret-mystic-ink outline-0 outline-offset-2 outline-(--mystic-ring) placeholder:text-mystic-mute focus-visible:outline-2 pointer-coarse:text-base/5 [font-kerning:none] [font-variant-ligatures:none]"
         />
       </div>
       <div className="relative mt-1">

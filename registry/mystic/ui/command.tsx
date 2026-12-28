@@ -6,6 +6,7 @@ import { Autocomplete } from "@base-ui/react/autocomplete"
 
 import { cn } from "@/lib/utils"
 import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
+import { useTyping } from "@/lib/mystic-typing"
 import { fitOf, litPieces, wordsOf } from "@/lib/mystic-words"
 import { Button } from "@/components/mystic/button"
 import { Dialog, DialogTrigger, DialogWindow } from "@/components/mystic/dialog"
@@ -280,6 +281,7 @@ function Palette({
   onClose,
 }: PaletteProps) {
   const input = React.useRef<HTMLInputElement>(null)
+  useTyping(input)
   const list = React.useRef<HTMLDivElement>(null)
   const room = React.useRef<HTMLDivElement>(null)
   const level = React.useRef<HTMLButtonElement>(null)
@@ -385,7 +387,7 @@ function Palette({
           spellCheck={false}
           enterKeyHint="go"
           // On touch the text is 16px, or iOS zooms the page in
-          className="h-full min-w-0 flex-1 bg-transparent selection:bg-mystic-ink/15 px-(--mystic-pad-small) text-sm/5 text-inherit caret-mystic-ink outline-none placeholder:text-mystic-mute placeholder:opacity-100 pointer-coarse:text-base/5"
+          className="h-full min-w-0 flex-1 bg-transparent selection:bg-mystic-ink/15 px-(--mystic-pad-small) text-sm/5 text-inherit caret-mystic-ink outline-none placeholder:text-mystic-mute placeholder:opacity-100 pointer-coarse:text-base/5 [font-kerning:none] [font-variant-ligatures:none]"
           onKeyDown={(event) => {
             if (event.key === "Backspace" && here && !query) {
               event.preventDefault()

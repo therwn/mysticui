@@ -20,7 +20,7 @@ import { CodeField } from "@/components/mystic/code-field"
 | `variant` | `"plain" \| "cipher"` | `"plain"` | `"cipher"` writes in runes: what is typed is solved out of them |
 | `value`, `defaultValue` | `string` | `""` | |
 | `onValueChange` | `(value: string) => void` | | After every character |
-| `onComplete` | `(value: string) => void` | | The last character is there. Check the code here |
+| `onComplete` | `(value: string) => void` | | All characters are there. Check the code here. Comes again when a full code was corrected |
 | `status` | `"idle" \| "loading" \| "success" \| "error"` | `"idle"` | While `"loading"`, a wave runs through the code and it cannot be changed |
 | `message` | `ReactNode` | | One line below |
 | `placeLabel` | `(place, length) => string` | `"Character 2 of 6"` | The names of the places for screen readers, in the language of the page |

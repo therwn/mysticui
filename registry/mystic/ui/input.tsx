@@ -54,10 +54,11 @@ function Input({
       >
         <Field.Control
           // The label reads :placeholder-shown, so there always has to be one.
-          // On touch the text is 16px, or iOS zooms the page in
+          // On touch the text is 16px, or iOS zooms the page in.
+          // Without pairs and ligatures, or the letters would stand elsewhere than while they move
           placeholder={placeholder || " "}
           aria-busy={status === "loading" || undefined}
-          className="peer absolute inset-0 size-full rounded-[inherit] bg-transparent px-(--mystic-pad) pt-[calc(1.375rem+var(--mystic-half))] pb-[calc(0.375rem+var(--mystic-half))] text-sm/5 text-inherit caret-mystic-ink outline-none not-focus:transition-[color] not-focus:delay-120 not-focus:duration-150 not-focus:placeholder-shown:text-transparent motion-reduce:transition-none placeholder:text-mystic-mute placeholder:opacity-0 placeholder:transition-opacity placeholder:duration-200 autofill:transition-[background-color] autofill:duration-[99999s] autofill:[-webkit-text-fill-color:var(--mystic-ink)] group-data-status/field:pe-[calc(2.625rem+var(--mystic-half))] pointer-coarse:text-base/5 focus:placeholder:opacity-85 disabled:cursor-not-allowed"
+          className="peer absolute inset-0 size-full rounded-[inherit] bg-transparent px-(--mystic-pad) pt-[calc(1.375rem+var(--mystic-half))] pb-[calc(0.375rem+var(--mystic-half))] text-sm/5 text-inherit caret-mystic-ink outline-none not-focus:transition-[color] not-focus:delay-120 not-focus:duration-150 not-focus:placeholder-shown:text-transparent motion-reduce:transition-none placeholder:text-mystic-mute placeholder:opacity-0 placeholder:transition-opacity placeholder:duration-200 autofill:transition-[background-color] autofill:duration-[99999s] autofill:[-webkit-text-fill-color:var(--mystic-ink)] group-data-status/field:pe-[calc(2.625rem+var(--mystic-half))] pointer-coarse:text-base/5 [font-kerning:none] [font-variant-ligatures:none] focus:placeholder:opacity-85 disabled:cursor-not-allowed"
           {...props}
         />
         <Field.Label

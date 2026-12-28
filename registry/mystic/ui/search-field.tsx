@@ -4,7 +4,6 @@ import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
 
 import { cn } from "@/lib/utils"
-import { prefersReducedMotion } from "@/lib/mystic-motion"
 import { FieldControl, useFormReset } from "@/components/mystic/field"
 import { CloseIcon } from "@/components/mystic/icons"
 import { Kbd, useMac } from "@/components/mystic/kbd"
@@ -61,7 +60,6 @@ function SearchField({
 }: SearchFieldProps) {
   const root = React.useRef<HTMLDivElement>(null)
   const input = React.useRef<HTMLInputElement>(null)
-  const old = React.useRef<HTMLSpanElement>(null)
   const mac = useMac()
   const timer = React.useRef(0)
   const asked = React.useRef<{ value: string; stop: AbortController }>(null)
@@ -71,13 +69,6 @@ function SearchField({
   const value = ownValue ?? inner
   const typed = value !== ""
   const searching = loading ?? waiting
-  // Emptied from outside, the words leave as they do with the button
-  const before = React.useRef({ value, typed: value })
-  React.useLayoutEffect(() => {
-    const last = before.current
-    if (!value && last.value && last.typed) leave(old.current, last.value)
-    before.current = { value, typed: value }
-  }, [value])
   // The number that was there last stays readable while it fades
   const [count, setCount] = React.useState(found)
   if (found !== undefined && count !== found) setCount(found)
@@ -107,7 +98,6 @@ function SearchField({
   }
 
   function change(next: string, now = false) {
-    before.current.typed = next
     setInner(next)
     onValueChange?.(next)
     window.clearTimeout(timer.current)
@@ -117,7 +107,6 @@ function SearchField({
   }
 
   function clear() {
-    leave(old.current, value)
     change("", true)
     input.current?.focus({ preventScroll: true })
   }
@@ -180,12 +169,7 @@ function SearchField({
                 search(value)
             }}
             // On touch the text is 16px, or iOS zooms the page in
-            className="absolute inset-0 size-full rounded-[inherit] bg-transparent ps-[calc(2.375rem+var(--mystic-half))] text-inherit caret-mystic-ink outline-none disabled:cursor-not-allowed pointer-coarse:text-base/5 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
-          />
-          <span
-            ref={old}
-            aria-hidden="true"
-            className={cn(words, "invisible")}
+            className="absolute inset-0 size-full rounded-[inherit] bg-transparent ps-[calc(2.375rem+var(--mystic-half))] text-inherit caret-mystic-ink outline-none disabled:cursor-not-allowed pointer-coarse:text-base/5 [font-kerning:none] [font-variant-ligatures:none] [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
           />
         </span>
         {/* Over the whole field: while it is empty there is no number and no cross */}
@@ -272,23 +256,5 @@ const spokenKeys = (keys: string, mac: boolean) =>
         : (spoken[key] ?? key.toUpperCase())
     )
     .join("+")
-
-/** The words that were typed go off to the side they are read to, instead of being gone at once. */
-function leave(place: HTMLElement | null, text: string) {
-  if (!place || prefersReducedMotion()) return
-  place.textContent = text
-  const way = getComputedStyle(place).direction === "rtl" ? -1 : 1
-  place.getAnimations().forEach((animation) => animation.cancel())
-  place.animate(
-    {
-      visibility: ["visible", "visible"],
-      opacity: [1, 0],
-      transform: ["none", `translateX(${way * 14}px)`],
-    },
-    { duration: 200, easing: "ease-out" }
-  ).onfinish = () => {
-    place.textContent = ""
-  }
-}
 
 export { SearchField, type SearchFieldProps }
