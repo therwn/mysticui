@@ -302,8 +302,15 @@ function createFlow(
   }
 
   // While nothing happens, only its size is kept in mind: a new answer in its place starts out from there
+  let width = room.offsetWidth
   const sizes = new ResizeObserver(() => {
-    if (!frame) height.at = room.offsetHeight
+    if (frame) return
+    height.at = room.offsetHeight
+    if (room.offsetWidth === width) return
+    width = room.offsetWidth
+    // The lines break elsewhere now. Left where it was, the stone would make the page wider than the window
+    const spot = goal && !goal.whole ? spotOf(content) : null
+    stone.style.translate = spot ? `${spot.x}px ${spot.y}px` : ""
   })
   sizes.observe(room)
 
