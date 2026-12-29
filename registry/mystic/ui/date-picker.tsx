@@ -547,7 +547,9 @@ function readable(
     }
   )
   const [from, to] = days.map((day) => day * 864e5)
-  return to === undefined ? style.format(from) : style.formatRange(from, to)
+  if (to === undefined) return style.format(from)
+  // The spaces around the dash are not the same ones on a server as in a browser
+  return style.formatRange(from, to).replace(/[\u2009\u202f]/g, " ")
 }
 
 /** A day that can be chosen, as people write it. The order of the numbers says more than letters could. */
