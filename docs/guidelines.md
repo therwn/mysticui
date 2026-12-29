@@ -58,7 +58,7 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 - **Spacing.** Only 4, 8, 12, 16, 20, 24, 32, 48, 72px. Steps between them in our components are no pattern to copy. The side of a control that holds an icon is 4px tighter than the side that holds text. Never keep room inside a button for words that it does not show yet: it stands empty at one side. Let the width follow the words on the spring instead.
 - **As far from the side as from above and below.** A round mark, an avatar, a swatch or a small button at the end of a row stands in its corner, so the three gaps around it are equal: a 24px mark in a 48px row has 12px above, below and at the side. That side does not take the padding of the text. A bare icon may be 4px off, because it brings air of its own. In a list the lowest row decides for all of them, and in a Table the columns do.
 - **Closer inside than outside.** What belongs together stands closer to each other than to what comes next, at least 4px, better half as far: 0 to 4px between a title and its line of text, 8px from a field to its message, 12px and more to the next field, 48px between sections.
-- **Cards are close.** `gap-(--mystic-gap-card)`, 16px, beside and below each other. Their ground tells them apart already, so the gap stays smaller than the 28px inside of them. What has no ground needs the larger gap.
+- **Cards are close.** `gap-(--mystic-gap-card)`, 12px, beside and below each other. Their ground tells them apart, so it is less than the 28px inside. The edge of a panel around them is never less. What has no ground needs more.
 - **The first screen is whole.** A dashboard or a status page shows what matters most without scrolling, and what comes after it begins below the window. No card is cut at the bottom when the page opens. A state, a greeting or a total at the top takes one row, never a hero. In a window too narrow for cards beside each other, the page scrolls as usual.
 - **One edge.** In a card everything starts on the same line: the title, the text, the rows and the text in the fields, 28px from the edge. A row of your own without a surface goes into `CardText` or takes `px-(--mystic-pad)`. The air above the first and below the last thing in a card is the same as at its sides. Cards beside each other have the same padding and the same height, with their buttons on one line.
 - **Middle.** What stands in a box stands in its middle. A grid stretches a short box to the height of the one beside it, and leaves its content at the top with a gap below. Give such a row `items-start`, or give the box `grid items-center`. A Card needs neither: beside a higher one it grows, its text stays below the title and its buttons at the bottom.
@@ -264,7 +264,7 @@ Sizes. The numbers here and in the guides are those of medium. They change with 
 | `--mystic-pad-row` | 6, 8, 10px | Above and below the text of a row |
 | `--mystic-gap` | 8, 12, 16px on deep, 4px more on layered | Between neighbouring controls |
 | `--mystic-gap-tools` | 8px on deep, 12px on layered | Between icon buttons that belong together |
-| `--mystic-gap-card` | 12, 16, 20px | Between cards |
+| `--mystic-gap-card` | 8, 12, 16px | Between cards and around them |
 | `--mystic-step`, `--mystic-half` | -4, 0, 4px and half of it | For a size of your own: `h-[calc(2.25rem+var(--mystic-step))]`. A height takes the step, a side or a corner the half |
 
 Corner variables, by the height of the control or the kind of surface, on medium:
@@ -345,6 +345,7 @@ To shake it on an error, call `shake(element)` from `@/lib/mystic-motion` on the
 - **Focus.** A 2px line in `--mystic-ring`, 2px away from the control. `mystic-field` and `mystic-plate` with `data-pressable` have it built in. Everything else needs `outline-0 outline-offset-2 outline-(--mystic-ring) focus-visible:outline-2`. Do not fade the color. It is a neutral gray in both themes, above 3:1 contrast.
 - **Scrolling.** What scrolls up and down inside a surface shows that it does. Put `<ScrollBar />` from `@/components/mystic/list` right after the part that scrolls, in the same `relative` box, and give that part `[scrollbar-width:none]`. It is only there when something is hidden. For a menu that stays on the page, pass `quiet`: then it comes with the pointer. Select, Combobox, Menu, Popover, Command, Drawer and Sidebar have it already. For a part of your own there is ScrollArea, which also dissolves the ends. If you build one yourself and nothing in it takes the focus, it needs `tabIndex={0}`, `role="region"`, a name and `overscroll-contain`.
 - **Not only under the pointer.** What shows itself with `group-hover` also does so with `group-focus-within`, and on touch it is always there: `pointer-coarse:opacity-100`.
+- **What folds comes back from the same place.** The button that folds a panel stays where it is and opens it again, only its label changes. Never put the only one into the panel, where it leaves with it. Where the panel lies over that button, it has a second one.
 - **Closed is out of reach.** What is hidden but stays on the page gets `inert`. With opacity alone, Tab still goes into it.
 
 ## Motion and icons

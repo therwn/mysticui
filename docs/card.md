@@ -50,7 +50,7 @@ import { Card, CardActions, CardText } from "@/components/mystic/card"
 - An image goes right inside too, with `className="w-full rounded-(--mystic-radius-button)"`: the corner of the card minus its padding.
 - With `render`, the card is raised and answers to hover, press and keyboard focus. It must not hold another link, a button or an `action` that can be pressed.
 - Cards beside each other are as high as the highest one: `<div className="grid gap-(--mystic-gap-card) sm:grid-cols-3">`. Nothing else is needed. The text stays below its title, and `CardActions` stand at the bottom, on one line. On a phone they go below each other.
-- Cards are `gap-(--mystic-gap-card)` apart, 16px on medium, side by side or one below the other. Two or more cards with `render` that follow each other are closer: `gap-(--mystic-gap)`.
+- Cards are `gap-(--mystic-gap-card)` apart, 12px on medium, side by side or one below the other. The ground around them has no less at its edge: `p-(--mystic-gap-card)`. Cards with `render` take `gap-(--mystic-gap)`, which on layered leaves room for their trays.
 - Do not put a card inside a card. Do not give it a shadow or a border.
 
 ## Examples

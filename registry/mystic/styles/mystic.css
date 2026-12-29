@@ -378,8 +378,9 @@
     --mystic-gap: calc(var(--mystic-space) + var(--mystic-step));
     /* Icon buttons that belong together, closer than the next control */
     --mystic-gap-tools: calc(var(--mystic-space) - 0.25rem);
-    /* Cards beside and below each other. Their ground tells them apart already, so they need less room than sections */
-    --mystic-gap-card: calc(1rem + var(--mystic-step));
+    /* Cards beside and below each other, and from them to the edge of the ground they lie on. Their own ground tells
+       them apart already, so they need less room than sections */
+    --mystic-gap-card: calc(0.75rem + var(--mystic-step));
   }
 
   [data-surface="layered"] {
