@@ -17,7 +17,7 @@ type ToastOptions = {
   description?: React.ReactNode
   /** One button. Pressing it closes the toast too. */
   action?: { label: React.ReactNode; onClick: () => void }
-  /** Milliseconds on screen: 7000, or until it is closed for errors. 0 always waits. */
+  /** Milliseconds on screen: 7000. With an action, and for errors, it stays until it is closed, as with 0. */
   duration?: number
   onClose?: () => void
 }
@@ -51,7 +51,8 @@ function show(
   }: ToastOptions = {},
   type?: ToastStatus
 ) {
-  const time = duration ?? (type === "error" ? 0 : 7000)
+  // A button that leaves by itself is gone before everybody has reached it
+  const time = duration ?? (type === "error" || action ? 0 : 7000)
   whenReady(() =>
     manager.add({
       id,

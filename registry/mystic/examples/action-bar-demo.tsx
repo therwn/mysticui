@@ -24,12 +24,16 @@ export default function ActionBarDemo({
 }) {
   const [rows, setRows] = React.useState(files)
   const [chosen, setChosen] = React.useState<string[]>([])
+  // One for this list, so an old Undo never brings back more than it says. It goes with the list
+  const undo = React.useId()
+  React.useEffect(() => () => toast.dismiss(undo), [undo])
 
   function remove() {
     const before = rows
     setRows(rows.filter((file) => !chosen.includes(file.value)))
     setChosen([])
     toast(chosen.length === 1 ? "File deleted" : "Files deleted", {
+      id: undo,
       action: { label: "Undo", onClick: () => setRows(before) },
     })
   }

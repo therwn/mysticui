@@ -42,7 +42,7 @@ function PullToRefresh({
   disabled = false,
   loadingLabel = "Getting what is new",
   doneLabel = "Up to date",
-  failedLabel = "That did not work",
+  failedLabel = "Could not get what is new",
   className,
   children,
   ref,

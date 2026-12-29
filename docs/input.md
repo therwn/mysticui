@@ -27,7 +27,7 @@ import { Input, type InputStatus } from "@/components/mystic/input"
 - `label`, `message` and the error wiring (`aria-invalid`, `aria-describedby`) are built in. Do not add your own `<label>`, error text or status icon.
 - There is no `error` prop. An error is `status="error"` with a `message`.
 - The message opens on the spring and pushes what is below it. Do not reserve space for it. While the pointer is down it waits, so a check on blur does not move the button that is being pressed.
-- `required` shows no mark. In a form where most fields are required, write "(optional)" into the label of the others.
+- `required` shows no mark. In a form where most fields are required, write "(optional)" into the label of the others, and "(required)" where most are not.
 - Check when the person leaves the field, not on every key. An empty required field is not an error yet at that point, only on submit. While they type, go back to `status="idle"` and the help text.
 - In a form, Enter submits, so check again in `onSubmit`. Only a field outside a form needs its own Enter handler.
 - A success message replaces the help text and stays until the value changes. Its color calms down by itself, the check icon stays.

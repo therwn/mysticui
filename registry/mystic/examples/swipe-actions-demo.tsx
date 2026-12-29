@@ -27,11 +27,15 @@ export default function SwipeActionsDemo({
   onStar?: (id: string) => void
 }) {
   const [rows, setRows] = React.useState(mails)
+  // One for this list, so an old Undo never brings back more than it says. It goes with the list
+  const undo = React.useId()
+  React.useEffect(() => () => toast.dismiss(undo), [undo])
 
   function remove(id: string) {
     const before = rows
     setRows(rows.filter((row) => row.id !== id))
     toast("Message deleted", {
+      id: undo,
       action: { label: "Undo", onClick: () => setRows(before) },
     })
   }

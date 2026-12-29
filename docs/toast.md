@@ -2,7 +2,7 @@
 
 Install: `npx shadcn@latest add @mystic/toast`
 
-Short notification with an optional action. It comes up as a small circle, opens to its text, and leaves by itself.
+Short notification with an optional action. It comes up as a small circle, opens to its text, and leaves by itself unless it has a button.
 
 ```tsx
 import { Toaster, toast } from "@/components/mystic/toast"
@@ -36,7 +36,7 @@ Every call except `promise` and `dismiss` returns an id.
 |---|---|---|---|
 | `description` | `ReactNode` | | A second, quieter line |
 | `action` | `{ label, onClick }` | | One button. Pressing it closes the toast, then runs `onClick` |
-| `duration` | `number` | `7000`, for errors `0` | Milliseconds. `0` waits until it is closed |
+| `duration` | `number` | `7000`, with an `action` and for errors `0` | Milliseconds. `0` waits until it is closed. Leave it out where there is an `action`: not everybody reaches a button in time |
 | `id` | `string` | | The id of a toast that is still there turns that one into this one, in place |
 | `onClose` | `() => void` | | Runs when it closes, for whatever reason |
 
@@ -45,9 +45,10 @@ Every call except `promise` and `dismiss` returns an id.
 ## Behavior
 
 - Three are visible at a time, the newest in front. With the pointer or the keyboard on them they stand above each other, and no time runs out. F6 moves the keyboard there and back.
-- It closes by itself, with the cross, with Escape while it has the focus, and when it is pulled down.
+- It closes by itself if it has no `action` and is not an error, and always with the cross, with Escape while it has the focus, and when it is pulled down.
 - Offer `Undo` instead of asking first, if the action can be undone. Ask with a Dialog if it cannot.
-- Keep the id of a toast with an action and `toast.dismiss(id)` it once the action makes no sense any more, for example an Undo for a row of a list that has been deleted.
+- A toast with an action waits, so take it away yourself with `toast.dismiss(id)` once the action makes no sense any more, for example when the list that it brings a row back to is left.
+- Give every Undo of one list the same `id`. The next one then takes the place of the last, and an old Undo does not bring back more than it says.
 - Do not use it for a mistake in a field. That belongs in the `message` of the field.
 - If the button that was pressed already says "Saved", there is no need for a toast as well.
 - The title says what is now true: "Invite sent". The description adds what is worth knowing. Without anything to add, leave it out.

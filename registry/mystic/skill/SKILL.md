@@ -27,8 +27,8 @@ Read the first two before the first screen of a task, and each of the others whe
 | [Tokens](rules/tokens.md) | Any class or CSS of your own: colors, sizes, corners, the `mystic-*` utilities |
 | [Building your own parts](rules/building.md) | Mystic does not have the component |
 | [Motion and icons](rules/motion.md) | Anything of your own that moves, opens or has an icon |
-| [Loading and results](rules/feedback.md) | Waiting, success, errors, empty lists, deleting |
-| [Forms and buttons](rules/forms.md) | A form, or more than one button beside each other |
+| [Loading and results](rules/feedback.md) | Waiting, success, errors and their words, empty lists, deleting |
+| [Forms and buttons](rules/forms.md) | A form, saving, or more than one button beside each other |
 | [Assistants](rules/assistants.md) | A chat, or anything an AI does on the page |
 
 ## Before you say it is done

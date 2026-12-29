@@ -55,9 +55,11 @@ These utilities draw the surfaces. They set color, edges and transitions. Size, 
 - `mystic-tip`: a few words about a button. Dark in both themes, 10px corner, `text-xs/5`.
 - `mystic-fade-sides`: for a row that scrolls sideways. Its content dissolves where the row goes on. Call `fadeSides(row)` from `@/components/mystic/list` when it scrolls and when its size changes, and put its surface on an element around it.
 
-Two rules for color:
+Four rules for color:
 
 - **An error never fills anything.** One soft red line around the field (deep) or its tray (layered), and the icon and the message in red. The ground, the label and what was typed keep their colors. Do not put a red background behind a field, a row or a form. Only an action that destroys something, `variant="danger"`, is tinted, and a small Badge.
 - **What is picked has no color of its own.** Chosen rows and days lie on `--mystic-picked`, a neutral tone of the theme. The mark, black in the light theme and white in the dark one, says that it is chosen. Do not use blue for a selection, for the focus or for a field that is typed in: those take the neutral tones of the theme, so nothing turns blue under a press. Text that is selected in a field is neutral too, which the fields do by themselves. The only blue is what is set to `tone="accent"`, such as a Badge that says New.
+- **Contrast.** Text has at least 4.5:1 to its ground, text from 24px on 3:1, and so does every mark or icon that says something by itself. The shades of a chart may be fainter, because its names and values stand beside them. The text colors of Mystic have it on `bg-mystic-canvas` and `bg-mystic-card`, so measure colors of your own, in both themes.
+- **Never by color alone.** What a color says also stands there as a word, a sign or a form: an error has its message, a line of a chart its name, a change its plus or minus.
 
 A card is not a plate. It is `bg-mystic-card` with a hairline, and the Card component draws it. Only a card that is pressed as a whole is a plate.

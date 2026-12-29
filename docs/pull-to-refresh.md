@@ -16,7 +16,7 @@ import { PullToRefresh } from "@/components/mystic/pull-to-refresh"
 | `onRefresh` | `() => Promise<unknown>` | required | Gets what is new. The promise ends when it is there, and fails when it did not work |
 | `mouse` | `boolean` | `false` | Pulls with a mouse too. Only for a preview |
 | `disabled` | `boolean` | `false` |  |
-| `loadingLabel`, `doneLabel`, `failedLabel` | `string` | `"Getting what is new"`, `"Up to date"`, `"That did not work"` | Heard by screen readers |
+| `loadingLabel`, `doneLabel`, `failedLabel` | `string` | `"Getting what is new"`, `"Up to date"`, `"Could not get what is new"` | Heard by screen readers |
 
 ## Behavior
 

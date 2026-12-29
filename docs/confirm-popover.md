@@ -18,7 +18,7 @@ import { ConfirmPopover } from "@/components/mystic/confirm-popover"
 | `confirm` | `ReactNode` | required | The verb of the question: "Delete". Never "Yes" or "OK" |
 | `onConfirm` | `() => void \| string \| Promise<void \| string>` | required | Return the promise and the button waits for it. Return a sentence when it did not work, and it stands above the buttons |
 | `cancel` | `ReactNode` | `"Cancel"` |  |
-| `errorText` | `ReactNode` | `"That did not work. Try again."` | Shown when the promise was rejected |
+| `errorText` | `ReactNode` | `"That did not work. Try again."` | Shown when the promise was rejected. Say what was not done: "The file was not deleted. Try again." |
 | `tone` | `"danger" \| "primary"` | `"danger"` | `"primary"` for something that is not bad, but final, such as publishing |
 | `side`, `align` |  | `"bottom"`, `"end"` | Like Popover |
 | `className` | `string` |  | Applies to the popover, for example its width |

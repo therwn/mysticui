@@ -46,6 +46,7 @@ import {
 - For one dialog that every row of a list can open, keep the row and `open` in two states: `setRow(row); setOpen(true)`. Do not empty the row when it closes, or the title and the fields change while the dialog is still leaving. Give the form inside `key={row.id}`, so it starts fresh for another row.
 - To close it after a request, control `open` and set it to `false`. The motion is the same.
 - Focus goes to the first field or button, and back to where it was. In a dialog that deletes something, put the harmless button first, so Enter does no harm.
+- Where a lot is lost for good, put an Input into the form that asks for the name of what is deleted. Compare it on submit, and say at the field if it is another one. The button stays active.
 - After a success, close the dialog. If the result is not visible on the page, say it with a toast.
 - After an error, keep it open and pass `error`. The person has not lost anything.
 - With a form, put the `<form>` inside `DialogContent`, around both `DialogBody` and `DialogActions`. The save button is `type="submit"`.
