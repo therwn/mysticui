@@ -42,4 +42,5 @@ Open the page and look at it. Reading the code does not show these:
 5. **A phone, 390px wide.** Everything that is pressed takes a press on 44px, and what opens fits on the screen.
 6. **The keyboard.** Tab reaches everything, the focus is visible and neutral, Esc closes, and the focus goes back to where it came from.
 7. **Reduced motion.** Everything still works, and nothing moves.
-8. **The rules that are broken most:** no shadow thrown, no glow, no blue on what is picked or in focus, no red fill on an error, no gray hover on a light plate, one primary button.
+8. **Round in round.** Where two round shapes lie close in each other, the outer corner is the inner one plus the space between them. Never the same corner twice.
+9. **The rules that are broken most:** no shadow thrown, no glow, no blue on what is picked or in focus, no red fill on an error, no gray hover on a light plate, one primary button.

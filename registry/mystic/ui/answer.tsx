@@ -637,7 +637,7 @@ function CodeBlock({
       data-code=""
       className="mystic-well mt-4 rounded-(--mystic-radius-control) text-left first:mt-0 [&+*]:mt-4"
     >
-      <div className="flex h-(--mystic-height-button) items-center justify-between ps-(--mystic-pad) pe-1">
+      <div className="flex h-(--mystic-height-control) items-center justify-between ps-(--mystic-pad) pe-2">
         <span className="text-xs/4 text-mystic-mute">
           {block.language || "text"}
         </span>

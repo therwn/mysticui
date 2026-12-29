@@ -345,7 +345,7 @@ function Head({
   onAll: () => void
 }) {
   return (
-    <div className="flex min-h-(--mystic-height-button) items-center justify-between gap-2 ps-(--mystic-pad) pe-1 pt-1 pointer-coarse:py-2">
+    <div className="flex min-h-(--mystic-height-button) items-center justify-between gap-2 ps-(--mystic-pad) pe-2 pt-2 pointer-coarse:pb-2">
       <span className="flex min-w-0 items-baseline gap-2 text-sm/5">
         <span className="truncate font-medium">{title}</span>
         <span className="text-[0.8125rem]/5 text-mystic-mute">

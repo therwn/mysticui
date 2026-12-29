@@ -896,7 +896,7 @@ function Ground({
           "mystic-spectrum absolute inset-x-0",
           flat
             ? "h-3 rounded-sm"
-            : "inset-y-0 rounded-(--mystic-radius-button)",
+            : "inset-y-0 rounded-(--mystic-radius-small)",
           clear && "mystic-squares"
         )}
       >
