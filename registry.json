@@ -503,6 +503,11 @@
           "target": "~/.claude/skills/mystic-ui/rules/shadcn.md"
         },
         {
+          "path": "registry/mystic/skill/rules/sites.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/rules/sites.md"
+        },
+        {
           "path": "registry/mystic/skill/rules/surfaces.md",
           "type": "registry:file",
           "target": "~/.claude/skills/mystic-ui/rules/surfaces.md"
