@@ -23,6 +23,7 @@ Read the first two before the first screen of a task, and each of the others whe
 | [Choosing a component](rules/choosing.md) | Always: which control, what opens, lists, navigation |
 | [Spacing and sizes](rules/layout.md) | Always: the page, cards, corners, gaps, text sizes |
 | [Where it differs from shadcn/ui](rules/shadcn.md) | Before you use a component you know from shadcn/ui, and to see in one line what each one takes |
+| [Real content](rules/content.md) | Names, texts, numbers, sample data |
 | [Theme and surface](rules/surfaces.md) | Setting up the root layout, dark theme, density, a ground or an edge of your own, right to left |
 | [Tokens](rules/tokens.md) | Any class or CSS of your own: colors, sizes, corners, the `mystic-*` utilities |
 | [Building your own parts](rules/building.md) | Mystic does not have the component |
@@ -43,4 +44,9 @@ Open the page and look at it. Reading the code does not show these:
 6. **The keyboard.** Tab reaches everything, the focus is visible and neutral, Esc closes, and the focus goes back to where it came from.
 7. **Reduced motion.** Everything still works, and nothing moves.
 8. **Round in round.** Where two round shapes lie close in each other, the outer corner is the inner one plus the space between them. Never the same corner twice.
-9. **The rules that are broken most:** no shadow thrown, no glow, no blue on what is picked or in focus, no red fill on an error, no gray hover on a light plate, one primary button.
+9. **Unkind content.** Long names, a missing value, none and one of something.
+10. **The rules that are broken most:** no shadow thrown, no glow, no blue on what is picked or in focus, no red fill on an error, no gray hover on a light plate, one primary button.
+
+Then send each file you wrote to `check_code` on the mystic-ui MCP server, if it is connected. Say what you did not look at instead of leaving it out. Without a browser that is all of the above.
+
+When you review a page instead of building one: each finding says where, what is there now, what instead and why. The worst comes first, and one cause is one finding. What the project has chosen on purpose is none, and "nothing to fix" is a good answer.

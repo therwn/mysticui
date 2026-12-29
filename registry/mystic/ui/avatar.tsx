@@ -143,11 +143,17 @@ function besideNext(size: AvatarSize) {
   return `path(evenodd, "M-99 -99H999V999H-99Z M${box - over - 2 + r} -2h${side}${arc(r, r)}v${side}${arc(-r, r)}h${-side}${arc(-r, -r)}v${-side}${arc(r, -r)}Z")`
 }
 
-/** The first letters of the first and the last name. */
+/** The first letters of the first and the last name, without what stands before them, as in "Harbor (EU)". */
 function initials(name: string) {
-  const words = name.trim().split(/\s+/).filter(Boolean)
-  const letters = words.length > 1 ? [words[0], words[words.length - 1]] : words
-  return letters.map((word) => [...word][0]).join("")
+  const words = name.trim().split(/\s+/)
+  // Montgomery is the last name of Christopher Montgomery III
+  if (words.length > 2 && /^(?:jr|sr|ii|iii|iv)\.?$/i.test(words.at(-1)!))
+    words.pop()
+  const letters = words
+    .map((word) => /[\p{L}\p{N}]/u.exec(word)?.[0])
+    .filter((letter) => letter !== undefined)
+  const both = letters.length > 1 ? [letters[0], letters.at(-1)] : letters
+  return both.join("").toUpperCase()
 }
 
 export {

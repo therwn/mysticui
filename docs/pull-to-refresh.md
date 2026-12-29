@@ -22,7 +22,7 @@ import { PullToRefresh } from "@/components/mystic/pull-to-refresh"
 
 - Nobody can see that this is possible, and it does not exist with a mouse or a keyboard. So there is always a button that does the same, in the head of the list.
 - It begins only at the top of the page, or of the box in which it lies. Everywhere else the finger scrolls.
-- The page gives way less and less. When the ring is full, letting go is enough, and before that it goes back.
+- The page gives way less and less. When the ring is full, letting go is enough, and before that it goes back. A second finger takes it back too.
 - Browsers on phones have their own pull to refresh, which loads the page anew. Put `overscroll-behavior-y: contain` on `<html>` where this one is used.
 - It is for lists that change while people look away. What changes while they look comes by itself.
 

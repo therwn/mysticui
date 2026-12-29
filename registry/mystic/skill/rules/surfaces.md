@@ -5,7 +5,10 @@
   - `deep`: plates raised or carved with faint hairlines and inner shadows.
   - `layered`: the same plates, each resting in a thin tray. State color goes to the tray.
 - Density: put `data-density="compact"`, `"medium"` or `"spacious"` on `<html>`, or on any element to scope it. Without it, it is medium. Compact makes every control 4px lower, spacious 4px higher, and corners, padding and gaps follow. Text, icons and marks such as a checkbox keep their size. Compact is for tools with a lot on one screen, spacious for a few calm steps such as a sign-up. Set it once per app or area: it is not a size for a single control. For one small button there is `size="sm"`.
-- The root layout sets the surface, `min-h-dvh`, `bg-mystic-canvas` and `text-mystic-ink` once, and renders one `<Toaster />` if the project uses toasts. Pages do not repeat them.
+- The root layout sets the surface, `min-h-dvh`, `bg-mystic-canvas` and `text-mystic-ink` once, and renders one `<Toaster />` if the project uses toasts. Pages do not repeat them. Three more things belong there:
+  - `viewportFit: "cover"` in its `viewport` export. Without it, what stands at the bottom of a phone does not know of the line there.
+  - A link "Skip to content" as the first thing on the page, `sr-only` until it has the focus, if a Header or a Sidebar comes before the content. It leads to the one `<main id="content" tabIndex={-1}>`.
+  - `scroll-pt-*` and `scroll-pb-*` on `<html>`, as high as what stays at the top and at the bottom of the window, or that lies over what has the focus.
 - Icons: they move when what they are in is pointed at. `data-icons="static"` on `<html>`, or on any element, keeps them still, and `data-icons="animate"` turns them on again inside it.
 - Never branch on the surface, the density or the theme inside a component. Read the tokens. They already change.
 - Your own rows and boxes follow the density too: a row is `min-h-(--mystic-height-control)` or has `py-[calc(0.25rem+var(--mystic-half))]`, never `h-12` or `py-1`.

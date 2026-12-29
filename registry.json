@@ -473,6 +473,11 @@
           "target": "~/.claude/skills/mystic-ui/rules/choosing.md"
         },
         {
+          "path": "registry/mystic/skill/rules/content.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/rules/content.md"
+        },
+        {
           "path": "registry/mystic/skill/rules/feedback.md",
           "type": "registry:file",
           "target": "~/.claude/skills/mystic-ui/rules/feedback.md"

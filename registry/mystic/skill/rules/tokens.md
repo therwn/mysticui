@@ -8,7 +8,7 @@
 | Side panels of it | `bg-mystic-side` | `--mystic-side` |
 | Text | `text-mystic-ink` | `--mystic-ink` |
 | Secondary text | `text-mystic-mute` | `--mystic-mute` |
-| Hairline around a card | `shadow-[inset_0_0_0_1px_var(--mystic-edge)]` | `--mystic-edge` |
+| Hairline around a card. Windows takes it away in high contrast, so a line of its own comes then | `shadow-[inset_0_0_0_1px_var(--mystic-edge)] forced-colors:outline-1 forced-colors:-outline-offset-1` | `--mystic-edge` |
 | Success and error | `text-mystic-success`, `text-mystic-error` | `--mystic-success`, `--mystic-error` |
 | Warning, only for a state such as "Pending" | `text-mystic-warning` | `--mystic-warning` |
 | Ground behind what has been picked, such as the chosen rows of a list | `bg-(--mystic-picked)` | `--mystic-picked` |

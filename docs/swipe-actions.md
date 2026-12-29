@@ -25,6 +25,7 @@ import { SwipeActions } from "@/components/mystic/swipe-actions"
 
 - Nobody sees that a row can be pulled. So it is never the only way: put the same actions into a Menu at the end of the row, or on the page behind it.
 - One to three actions on a side. `full` with an action that deletes only if it can be undone, with Undo in a toast.
+- With `full`, whoever flicks the row back before letting go has not chosen anything.
 - It works with a finger and with a mouse. Up and down still scrolls the page.
 - One row is open at a time. A press anywhere else closes it, and a press on the open row closes it instead of opening what is in it.
 - With the keyboard, Tab goes to the actions after the row, and it opens by itself while one of them has the focus. Escape closes it.

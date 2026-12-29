@@ -114,8 +114,8 @@ function PullToRefresh({
       paint(140 * (1 - Math.exp(-pulled / 170)))
       return true
     }
-    const up = () => {
-      const enough = pulling && depth >= FAR
+    const up = (counts: boolean) => {
+      const enough = counts && pulling && depth >= FAR
       const was = pulling
       start = null
       pulling = false
@@ -147,12 +147,16 @@ function PullToRefresh({
       )
     }
 
+    const letGo = () => up(true)
+    /** A second finger, or the phone took the touch away. Nobody has let go then. */
+    const takeBack = () => up(false)
+
     const stop = new AbortController()
     const { signal } = stop
     element.addEventListener(
       "touchstart",
       (event) => {
-        if (event.touches.length > 1) return up()
+        if (event.touches.length > 1) return takeBack()
         const { clientX, clientY } = event.touches[0]
         down(clientX, clientY, event.target)
       },
@@ -167,8 +171,8 @@ function PullToRefresh({
       },
       { passive: false, signal }
     )
-    element.addEventListener("touchend", up, { signal })
-    element.addEventListener("touchcancel", up, { signal })
+    element.addEventListener("touchend", letGo, { signal })
+    element.addEventListener("touchcancel", takeBack, { signal })
     if (mouse) {
       element.addEventListener(
         "pointerdown",
@@ -185,7 +189,7 @@ function PullToRefresh({
         },
         { signal }
       )
-      window.addEventListener("pointerup", up, { signal })
+      window.addEventListener("pointerup", letGo, { signal })
     }
     paint(0)
     return () => {

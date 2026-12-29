@@ -183,13 +183,13 @@ function SwipeActions({
       const side: Side = now < 0 ? "start" : "end"
       const list = side === "end" ? end : start
       if (event.type === "pointercancel" || !list.length) return settle(open)
-      if (element.hasAttribute("data-full")) {
-        const edge = side === "end" ? list[list.length - 1] : list[0]
-        return run(edge)
-      }
       // A flick decides by itself, whatever way has been made
       const idle = event.timeStamp - last.time > 80
       const speed = (idle ? 0 : last.speed) * (rtl ? 1 : -1) * Math.sign(now)
+      if (element.hasAttribute("data-full") && speed > -0.35) {
+        const edge = side === "end" ? list[list.length - 1] : list[0]
+        return run(edge)
+      }
       const opens =
         speed > 0.35 || (speed > -0.35 && Math.abs(now) > widthOf(side) * OPENS)
       settle(opens ? side : null)

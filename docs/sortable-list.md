@@ -29,6 +29,7 @@ import { SortableList } from "@/components/mystic/sortable-list"
 - There is no library for dragging behind it. Do not add `dnd-kit` or `framer-motion` for a list like this.
 - Every row is a plate of its own. Put the list on the page or into a Card, without another border around the rows.
 - With a mouse the whole row can be dragged, except for buttons, links and fields in it. On touch only the handle does, because the row scrolls the page.
+- Without dragging: one press on the handle lifts the row, a press on another row puts it in that place. A press on itself, or beside the list, takes it back. While a row is lifted this way, a press does not reach the buttons in the rows.
 - With the keyboard: Space or Enter on the handle lifts the row, the arrow keys move it, Space or Enter puts it down, Escape takes it back.
 - Rows can have different heights. At the edge of the window, or of what scrolls around the list, it goes on by itself.
 - Added and removed rows find their place by themselves too: only change `items`.

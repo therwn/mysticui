@@ -29,7 +29,7 @@ type SortableListProps<Item extends { id: string }> = Omit<
 const english = {
   handle: (name: string) => `Move ${name}`,
   lifted: (name: string, place: number, count: number) =>
-    `${name} lifted, ${place} of ${count}. Arrow keys move it, Enter puts it down, Escape takes it back.`,
+    `${name} lifted, ${place} of ${count}. Arrow keys move it, Enter puts it down, Escape takes it back. Or press the row whose place it takes.`,
   moved: (place: number, count: number) => `${place} of ${count}`,
   dropped: (name: string, place: number, count: number) =>
     `${name} put down, ${place} of ${count}`,
@@ -48,6 +48,8 @@ type Lift = {
   to: number
   /** Between the top of the row and the pointer. Without one, the keyboard moves it. */
   grab: number | null
+  /** Lifted with one press. The next press, on another row, says where it goes. */
+  pressed?: boolean
 }
 
 /** Rows that people put in order. One is lifted, and the others make room while it is on its way. */
@@ -68,6 +70,8 @@ function SortableList<Item extends { id: string }>({
   React.useImperativeHandle(ref, () => list.current!)
   const lift = React.useRef<Lift>(null)
   const pointer = React.useRef(0)
+  /** The press at the end of a drag is not one of its own. */
+  const dragged = React.useRef(false)
   const frame = React.useRef(0)
   const tops = React.useRef(new Map<string, number>())
   /** The handle that has the keyboard. It loses it where the browser puts its row somewhere else. */
@@ -252,8 +256,42 @@ function SortableList<Item extends { id: string }>({
     if (from !== to) onItemsChange(moveItem(items, from, to))
   }
 
+  // A press beside the list leaves everything as it was
+  React.useEffect(() => {
+    if (!held) return
+    const press = (event: PointerEvent) => {
+      if (lift.current?.pressed && !list.current?.contains(event.target as Node))
+        put(false)
+    }
+    document.addEventListener("pointerdown", press)
+    return () => document.removeEventListener("pointerdown", press)
+  })
+
+  /** Not everybody can drag. One press on the handle lifts the row, a press on another row puts it there. */
+  function onPress(event: React.MouseEvent<HTMLElement>, id: string) {
+    // The keyboard and screen readers press without a pointer
+    if (!event.detail || disabled) return
+    const hold = lift.current
+    if (hold?.pressed) {
+      // What lies in the row is not meant now
+      event.preventDefault()
+      event.stopPropagation()
+      const to = hold.rows.findIndex((row) => row.dataset.id === id)
+      if (to >= 0) aim(to)
+      return put(to !== hold.from)
+    }
+    const handle = (event.target as Element).closest(
+      "[data-slot=sortable-handle]"
+    )
+    if (!handle || hold || dragged.current) return
+    pick(id, null)
+    if (lift.current) (lift.current as NonNullable<Lift>).pressed = true
+  }
+
   function onPointerDown(event: React.PointerEvent<HTMLElement>, id: string) {
-    if (event.button || lift.current || disabled) return
+    dragged.current = false
+    if (event.button || disabled || (lift.current && !lift.current.pressed))
+      return
     const target = event.target as Element
     const byHandle = target.closest("[data-slot=sortable-handle]")
     // On touch the row itself scrolls the page
@@ -273,8 +311,10 @@ function SortableList<Item extends { id: string }>({
       pointer.current = event.clientY
       if (!lifted) {
         if (Math.abs(event.clientY - start) < 4) return
-        lifted = true
+        lifted = dragged.current = true
         row.setPointerCapture(pointerId)
+        // Lifted with a press and then dragged after all
+        if (lift.current) put(false)
         pick(id, start)
         const scroller = scrollerOf(row)
         const tick = () => {
@@ -356,6 +396,7 @@ function SortableList<Item extends { id: string }>({
             data-id={item.id}
             data-held={held?.id === item.id ? "" : undefined}
             onPointerDown={(event) => onPointerDown(event, item.id)}
+            onClickCapture={(event) => onPress(event, item.id)}
             className={cn(
               "group/row relative",
               // While one is held, the others are moved by hand and arrive on the spring
@@ -386,11 +427,19 @@ function SortableList<Item extends { id: string }>({
                 // A screen reader presses without a key
                 onClick={(event) => {
                   if (event.detail) return
-                  if (lift.current) put(true)
-                  else pick(item.id, null)
+                  const hold = lift.current
+                  if (!hold) {
+                    pick(item.id, null)
+                    if (lift.current)
+                      (lift.current as NonNullable<Lift>).pressed = true
+                    return
+                  }
+                  if (hold.id !== item.id) aim(index)
+                  put(true)
                 }}
                 onBlur={() => {
-                  if (lift.current?.grab === null) put(false)
+                  if (lift.current?.grab === null && !lift.current.pressed)
+                    put(false)
                 }}
                 className="relative ms-1 grid h-(--mystic-height-button) w-(--mystic-height-small) shrink-0 cursor-[inherit] touch-none place-items-center rounded-(--mystic-radius-small) text-mystic-mute outline-0 outline-offset-[-2px] outline-(--mystic-ring) transition-colors duration-200 [-webkit-tap-highlight-color:transparent] group-hover/row:text-mystic-ink group-data-held/row:text-mystic-ink focus-visible:outline-2 disabled:opacity-38 disabled:group-hover/row:text-mystic-mute pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1.5 pointer-coarse:after:-inset-y-1"
               >
