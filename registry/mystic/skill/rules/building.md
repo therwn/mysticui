@@ -11,7 +11,7 @@ A card with a form, on both surfaces and in both themes:
 </Card>
 ```
 
-Mystic does not have everything. Then build it from the tokens, see [Tokens](tokens.md). Here a field with the fixed end of an address, that lines up with Input:
+What Mystic does not have is built from the [tokens](tokens.md). Here a field with the fixed end of an address, that lines up with Input:
 
 ```tsx
 <div>

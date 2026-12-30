@@ -13,8 +13,8 @@ const buttonVariants = cva(
         md: "h-(--mystic-height-button) rounded-(--mystic-radius-button) px-(--mystic-pad) text-sm/5 data-icon:ps-(--mystic-pad-small) data-collapsed:w-(--mystic-height-button) pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:data-collapsed:after:inset-x-[calc(var(--mystic-half)-.125rem)] pointer-coarse:after:inset-y-[calc(var(--mystic-half)-.125rem)]",
       },
       fullWidth: {
-        // Shrinks evenly, so two of them can share a row. A label that does not fit is cut
-        true: "flex w-full min-w-0 shrink overflow-clip",
+        // Shrinks evenly, so two of them can share a row. A label that does not fit is cut, but not the room for a finger
+        true: "flex w-full min-w-0 shrink overflow-clip pointer-coarse:overflow-y-visible",
         false: "",
       },
     },

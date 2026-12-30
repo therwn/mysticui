@@ -6,14 +6,14 @@
 | ToggleGroup | A segmented control. Takes `options`, without `ToggleGroupItem`, and `multiple` instead of `type` |
 | ThemeSwitch | Works without `next-themes` and a provider. Its script goes into the head of the root layout |
 | SplitButton | ButtonGroup and DropdownMenu in one. `menu` takes the rows alone |
-| ButtonGroup | Goes around Buttons and takes a `label`. For actions only: where one stays pressed it is a ToggleGroup, and with a menu a SplitButton |
+| ButtonGroup | Goes around Buttons and takes a `label`. For actions only: where one stays pressed it is a ToggleGroup |
 | Toolbar | Takes `tools` as groups of data, and folds what has no room. |
 | CopyButton | Takes the `text` and does the rest |
 | LikeButton | `count` is without the own like. Takes a like back when the promise of `onLikedChange` fails |
 | FloatingButton | Fixed in the corner by itself. `actions` as data |
 | Checkbox, Switch | `label` is built in |
 | RadioGroup | Takes `label` and `options`, without `RadioGroupItem` |
-| ChoiceCards | What shadcn builds from RadioGroup and Card. `options` with `icon`, `description` and `note` |
+| ChoiceCards | `options` with `icon`, `description` and `note` |
 | TransferList | `options` and `value` as data. One press moves a row, without selecting first |
 | Select | Takes `options`, without `SelectTrigger` or `SelectItem` |
 | Combobox | The same `options` as Select, without `ComboboxInput` or `ComboboxItem`. `multiple` makes it a multi-select |
@@ -34,11 +34,11 @@
 | InlineEdit | Always a field, with `onSave`. No `editing` state, no Save and no Cancel |
 | NumberField | Takes and gives a `number`. Its `format` writes units and currencies |
 | Slider, Progress | `label` and value are built in. A Slider that goes to both sides of 0 gets `origin={0}` |
-| Meter | How full something is, with `parts` for what it is made of. Progress is for work that ends |
+| Meter | `parts` for what it is made of. Progress is for work that ends |
 | Calendar, DatePicker | Speak in text such as `"2026-12-24"`, never in `Date`. `range`, not `mode` |
 | WeekdayPicker | Takes and gives `"mon"` to `"sun"`, never a number. Names and first day follow the language |
 | TimePicker | Speaks in text on 24 hours such as `"14:30"`, never in `Date`, and shows it as the language does |
-| DurationField | A number of minutes. TimePicker is for a time of day |
+| DurationField | A number of minutes |
 | FileUpload | Takes `files` with their progress |
 | Dialog | `title` and `description` are props of `DialogContent`, without `DialogHeader` or `DialogTitle` |
 | Drawer | The parts of Dialog and a `side`, without `Sheet`, `SheetContent` or `DrawerHeader` |
@@ -66,7 +66,7 @@
 | DetailsList | Takes `items` with `label` and `value`. A missing value says "Not set" by itself |
 | FileCard | Takes `name` and `size` in bytes and writes the kind and "2.4 MB" itself |
 | ActionBar | Takes a `count` and `onClear`. Always rendered, it comes and goes by itself |
-| SwipeActions | Goes around a row and takes `end` and `start` as data. Never the only way to an action |
+| SwipeActions | Goes around a row and takes `end` and `start` as data |
 | SortableList | Takes `items` and a function for a row, without `dnd-kit` |
 | VirtualList | Takes `items` and a function that draws one row. Needs a height, and rows without margins |
 | InfiniteList | `onMore` returns a promise, and a failed one becomes a line with a button. Rows are your own `<li>`s |
@@ -87,17 +87,17 @@
 | TableOfContents | Takes `items`, or reads the headings itself. What scrolls beside it gets no ScrollBar |
 | Stepper | Takes `steps` as data and a `StepperContent` for each. You hold its `value` |
 | Skeleton | Goes into a `SkeletonGroup` together with what it stands for |
-| Spinner | Only where nothing else fits: a button has `status`, content a Skeleton. `size` is `"sm"`, `"md"` or `"lg"` |
+| Spinner | Only where no `status` and no Skeleton fits. `size` is `"sm"`, `"md"` or `"lg"` |
 | LoadingBar | Once in the root layout, with `page={usePathname()}`. No `nprogress` |
 | OfflineNotice | Once in the root layout. Listens to the browser itself |
-| PullToRefresh | `onRefresh` returns a promise. Works on touch only, so there is a button for the same thing as well |
+| PullToRefresh | `onRefresh` returns a promise. Works on touch only |
 | EmptyState | Takes `title`, `description` and `icon`. Its buttons are its children |
 | CodeBlock | Takes `code` and `language`, or `files`. Colors them itself, without Shiki |
 | Highlight | Takes the text as children and `words` as typed. Finds words without their accents |
 | JsonView | Takes the data as `value`, not a text of it. `depth` levels are open at first |
 | LogView | Takes `lines` as texts or as `{ text, level, time }`. Follows the end by itself |
 | QRCode | Takes `value` and draws an accessible picture. No dark version of it |
-| Prompt | The whole field of an assistant, with files, send and stop. More to add goes behind its plus with `add`, a microphone comes with `dictate`, the folder and the branch go `below` |
+| Prompt | Has files, send and stop. More goes behind its plus with `add`, a microphone is `dictate`, folder and branch go `below` |
 | Answer | Takes the whole `text` so far as Markdown: no `react-markdown`, no typewriter effect |
 | Thinking | Takes `steps` or `text` and folds by itself |
 | Conversation | Goes around the turns and scrolls by itself: no `scrollIntoView`. Its Prompt goes into `footer` |
@@ -132,6 +132,6 @@
 | Filters | Holds plain data. Filter the rows with `passes`, or send `writeFilters` to the server |
 | Notifications, ActivityLog, WebStatus | Without a ground of their own: into a Card. Hold the data yourself |
 | ImageCompare | Two versions of one picture. Different ones stand side by side |
-| AI chat, Agent workspace, Voice call, Image studio | Whole screens from data. What belongs to a chat goes into `panels` of AI chat, not into a second column of your own. Use one before you put a chat together from its parts. `h-dvh` by themselves, or `h-full` inside something |
+| AI chat, Agent workspace, Voice call, Image studio | Whole screens from data, `h-dvh` or `h-full` inside something. Use one before you build a chat from its parts. What belongs to it goes into `panels` |
 | Dashboard, Analytics, Status page | Whole screens from data as well. A panel of the Dashboard is a Card already |
 | Icons | From `@/components/mystic/icons`, such as `BellIcon`, not from `lucide-react` |

@@ -62,4 +62,4 @@ Four rules for color:
 - **Contrast.** Text has at least 4.5:1 to its ground, text from 24px on 3:1, and so does every mark or icon that says something by itself. The shades of a chart may be fainter, because its names and values stand beside them. The text colors of Mystic have it on `bg-mystic-canvas` and `bg-mystic-card`, so measure colors of your own, in both themes.
 - **Never by color alone.** What a color says also stands there as a word, a sign or a form: an error has its message, a line of a chart its name, a change its plus or minus.
 
-A card is not a plate. It is `bg-mystic-card` with a hairline, and the Card component draws it. Only a card that is pressed as a whole is a plate.
+A card is not a plate, unless it is pressed as a whole.

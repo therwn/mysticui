@@ -2,13 +2,23 @@
  * Measures how a site stands in the window: whether the first screen is at eye level, how much room lies below the
  * navigation, between the sections and at the sides, and whether the navigation stays at hand with the main action in it.
  * It also finds what looks the same on every site: the bar of the browser, and links that only get a line under the
- * pointer. The rules are in ../rules/first-screen.md and ../rules/sites.md.
+ * pointer. On touch it finds what is too small for a finger. The rules are in ../rules/first-screen.md and
+ * ../rules/sites.md.
  *
- * Run all of it in the browser on every finished page of the site, in the console or with the tool that runs code on a
- * page, at 1440x900, 1920x1080, 2560x1300, 1280x720 and 390x844, at the top of the page. It changes nothing and sends
- * nothing. The answer is a text: what is wrong, by how much, and what it should be. "Look" is something it cannot decide.
+ * It runs in the page, on every finished page of the site. No shell is needed and nothing is copied into the project:
+ * paste all of it into the console or into the tool that runs code on a page, or let that tool load it:
+ *
+ *   await new Promise((done, fail) => document.head.append(Object.assign(document.createElement("script"),
+ *     { src: "https://mysticui.com/docs/measure-page.js", onload: done, onerror: fail })))
+ *
+ * Then `measurePage()` answers at the top of the page, at 1440x900, 1920x1080, 2560x1300, 1280x720 and 390x844, the last
+ * one with touch. It stays there while the size of the window changes. `await measurePage.pauses(20)` waits 20 seconds
+ * and tells how long the picture stood still. Call it right after the page has opened, in a new profile of the browser.
+ *
+ * It changes nothing and sends nothing. The answer is a text: what is wrong, by how much, and what it should be. "Look"
+ * is something it cannot decide.
  */
-;(() => {
+globalThis.measurePage = () => {
   const wide = innerWidth >= 1024
   const wrong = []
   const look = []
@@ -297,6 +307,58 @@
   if (wide && underlined.length > 2)
     wrong.push(`${underlined.length} links only get a line below them under the pointer, such as "${underlined[0].textContent.trim().slice(0, 24)}". Let the word change its strength or color instead, or give it a faint ground.`)
 
+  // What a finger presses. A press may reach further than the thing looks, so it counts where it still arrives
+  const touch = matchMedia("(pointer: coarse)").matches
+  if (touch) {
+    const [left, top] = [scrollX, scrollY]
+    const tight = []
+    let pressed = 0
+    const controls = "a[href], button, select, textarea, input:not([type=hidden]), [role=button]"
+    for (const one of document.querySelectorAll(controls)) {
+      if (!seen(one) || one.type === "range") continue
+      // A link inside a sentence is as high as its line
+      const around = one.parentElement.textContent.trim().length - one.textContent.trim().length
+      if (one.matches("a") && getComputedStyle(one).display === "inline" && around > 3) continue
+      scrollTo({ top: box(one).top - innerHeight / 2, behavior: "instant" })
+      const at = one.getBoundingClientRect()
+      const [x, y] = [at.left + at.width / 2, at.top + at.height / 2]
+      const arrives = (dx, dy) => {
+        const hit = document.elementFromPoint(x + dx, y + dy)
+        return hit && (one.contains(hit) || [...(one.labels ?? [])].some((label) => label.contains(hit)))
+      }
+      if (!arrives(0, 0)) continue
+      pressed++
+      const reach = (dx, dy) => {
+        let far = 0
+        while (far < 44 && arrives(dx * (far + 1), dy * (far + 1))) far++
+        // Where the next thing to press begins, it may end
+        if (document.elementFromPoint(x + dx * (far + 1), y + dy * (far + 1))?.closest(controls)) beside = true
+        return far
+      }
+      let beside = false
+      const across = reach(1, 0) + reach(-1, 0) + 1
+      const narrow = across < 40 && !(beside && across > 23)
+      beside = false
+      const down = reach(0, 1) + reach(0, -1) + 1
+      const low = down < 43 && !(beside && down > 23)
+      if (narrow || low) tight.push(`"${(one.textContent.trim() || one.ariaLabel || one.name || one.tagName).slice(0, 24)}" ${Math.max(across, across < 40 ? 0 : Math.round(at.width))}x${down}px`)
+    }
+    scrollTo({ left, top, behavior: "instant" })
+    if (tight.length)
+      wrong.push(`${tight.length} of ${pressed} things one presses are too small for a finger, such as ${tight.slice(0, 4).join(", ")}. A press arrives on 44px, also at the links of the footer. The thing itself need not look larger.`)
+  }
+
+  // Small print in a tool, that is where one sets something. The components have sizes of their own
+  const scale = (one) => (one instanceof SVGElement ? (one.getScreenCTM?.()?.a ?? 1) : 1)
+  const tools = [...document.querySelectorAll("section, form")].filter((one) => !one.closest("footer") && one.querySelector("input:not([type=hidden]), select, [role=slider]"))
+  const print = [...new Set(tools.flatMap((tool) => [...tool.querySelectorAll("*")]))]
+    .filter((one) => [...one.childNodes].some((node) => node.nodeType === 3 && node.data.trim()) && seen(one) && !one.closest("[data-slot]"))
+    .map((one) => ({ text: one.textContent.trim(), size: parseFloat(getComputedStyle(one).fontSize) * scale(one) }))
+    .filter(({ size }) => size < 12.75)
+    .sort((a, b) => a.size - b.size)
+  if (print.length)
+    look.push(`${print.length} texts in a tool are smaller than 13px, such as "${print[0].text.slice(0, 24)}" with ${print[0].size.toFixed(1)}px. Only in a small picture of the product may they be.`)
+
   // The bar of the page. On touch that of the device stays
   const page = getComputedStyle(document.documentElement)
   const own = page.scrollbarWidth === "none" || page.scrollbarColor !== "auto" || getComputedStyle(document.documentElement, "::-webkit-scrollbar").width !== "auto"
@@ -304,8 +366,37 @@
     wrong.push("The page has the scrollbar of the browser. Give it one that belongs to the design.")
 
   return [
-    `${innerWidth}x${innerHeight}: ${wrong.length ? `${wrong.length} to fix` : "nothing to fix"}. Measured: ${title ? "the first screen" : "no first screen"}, ${measured} of ${sections.length} sections.`,
+    `${innerWidth}x${innerHeight}: ${wrong.length ? `${wrong.length} to fix` : "nothing to fix"}. Measured: ${title ? "the first screen" : "no first screen"}, ${measured} of ${sections.length} sections${touch || wide ? "" : ", not what a finger presses, because touch is off"}.`,
     ...wrong.map((text) => `- ${text}`),
     ...look.map((text) => `- Look: ${text}`),
   ].join("\n")
-})()
+}
+
+/** How long the picture stood still, from now on. Code that is quick in each frame does not prove that it never does. */
+globalThis.measurePage.pauses = async (seconds = 20) => {
+  if (document.hidden) return "Not measured: a page that is not in front draws nothing."
+  const from = performance.now()
+  const pauses = []
+  let last = from
+  await new Promise((done) => {
+    const frame = (now) => {
+      if (now - last > 50) pauses.push({ at: last / 1000, long: now - last })
+      last = now
+      if (now - from < seconds * 1000) requestAnimationFrame(frame)
+      else done()
+    }
+    requestAnimationFrame(frame)
+  })
+  // While a page opens there is always something to prepare. Later nothing excuses a pause
+  const told = (name, some) => {
+    const list = some.sort((a, b) => b.long - a.long).slice(0, 5).map(({ at, long }) => `${Math.round(long)}ms at ${at.toFixed(1)}s`)
+    return `${name}: ${some.length ? `${some.length} above 50ms, the longest ${list.join(", ")}` : "no pause above 50ms"}.`
+  }
+  return [
+    `Pauses between two frames, from ${(from / 1000).toFixed(1)}s after opening, over ${seconds}s. Measure twice to see which of them stay.`,
+    ...(from < 3000 ? [`- ${told("In the first 3s", pauses.filter(({ at }) => at < 3))}`] : []),
+    `- ${told("After that", pauses.filter(({ at }) => at >= 3))}`,
+  ].join("\n")
+}
+
+measurePage()

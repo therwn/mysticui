@@ -10,11 +10,11 @@
   - A link "Skip to content" as the first thing on the page, `sr-only` until it has the focus, if a Header or a Sidebar comes before the content. It leads to the one `<main id="content" tabIndex={-1}>`.
   - `scroll-pt-*` and `scroll-pb-*` on `<html>`, as high as what stays at the top and at the bottom of the window, or that lies over what has the focus.
 - Icons: they move when what they are in is pointed at. `data-icons="static"` on `<html>`, or on any element, keeps them still, and `data-icons="animate"` turns them on again inside it.
-- Never branch on the surface, the density or the theme inside a component. Read the tokens. They already change.
+- Never branch on the surface, the density or the theme inside a component. Read the tokens.
 - Your own rows and boxes follow the density too: a row is `min-h-(--mystic-height-control)` or has `py-[calc(0.25rem+var(--mystic-half))]`, never `h-12` or `py-1`.
 - **A box that has an edge has a ground you can see.** A line around the color it already lies on is an empty drawing. On the page that is `bg-mystic-card`, on a card `bg-mystic-canvas` or `mystic-well`. Never a card on a ground of its own color.
 - **Fields and wells follow their ground.** `bg-mystic-canvas` and `bg-mystic-card` do more than paint: a field on the page is lighter than the page, a field on a card is darker than the card, and a well is darker than both. So paint a ground with these two classes, never with `bg-(--mystic-card)`, `background: var(--mystic-card)` or a color of your own. If the ground is painted by another element, put `mystic-on-canvas` or `mystic-on-card` on the one that holds the content. So does an element with its own `data-surface` that has no ground.
-- **Edges.** Hairlines stay faint. No strong borders.
+- **Edges.** Hairlines stay faint.
 - **Light and shadow.** The components of Mystic throw no shadow and have no glow: a hairline and faint inner shadows set them apart, also under the pointer and when they open over the page. Do not add `shadow-md` or `drop-shadow` to them, or to a card, out of habit. Neither is forbidden: what you make yourself may have light or a shadow where it needs one.
 - **Overlays.** They render at the end of the page, outside a scoped `data-surface` or `.dark`. Copy both, and a scoped `data-density`, to the overlay. Mystic components do this themselves.
 

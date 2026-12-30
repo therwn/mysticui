@@ -65,7 +65,8 @@ function Header({
         className="flex h-[calc(var(--mystic-height-button)+2*var(--mystic-pad-row))] items-center gap-2 rounded-(--mystic-radius-toast) bg-mystic-card p-(--mystic-pad-row) text-start text-sm/5 text-mystic-ink shadow-[inset_0_0_0_1px_var(--mystic-edge)] transition-[background-color,box-shadow] duration-350 forced-colors:border"
       >
         {logo ? (
-          <div className="flex h-(--mystic-height-button) shrink-0 items-center ps-2 pe-1">
+          // On touch a link takes the press over the whole height of the bar
+          <div className="relative flex h-(--mystic-height-button) shrink-0 items-center ps-2 pe-1 pointer-coarse:[&>a]:after:absolute pointer-coarse:[&>a]:after:inset-x-0 pointer-coarse:[&>a]:after:-inset-y-2">
             {logo}
           </div>
         ) : null}

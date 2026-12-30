@@ -16,7 +16,7 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 
 ## The rules by topic
 
-Read the first two before the first screen of a task, and each of the others when its line fits what you do. What they say is not in the guides of the components.
+Open them with your tool for files, no shell is needed. Read the first two before the first screen of a task, and each of the others when its line fits what you do. What they say is not in the guides of the components.
 
 | Topic | When to read it |
 |---|---|
@@ -42,7 +42,7 @@ Open the page and look at it. Reading the code does not show these:
 2. **Nothing left over.** No empty strip at the bottom of a box or on one side of a window, nothing cut off hard, no sideways scrolling of the page.
 3. **Every state.** Empty, filled, loading, success, error and disabled. No box changes its height between them, and nothing around it moves.
 4. **Both surfaces, both themes, three densities**, unless the project has settled on one.
-5. **A phone, 390px wide.** Everything that is pressed takes a press on 44px, and what opens fits on the screen.
+5. **A phone, 390px wide.** Everything that is pressed takes a press on 44px, also a link in the footer, and what opens fits on the screen.
 6. **The keyboard.** Tab reaches everything, the focus is visible and neutral, Esc closes, and the focus goes back to where it came from.
 7. **Reduced motion.** Everything still works, and nothing moves.
 8. **Round in round.** Where two round shapes lie close in each other, the outer corner is the inner one plus the space between them. Never the same corner twice.
