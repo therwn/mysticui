@@ -18,7 +18,7 @@ Mystic does not have everything. Then build it from the tokens, see [Tokens](tok
   <div
     className="mystic-field flex h-(--mystic-height-control) items-center rounded-(--mystic-radius-control) pe-(--mystic-pad) text-sm/5"
     data-status={error ? "error" : undefined}
-    // As in Input: the ring is for the keyboard, a click only makes the edge a little clearer
+    // The ring is for the keyboard
     onPointerDown={(event) => { event.currentTarget.dataset.pointer = "" }}
     onBlur={(event) => { delete event.currentTarget.dataset.pointer }}
   >

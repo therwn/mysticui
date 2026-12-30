@@ -4,23 +4,23 @@
 |---|---|
 | Button | `variant="danger"`, not `"destructive"`. No `asChild`, no `isLoading`: `status="loading"` |
 | ToggleGroup | A segmented control. Takes `options`, without `ToggleGroupItem`, and `multiple` instead of `type` |
-| ThemeSwitch | Works without `next-themes` and without a provider. Its script goes into the head of the root layout, see the guide |
+| ThemeSwitch | Works without `next-themes` and a provider. Its script goes into the head of the root layout |
 | SplitButton | What shadcn builds from ButtonGroup and DropdownMenu. `menu` takes the rows alone |
 | ButtonGroup | Goes around Buttons and takes a `label`. For actions only: where one stays pressed it is a ToggleGroup, and with a menu a SplitButton |
-| Toolbar | Takes `tools` as groups of data, and folds what has no room. No separator to write |
-| CopyButton | Takes the `text` and does the rest: no `navigator.clipboard` and no timer to write |
+| Toolbar | Takes `tools` as groups of data, and folds what has no room. |
+| CopyButton | Takes the `text` and does the rest |
 | LikeButton | `count` is without the own like. Takes a like back when the promise of `onLikedChange` fails |
 | FloatingButton | Fixed in the corner by itself. `actions` as data |
 | Checkbox, Switch | `label` is built in |
 | RadioGroup | Takes `label` and `options`, without `RadioGroupItem` |
-| ChoiceCards | What shadcn builds from RadioGroup and Card. `options` with `icon`, `description` and `note`, without an item to write |
+| ChoiceCards | What shadcn builds from RadioGroup and Card. `options` with `icon`, `description` and `note` |
 | TransferList | `options` and `value` as data. One press moves a row, without selecting first |
-| Select | One component that takes `options`, without `SelectTrigger` or `SelectItem` |
-| Combobox | The same `options` as Select, without `ComboboxInput` or `ComboboxItem`. `multiple` makes it a multi-select, so there is no tag input to build |
-| CountrySelect | Takes two letters and knows names and flags. No list to pass, no flag emojis |
-| NestedSelect | What others call a cascader. `options` inside `options`, and the value is the whole way as an array |
+| Select | Takes `options`, without `SelectTrigger` or `SelectItem` |
+| Combobox | The same `options` as Select, without `ComboboxInput` or `ComboboxItem`. `multiple` makes it a multi-select |
+| CountrySelect | Takes two letters and knows names and flags. No flag emojis |
+| NestedSelect | `options` inside `options`, and the value is the whole way as an array |
 | PasswordField, SearchField | Fields of their own, not an Input with a `type`, an icon or a button laid over it |
-| CodeField | What shadcn calls InputOTP. One component without slots |
+| CodeField | What shadcn calls InputOTP. Without slots |
 | PhoneField | One field for the code and the number. Speaks in text such as `"+905321234567"` |
 | MaskField | Takes a `mask` such as `"00 / 00"` and gives only what was typed, without its signs |
 | CurrencyField | Takes and gives a `number` in whole units, or `null`. Writes the currency itself, without a `format` |
@@ -38,18 +38,18 @@
 | Calendar, DatePicker | Speak in text such as `"2026-12-24"`, never in `Date`. `range`, not `mode` |
 | WeekdayPicker | Takes and gives `"mon"` to `"sun"`, never a number. Names and first day follow the language |
 | TimePicker | Speaks in text on 24 hours such as `"14:30"`, never in `Date`, and shows it as the language does |
-| DurationField | A number of minutes, not a string and not a Date. TimePicker is for a time of day |
+| DurationField | A number of minutes. TimePicker is for a time of day |
 | FileUpload | Takes `files` with their progress |
 | Dialog | `title` and `description` are props of `DialogContent`, without `DialogHeader` or `DialogTitle` |
 | Drawer | The parts of Dialog and a `side`, without `Sheet`, `SheetContent` or `DrawerHeader` |
 | Popover | `title` and `description` like Dialog |
 | Menu | What shadcn calls DropdownMenu. `MenuSub` and groups take a `label`, rows take `icon` and `shortcut` as props. Every row of a menu has an `icon` or none has: a single one is an `endIcon` |
-| Menubar | `MenubarMenu` takes its word as `label`, and the rows of Menu as children. No trigger and no content |
+| Menubar | `MenubarMenu` takes its word as `label`, and the rows of Menu as children. |
 | ContextMenu | A trigger and a content of its own. Its rows are those of Menu |
 | Command | Takes `groups` as data, without `CommandInput` or `CommandItem` |
-| ConfirmPopover | What people build from AlertDialog for one row. Goes around the Button, and waits for the promise of `onConfirm`. |
-| Tooltip, HoverCard | One component that takes `content` and wraps the button or the link, without a trigger or a content part |
-| Tour | Takes `steps` with a selector each, without `driver.js` or a ref on what it shows |
+| ConfirmPopover | AlertDialog for one row. Goes around the Button, and waits for the promise of `onConfirm`. |
+| Tooltip, HoverCard | Takes `content` and wraps the button or the link, without a trigger |
+| Tour | Takes `steps` with a selector each, without `driver.js` |
 | Toast | `toast()` comes from `@/components/mystic/toast`, not from `sonner` |
 | Alert | Takes `title`, `tone` and `action`, without `AlertTitle` or `AlertDescription` |
 | Banner | Goes first in the root layout. `remember="name"` closes it for good, without a cookie or an effect |
@@ -73,7 +73,7 @@
 | Carousel | Takes the slides as children, without `CarouselContent` or `CarouselItem`. `controls` is `"dots"` or `"arrows"`, in the middle and never both. No autoplay and no loop |
 | Image | Takes `width` and `height` only for the proportion. Its size on the page is that of its parent, or of `className`. `render` takes the `Image` of Next.js |
 | MasonryGrid | Goes around the cards, each with a `key`. `minWidth` instead of a number of columns |
-| Splitter | What shadcn calls Resizable. Two children, without a panel or a handle to write. `minStart` and `minEnd` are pixels |
+| Splitter | What shadcn calls Resizable. Two children. `minStart` and `minEnd` are pixels |
 | LiveNumber | Takes a `value` and rolls to it. Does not count up from zero |
 | RelativeTime, Countdown | Take a moment, not a distance, and go on by themselves. No `setInterval`, no `date-fns` |
 | Tree | Takes `items` as data |
@@ -84,10 +84,10 @@
 | Sidebar | A `SidebarFrame` around it and the page, and rows that are all `SidebarItem`, without `SidebarProvider`, `SidebarMenu` or `useSidebar` |
 | Header | What shadcn calls NavigationMenu, together with the bar around it and the drawer for phones |
 | BottomBar | Goes into the layout with `className="md:hidden"`, and its items are links |
-| TableOfContents | Takes `items`, or reads the headings itself. No `IntersectionObserver` to write. It shows where you are, so what scrolls beside it gets no ScrollBar |
+| TableOfContents | Takes `items`, or reads the headings itself. It shows where you are, so what scrolls beside it gets no ScrollBar |
 | Stepper | Takes `steps` as data and a `StepperContent` for each. You hold its `value` |
 | Skeleton | Goes into a `SkeletonGroup` together with what it stands for |
-| Spinner | Only where nothing else fits: a button has `status`, content a Skeleton. `size` is `"sm"`, `"md"` or `"lg"`, without a class for the size |
+| Spinner | Only where nothing else fits: a button has `status`, content a Skeleton. `size` is `"sm"`, `"md"` or `"lg"` |
 | LoadingBar | Once in the root layout, with `page={usePathname()}`. No `nprogress` |
 | OfflineNotice | Once in the root layout. Listens to the browser itself |
 | PullToRefresh | `onRefresh` returns a promise. Works on touch only, so there is a button for the same thing as well |
@@ -95,8 +95,8 @@
 | CodeBlock | Takes `code` and `language`, or `files`. Colors them itself, without Shiki |
 | Highlight | Takes the text as children and `words` as typed. Finds words without their accents |
 | JsonView | Takes the data as `value`, not a text of it. `depth` levels are open at first |
-| LogView | Takes `lines` as texts or as `{ text, level, time }`. Follows the end by itself: no scrolling of your own |
-| QRCode | Takes `value` and draws an accessible picture. No package to install, and no dark version of it |
+| LogView | Takes `lines` as texts or as `{ text, level, time }`. Follows the end by itself |
+| QRCode | Takes `value` and draws an accessible picture. No dark version of it |
 | Prompt | The whole field of an assistant, with its files and its send and stop button. More to add goes behind its plus with `add`, a microphone comes with `dictate`, the folder and the branch go `below` |
 | Answer | Takes the whole `text` so far as Markdown: no `react-markdown`, no typewriter effect |
 | Thinking | Takes `steps` or `text` and folds by itself |

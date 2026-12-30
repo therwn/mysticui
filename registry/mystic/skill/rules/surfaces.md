@@ -18,6 +18,6 @@
 - **Light and shadow.** The components of Mystic throw no shadow and have no glow: a hairline and faint inner shadows set them apart, also under the pointer and when they open over the page. Do not add `shadow-md` or `drop-shadow` to them, or to a card, out of habit. Neither is forbidden: what you make yourself may have light or a shadow where it needs one.
 - **Overlays.** They render at the end of the page, outside a scoped `data-surface` or `.dark`. Copy both, and a scoped `data-density`, to the overlay. Mystic components do this themselves.
 
-One more utility belongs in the root layout, and is optional. `mystic-page` on the element around everything that is not `position: fixed` makes the page take one step back while a dialog or a drawer is open.
+Optional in the root layout: `mystic-page` on the element around everything that is not `position: fixed` makes the page take one step back while a dialog or a drawer is open.
 
 For a page that reads from right to left, `dir="rtl"` on `<html>` is not enough: also wrap the app in `<DirectionProvider direction="rtl">` from `@base-ui/react/direction-provider`, or thumbs, arrow keys and popups go the wrong way.

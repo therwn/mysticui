@@ -1,10 +1,11 @@
 /*
  * Measures how a site stands in the window: whether the first screen is at eye level, how much room lies below the
- * navigation, between the sections and at the sides. It also finds what looks the same on every site: the bar of the
- * browser, and links that only get a line under the pointer. The rules are in ../rules/first-screen.md and ../rules/sites.md.
+ * navigation, between the sections and at the sides, and whether the navigation stays at hand with the main action in it.
+ * It also finds what looks the same on every site: the bar of the browser, and links that only get a line under the
+ * pointer. The rules are in ../rules/first-screen.md and ../rules/sites.md.
  *
  * Run all of it in the browser on the finished page, in the console or with the tool that runs code on a page, at
- * 1440x900, 1920x1080, 2560x1300, 1280x720 and 390x844. It changes nothing and sends nothing. The answer is a text: what is
+ * 1440x900, 1920x1080, 2560x1300, 1280x720 and 390x844, at the top of the page. It changes nothing and sends nothing. The answer is a text: what is
  * wrong, by how much, and what it should be. "Look" is something it cannot decide.
  */
 ;(() => {
@@ -111,6 +112,49 @@
         sure.push(`The title and what is beside it: one begins ${px(starts)} lower than the other. They begin on one line, or have the same middle.`)
       if (beside.bottom > innerHeight + 2 && beside.top < innerHeight)
         look.push(`The panel beside the title ends ${px(beside.bottom - innerHeight)} below the window.`)
+    }
+  }
+
+  // The navigation. A short page around one form may let it go
+  const height = document.documentElement.scrollHeight
+  const form = height < innerHeight * 3 && [...document.querySelectorAll("main form, form")].some(
+    (one) => seen(one) && !header?.contains(one) && !one.closest("footer") && one.querySelectorAll("input:not([type=hidden]), textarea, select").length > 2
+  )
+  if (!header) look.push("There is no header or nav at the top, so the navigation was not measured.")
+  else if (!form) {
+    const links = [...header.querySelectorAll("a, button")].filter(seen)
+    const holds = (one) => links.filter((link) => one.contains(link)).length >= links.length / 2
+    const around = []
+    for (let one = header; one && one !== document.body; one = one.parentElement) around.push(one)
+    const layers = [...around, ...[...header.querySelectorAll("*")].filter(holds)]
+    const stays = layers.some((one) => {
+      const { position } = getComputedStyle(one)
+      // What is sticky only stays as long as the box around it goes on
+      return position === "fixed" || (position === "sticky" && one.parentElement.offsetHeight > height * 0.7)
+    })
+    if (!stays && height > innerHeight * 3)
+      wrong.push("The navigation leaves with the first screen. Let it stay, or come back when one scrolls up.")
+    const painted = (one) => {
+      const { backgroundColor, backgroundImage, backdropFilter } = getComputedStyle(one)
+      return !clear(backgroundColor) || backgroundImage !== "none" || (backdropFilter && backdropFilter !== "none")
+    }
+    if (stays && ![...layers, ...links.flatMap((link) => [link, link.parentElement])].some(painted))
+      look.push("The navigation stays, but has no ground here. It needs one as soon as something passes below it.")
+    if (wide) {
+      const buttons = links.filter((link) => painted(link) && link.textContent.trim().length > 1)
+      if (!buttons.some((link) => link.getAttribute("aria-current") === null))
+        wrong.push("The navigation has no main action. Put what people came to do at its end, as a button.")
+      const holder = (link) => [link, ...link.querySelectorAll("*")].findLast((one) => [...one.childNodes].some((node) => node.nodeType === 3 && node.data.trim())) ?? link
+      const words = links
+        .filter((link) => link.matches("nav *") && !buttons.includes(link) && /[a-z]{2}/i.test(link.textContent) && !/^(tel|mailto):/.test(link.getAttribute("href") ?? ""))
+        .flatMap((link) => textsIn(link).slice(0, 1).map((at) => ({ ...at, size: parseFloat(getComputedStyle(holder(link)).fontSize) })))
+        .sort((a, b) => a.left - b.left)
+      if (words.length > 7) look.push(`The navigation has ${words.length} words. Four to seven can be read at a glance.`)
+      const small = [...words].sort((a, b) => a.size - b.size)[words.length >> 1]
+      if (small && (small.size < 13.5 || small.size > 17.5)) look.push(`"${small.text.slice(0, 24)}" in the navigation is ${px(small.size)} large. Its words have 14 to 16px.`)
+      const apart = words.slice(1).map((at, index) => at.left - words[index].right).filter((space) => space > 0 && space < 100)
+      const [space] = apart.sort((a, b) => a - b)
+      if (space < 20 || space > 44) look.push(`The words of the navigation stand ${px(space)} apart. 24 to 32px is usual.`)
     }
   }
 

@@ -29,13 +29,13 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 
 - **Which choice.** One setting that takes effect at once: Switch. Sent with a form: Checkbox. One of two to five: RadioGroup, or ChoiceCards if each needs a description, a picture or a price. One of more, or little room: Select. One of many, where typing is faster than looking: Combobox. A country: CountrySelect. A choice with levels, such as a category and what is in it: NestedSelect. Several out of many that people want to see at once, such as the columns of an export: TransferList. Words that make a list below shorter: SearchField, above that list and as wide as it, and Highlight in the rows for what was typed. Two to five short ones that change how something is shown, such as list or board: ToggleGroup, with `multiple` for the buttons of a toolbar. Buttons that do something and belong together, such as smaller and larger: ButtonGroup. The tools of an editor: Toolbar. A number that only has to be about right, such as a price range: Slider. A number that is counted, such as seats: NumberField. Money: CurrencyField. A phone number: PhoneField. A number with a fixed shape, such as a card or an IBAN: MaskField. Other digits, such as a postcode: Input. Words that people make up themselves, such as labels: TagField. How good something was: Rating. One text that is changed where it stands, such as the name of a project: InlineEdit. Several values that belong together stay a Form. A code that was sent: CodeField, with `variant="cipher"` where a vault or a wallet is opened. A day, or a start and an end: DatePicker, one field with `range` for both. The days something repeats on: WeekdayPicker. A time of day: TimePicker, beside the DatePicker if both are needed. How long something takes: DurationField. A password: PasswordField, with `strength` only where a new one is made up. Files: FileUpload. Any color: ColorPicker, with `variant="detailed"` only where people work with colors, but one of a few fixed ones is a RadioGroup. A text in which people are mentioned: MentionField, every other long text: Textarea. A reaction or a sign in a text: EmojiPicker. A signature: Signature, with a way beside it for those who cannot draw. Not a value but a section to look at: Tabs.
 - **What opens.** Actions: Menu. One action that most people want, with other ways to do the same: SplitButton. The same actions on a right click, always besides a button that opens them: ContextMenu. A small task while the page stays usable: Popover. A decision or a short form: Dialog. Filters, details or a longer form that belong to what is on the page: Drawer. A few words about a button: Tooltip. Who or what is behind a link, to look at only: HoverCard. It never opens on touch, so nothing may be found only there. Details that most people skip, in place: Accordion. The rest of one long text: ReadMore. Everything the app can do, from the keyboard: one Command in the header. An editor that people work in for hours: Menubar at its top, and not on a phone. A page that is new to somebody, in three to five steps: Tour, once. The one thing people make again and again, on a phone: FloatingButton, instead of the button beside the title and never with it.
-- **Finding the way.** Between the pages of an app: Sidebar, and on a phone a BottomBar if there are three to five main places. Between the pages of a public site: Header. Never both on one screen, and no third row of links. Where a page lies in something deeper: Breadcrumb. Sections of one page: Tabs. Headings of one long text: TableOfContents beside it. Things that lie inside each other over several levels, such as files or categories: Tree. Two levels of links are a Sidebar. A task in a fixed order, such as an order or a set-up: Stepper, with Back and Continue below it. A few pictures or tips one by one: PageDots. The page in another language: LanguageSelect in the header or the footer, and ThemeSwitch beside it with `shape="button"`. In Sidebar and Header, one link is active: this page. A Sidebar needs a `SidebarToggle` in the head of the page as well, or it cannot be opened on a phone.
+- **Finding the way.** Between the pages of an app: Sidebar, and on a phone a BottomBar if there are three to five main places. Between the pages of a public site: Header. Never both on one screen, and no third row of links. Where a page lies in something deeper: Breadcrumb. Sections of one page: Tabs. Headings of one long text: TableOfContents beside it. Things that lie inside each other over several levels, such as files or categories: Tree. Two levels of links are a Sidebar. A task in a fixed order, such as an order or a set-up: Stepper, with Back and Continue below it. A few pictures or tips one by one: PageDots. The page in another language: LanguageSelect in the header or the footer, and ThemeSwitch beside it with `shape="button"`. In Sidebar and Header, one link is active: this page. A Sidebar also needs a `SidebarToggle` in the head of the page, or a phone cannot open it.
 - **A list.** Rows with one thing to say each: plain rows in a Card. Rows that are compared, sorted or chosen by columns: Table. More than about twenty: pages of ten to twenty with Pagination below, and `minRows` on the table. Numbers are aligned to the end. Rows that people put in order themselves: SortableList. A feed to look through without an aim: InfiniteList. Hundreds of rows that are all there already: VirtualList. Cards or pictures of different heights: MasonryGrid. On a phone, a list that changes while people look away: PullToRefresh around it, besides a button.
 - **Narrowing a list down.** By words: SearchField. By one choice that everybody uses: ToggleGroup. By several things at once: Filters, above the list.
 - **Several at once.** What can be done with the chosen rows of a Table: its `actions`. With chosen cards, files or pictures: ActionBar, right after the list. With one row: a Menu on that row. In a list for phones SwipeActions can do the same, besides the Menu.
 - **Sharing the room.** A list and what is chosen in it, side by side, where people move the border often: Splitter. A menu beside the page: Sidebar.
 - **More than fits.** A few large things of the same kind, where nobody has to see all of them: Carousel. Small ones in a row: ScrollArea with `orientation="horizontal"`. What everybody has to see: a grid, never a Carousel.
-- **Numbers that change** while someone looks at them, such as a total or how many are online: LiveNumber. It stands there from the start and never counts up. In a sentence too, where it pushes the words. When something was: RelativeTime. How long until something real happens: Countdown. How much of something is used: Meter. How many like it, and to like it: LikeButton.
+- **Numbers that change** while someone looks at them, such as a total or how many are online: LiveNumber. It stands there from the start and never counts up. When something was: RelativeTime. How long until something real happens: Countdown. How much of something is used: Meter. How many like it, and to like it: LikeButton.
 - **Numbers to compare.** One that matters by itself: StatCard. Its course in a row or a sentence: Sparkline. Over time: Charts, with bars for amounts, a line for a state such as a price, a stacked area for what a total is made of. By names that are long: BarList. Shares of a total, up to five: DonutChart. Where a measured value stands and whether that is good: Gauge. How many get from step to step: Funnel. By day and hour: Heatmap. While it happens: LiveChart. By country: WorldMap with a BarList beside it. When people need every number: Table.
 - **What happened.** Steps of one thing, done or still to come: Timeline. Who changed what in an app: ActivityLog. What a person should know or answer: Notifications. Lines of a program: LogView. Whether services work: WebStatus.
 - **One thing and what is known about it.** An order, a person, a set of facts: DetailsList in the CardText of a Card, never a Table with two columns. A file: FileCard. A picture: Image, always with its proportion.
@@ -48,14 +48,14 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 - The card's 12px padding plus the button's 16px corner makes its 28px corner. The button is what sits in the card's corners, so it decides. Fields above it keep their own 20px. Text sits 28px from the edge, where the text of the fields starts too.
 - Heights, on medium: 40px for a button, 32px for a small one, 48px for a field, 36px for a row of a list or menu, 20px for a mark, 18px for an icon. Do not make controls larger to fill space, and not for touch either: rows grow to 44px there, and buttons, tabs and the like take presses on 44px without looking larger.
 - Text sizes: page title `text-2xl/8 font-semibold tracking-tight`, section title `text-xl/7 font-semibold tracking-tight`, card and dialog title `text-base/6 font-semibold`, everything in a control or a card `text-sm/5`, secondary lines `text-[0.8125rem]/5 text-mystic-mute`. Text to read on the page itself `text-base`. What is typed into is 16px on touch, `pointer-coarse:text-base`, or iOS zooms in.
-- Page: `px-4 sm:px-8` at the sides, `py-12` at the top and bottom, one column of `max-w-md` for a form, and no field of a form wider than that, `max-w-2xl` for lists, for settings with several cards and for cards beside each other, `max-w-4xl` for a Table with five columns or more, and for a list with what is chosen beside it, `grid items-start gap-(--mystic-gap-card) @2xl:grid-cols-[18rem_minmax(0,1fr)]` in an `@container`, because beside a Sidebar the page has less room than the window, 12px between the way to the page, a Breadcrumb, and its title, `gap-(--mystic-gap-card)` between cards, 48px between groups of cards or sections. Titles and buttons that lie on the page itself start at the edge of the cards, without padding of their own. 20px between a section title and what is below it, 32px below the page title. A card with a subject of its own, such as an import below a list, counts as a section.
+- Page: `px-4 sm:px-8` at the sides, `py-12` at the top and bottom, one column of `max-w-md` for a form, and no field of a form wider than that, `max-w-2xl` for lists, for settings with several cards and for cards beside each other, `max-w-4xl` for a Table with five columns or more, and for a list with what is chosen beside it, `grid items-start gap-(--mystic-gap-card) @2xl:grid-cols-[18rem_minmax(0,1fr)]` in an `@container`, because beside a Sidebar the page has less room than the window, 12px between the way to the page, a Breadcrumb, and its title, `gap-(--mystic-gap-card)` between cards, 48px between groups of cards or sections. Titles and buttons that lie on the page itself start at the edge of the cards. 20px between a section title and what is below it, 32px below the page title. A card with a subject of its own, such as an import below a list, counts as a section.
 - The head of a page: the title at the start, its buttons at the end of the same row, `flex flex-wrap items-center justify-between gap-4`. A row of faces goes before the buttons, `gap-(--mystic-gap)` apart from them.
 - **Corners.** A control's corner is half its height minus 4px: 32px high takes 12px, 40px takes 16px, 48px takes 20px. The rows of a menu or a list are the exception: 36px high with 16px, which fits the 20px corner around them. A layer that covers a surface, also one that only shows while something is held or loads, needs the corner of that surface: `rounded-[inherit]` takes it from the direct parent only, so an element in between has to hand it on. Do not use `corner-shape`.
 - **Corners inside corners.** Two round shapes in each other never have the same corner. 12px or less apart, outer corner = inner corner + the space between them, from edge to edge.
   - Begin inside: a 40px button (16px) with 12px around it needs 28px, a 32px button (12px) in 8px needs 20px, a panel of 28px in 8px needs 36px. Write it as a sum, `rounded-[calc(var(--mystic-radius-card)+0.5rem)]`, so that it follows the density.
   - If the outer corner is given, change the space, not the corner of the control. Only a 48px field keeps its 20px, 12px inside a card.
   - Further apart, take the size from the table of corners in "Tokens".
-- **Spacing.** Only 4, 8, 12, 16, 20, 24, 32, 48, 72px. Steps between them in our components are no pattern to copy. The side of a control that holds an icon is 4px tighter than the side that holds text. Never keep room inside a button for words that it does not show yet: it stands empty at one side. Let the width follow the words on the spring instead.
+- **Spacing.** Only 4, 8, 12, 16, 20, 24, 32, 48, 72px. Do not copy other steps from our components. The side of a control that holds an icon is 4px tighter than the side that holds text. Never keep room inside a button for words that it does not show yet: it stands empty at one side. Let the width follow the words on the spring instead.
 - **As far from the side as from above and below.** A round mark, an avatar, a swatch or a small button at the end of a row stands in its corner, so the three gaps around it are equal: a 24px mark in a 48px row has 12px above, below and at the side. That side does not take the padding of the text. A bare icon may be 4px off, because it brings air of its own. In a list the lowest row decides for all of them, and in a Table the columns do.
 - **Closer inside than outside.** What belongs together stands closer to each other than to what comes next, at least 4px, better half as far: 0 to 4px between a title and its line of text, 8px from a field to its message, 12px and more to the next field, 48px between sections.
 - **Cards are close.** `gap-(--mystic-gap-card)`, 12px, beside and below each other. Their ground tells them apart, so it is less than the 28px inside. The edge of a panel around them is never less. What has no ground needs more.
@@ -71,23 +71,23 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 |---|---|
 | Button | `variant="danger"`, not `"destructive"`. No `asChild`, no `isLoading`: `status="loading"` |
 | ToggleGroup | A segmented control. Takes `options`, without `ToggleGroupItem`, and `multiple` instead of `type` |
-| ThemeSwitch | Works without `next-themes` and without a provider. Its script goes into the head of the root layout, see the guide |
+| ThemeSwitch | Works without `next-themes` and a provider. Its script goes into the head of the root layout |
 | SplitButton | What shadcn builds from ButtonGroup and DropdownMenu. `menu` takes the rows alone |
 | ButtonGroup | Goes around Buttons and takes a `label`. For actions only: where one stays pressed it is a ToggleGroup, and with a menu a SplitButton |
-| Toolbar | Takes `tools` as groups of data, and folds what has no room. No separator to write |
-| CopyButton | Takes the `text` and does the rest: no `navigator.clipboard` and no timer to write |
+| Toolbar | Takes `tools` as groups of data, and folds what has no room. |
+| CopyButton | Takes the `text` and does the rest |
 | LikeButton | `count` is without the own like. Takes a like back when the promise of `onLikedChange` fails |
 | FloatingButton | Fixed in the corner by itself. `actions` as data |
 | Checkbox, Switch | `label` is built in |
 | RadioGroup | Takes `label` and `options`, without `RadioGroupItem` |
-| ChoiceCards | What shadcn builds from RadioGroup and Card. `options` with `icon`, `description` and `note`, without an item to write |
+| ChoiceCards | What shadcn builds from RadioGroup and Card. `options` with `icon`, `description` and `note` |
 | TransferList | `options` and `value` as data. One press moves a row, without selecting first |
-| Select | One component that takes `options`, without `SelectTrigger` or `SelectItem` |
-| Combobox | The same `options` as Select, without `ComboboxInput` or `ComboboxItem`. `multiple` makes it a multi-select, so there is no tag input to build |
-| CountrySelect | Takes two letters and knows names and flags. No list to pass, no flag emojis |
-| NestedSelect | What others call a cascader. `options` inside `options`, and the value is the whole way as an array |
+| Select | Takes `options`, without `SelectTrigger` or `SelectItem` |
+| Combobox | The same `options` as Select, without `ComboboxInput` or `ComboboxItem`. `multiple` makes it a multi-select |
+| CountrySelect | Takes two letters and knows names and flags. No flag emojis |
+| NestedSelect | `options` inside `options`, and the value is the whole way as an array |
 | PasswordField, SearchField | Fields of their own, not an Input with a `type`, an icon or a button laid over it |
-| CodeField | What shadcn calls InputOTP. One component without slots |
+| CodeField | What shadcn calls InputOTP. Without slots |
 | PhoneField | One field for the code and the number. Speaks in text such as `"+905321234567"` |
 | MaskField | Takes a `mask` such as `"00 / 00"` and gives only what was typed, without its signs |
 | CurrencyField | Takes and gives a `number` in whole units, or `null`. Writes the currency itself, without a `format` |
@@ -105,18 +105,18 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | Calendar, DatePicker | Speak in text such as `"2026-12-24"`, never in `Date`. `range`, not `mode` |
 | WeekdayPicker | Takes and gives `"mon"` to `"sun"`, never a number. Names and first day follow the language |
 | TimePicker | Speaks in text on 24 hours such as `"14:30"`, never in `Date`, and shows it as the language does |
-| DurationField | A number of minutes, not a string and not a Date. TimePicker is for a time of day |
+| DurationField | A number of minutes. TimePicker is for a time of day |
 | FileUpload | Takes `files` with their progress |
 | Dialog | `title` and `description` are props of `DialogContent`, without `DialogHeader` or `DialogTitle` |
 | Drawer | The parts of Dialog and a `side`, without `Sheet`, `SheetContent` or `DrawerHeader` |
 | Popover | `title` and `description` like Dialog |
 | Menu | What shadcn calls DropdownMenu. `MenuSub` and groups take a `label`, rows take `icon` and `shortcut` as props. Every row of a menu has an `icon` or none has: a single one is an `endIcon` |
-| Menubar | `MenubarMenu` takes its word as `label`, and the rows of Menu as children. No trigger and no content |
+| Menubar | `MenubarMenu` takes its word as `label`, and the rows of Menu as children. |
 | ContextMenu | A trigger and a content of its own. Its rows are those of Menu |
 | Command | Takes `groups` as data, without `CommandInput` or `CommandItem` |
-| ConfirmPopover | What people build from AlertDialog for one row. Goes around the Button, and waits for the promise of `onConfirm`. |
-| Tooltip, HoverCard | One component that takes `content` and wraps the button or the link, without a trigger or a content part |
-| Tour | Takes `steps` with a selector each, without `driver.js` or a ref on what it shows |
+| ConfirmPopover | AlertDialog for one row. Goes around the Button, and waits for the promise of `onConfirm`. |
+| Tooltip, HoverCard | Takes `content` and wraps the button or the link, without a trigger |
+| Tour | Takes `steps` with a selector each, without `driver.js` |
 | Toast | `toast()` comes from `@/components/mystic/toast`, not from `sonner` |
 | Alert | Takes `title`, `tone` and `action`, without `AlertTitle` or `AlertDescription` |
 | Banner | Goes first in the root layout. `remember="name"` closes it for good, without a cookie or an effect |
@@ -140,7 +140,7 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | Carousel | Takes the slides as children, without `CarouselContent` or `CarouselItem`. `controls` is `"dots"` or `"arrows"`, in the middle and never both. No autoplay and no loop |
 | Image | Takes `width` and `height` only for the proportion. Its size on the page is that of its parent, or of `className`. `render` takes the `Image` of Next.js |
 | MasonryGrid | Goes around the cards, each with a `key`. `minWidth` instead of a number of columns |
-| Splitter | What shadcn calls Resizable. Two children, without a panel or a handle to write. `minStart` and `minEnd` are pixels |
+| Splitter | What shadcn calls Resizable. Two children. `minStart` and `minEnd` are pixels |
 | LiveNumber | Takes a `value` and rolls to it. Does not count up from zero |
 | RelativeTime, Countdown | Take a moment, not a distance, and go on by themselves. No `setInterval`, no `date-fns` |
 | Tree | Takes `items` as data |
@@ -151,10 +151,10 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | Sidebar | A `SidebarFrame` around it and the page, and rows that are all `SidebarItem`, without `SidebarProvider`, `SidebarMenu` or `useSidebar` |
 | Header | What shadcn calls NavigationMenu, together with the bar around it and the drawer for phones |
 | BottomBar | Goes into the layout with `className="md:hidden"`, and its items are links |
-| TableOfContents | Takes `items`, or reads the headings itself. No `IntersectionObserver` to write. It shows where you are, so what scrolls beside it gets no ScrollBar |
+| TableOfContents | Takes `items`, or reads the headings itself. It shows where you are, so what scrolls beside it gets no ScrollBar |
 | Stepper | Takes `steps` as data and a `StepperContent` for each. You hold its `value` |
 | Skeleton | Goes into a `SkeletonGroup` together with what it stands for |
-| Spinner | Only where nothing else fits: a button has `status`, content a Skeleton. `size` is `"sm"`, `"md"` or `"lg"`, without a class for the size |
+| Spinner | Only where nothing else fits: a button has `status`, content a Skeleton. `size` is `"sm"`, `"md"` or `"lg"` |
 | LoadingBar | Once in the root layout, with `page={usePathname()}`. No `nprogress` |
 | OfflineNotice | Once in the root layout. Listens to the browser itself |
 | PullToRefresh | `onRefresh` returns a promise. Works on touch only, so there is a button for the same thing as well |
@@ -162,8 +162,8 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | CodeBlock | Takes `code` and `language`, or `files`. Colors them itself, without Shiki |
 | Highlight | Takes the text as children and `words` as typed. Finds words without their accents |
 | JsonView | Takes the data as `value`, not a text of it. `depth` levels are open at first |
-| LogView | Takes `lines` as texts or as `{ text, level, time }`. Follows the end by itself: no scrolling of your own |
-| QRCode | Takes `value` and draws an accessible picture. No package to install, and no dark version of it |
+| LogView | Takes `lines` as texts or as `{ text, level, time }`. Follows the end by itself |
+| QRCode | Takes `value` and draws an accessible picture. No dark version of it |
 | Prompt | The whole field of an assistant, with its files and its send and stop button. More to add goes behind its plus with `add`, a microphone comes with `dictate`, the folder and the branch go `below` |
 | Answer | Takes the whole `text` so far as Markdown: no `react-markdown`, no typewriter effect |
 | Thinking | Takes `steps` or `text` and folds by itself |
@@ -213,12 +213,15 @@ For a page that presents a company, a product or an event to people who do not k
 - **Let them try it.** At least one section works, made from the components: switch a rule on, and the payments follow.
 - **Every section moves.** What it shows happens in front of one, also with prices, questions and contact, each in a way of its own: rows arrive and are ticked off, a month closes, a line grows to its length. It starts when a good part is in view, never with the scrolling. What never ends in life, such as orders that come in, goes on, the rest can be played again or moved by hand. Titles and texts do not fade in.
 - **It answers.** What one points at does something of its own: a door opens a little.
+- **Navigation fits the site.** A bar over the full width for many pages, a floating one over a picture or a strong color, name and links as separate parts, an island at the upper edge for one small product, only name and menu button for a studio or a hotel. Bare words without a ground are rare.
+- **It stays at hand.** It stays, or comes back when one scrolls up, with a ground, readable over every section. What one jumps to stops below it. Only a page with one form lets it go.
+- **What is in it.** 56 to 72px high, four to seven words of 14 to 16px, 24 to 32px apart, the one of this place marked, and the main action: quiet while the same one is in view, then in its color. A menu opens only where pages lie below a word, as in Header, with a picture or news beside them. On a phone: name, main action, menu button, and in the menu large rows with the action at the bottom.
 - **Links stay quiet.** In 0.2s a word goes from 70% to full strength or back, takes a color of the site, or gets a faint ground. Choose one for the navigation by the design. No line below every word, and no show. Inside a text a link always has its line.
 - **No box waits empty.** What waits for a choice shows an example of what comes.
 - **The idea comes back.** What the first screen is made of returns in two or three places.
 - **Colors.** Take those of the project, or choose them from the subject. Two ways work: one bold color or two over whole sections, with black or white text and white between them, or a dark or light neutral ground with one or two signal colors. Not gray alone, and not blue or violet on near-black out of habit. Put them into the tokens. What is picked, the focus and errors stay as they are.
 - **Font.** If the project has none, a modern sans serif of normal width with 500 or 600 for the titles, and the same one for the text. No slab, no script, no poster letters. Not Inter, Poppins, Familjen Grotesk or Bricolage Grotesque. Set the real title in three, and keep one.
-- **Sizes.** The title has 56 to 104px, on a phone 34 to 48px, in two or three lines. Sections have 48 to 96px, on a phone 34 to 42px. The line height is about 1, the letters stand closer the larger they are, from -0.04em to -0.06em. Text has 17 to 20px, and nothing one has to read is below 16px, except in the components and in a small picture of the product.
+- **Sizes.** The title has 56 to 104px, on a phone 34 to 48px, in two or three lines. Sections have 48 to 96px, on a phone 34 to 42px. The line height is about 1, the letters stand closer the larger they are, from -0.04em to -0.06em. Text has 17 to 20px, and nothing one has to read is below 16px, except in the navigation, the components and in a small picture of the product.
 - **Space.** 96 to 168px from the end of a section to the next title, on a phone about 96px. Where the ground changes, 64 to 96px on each side. 8 to 12px between cards that belong together. A line of text has up to 65 letters.
 - **Wide windows.** Only grounds and scenes go to the edge. What one reads and uses is at most 1440px wide in the middle, with 48px or more at its sides, and 24 to 32px inside a large panel. A larger box gets more rows or larger ones, never more air between them, and no box is half empty.
 - **A scrollbar of its own.** `<PageScrollBar />` from `@/components/mystic/scroll-area` at the end of `<body>`, never that of the browser. It has the color of the words beside it, or the one in `--mystic-bar-page`.
@@ -253,7 +256,7 @@ Work it out before the page.
 - **An object.** It has thickness, a large soft light, and shadows where its parts lie above each other. It leans a few degrees towards the pointer, on a spring, and what one picks beside it comes forward. Simple bodies, cloth and glass can be drawn live with WebGL, all else is a photograph or a render.
 - **Draw it live.** What follows the hand is drawn anew each time, never a row of still pictures, which jump.
 - **The ground.** One strong color, two or three colors that lie close to each other, or one moving material such as cloth, calm where the words lie. Measure the contrast at its brightest place. Not: a gradient from purple to pink, glowing clouds, a grid that fades out, floating particles.
-- **Four things to read.** A navigation without a box (Header has one, so build it yourself), the title, one line and the main action, with a second action beside it at most. The title says in four to ten words what one gets. The words never wait for the scene.
+- **Four things to read.** The navigation, the title, one line and the main action, with a second action beside it at most. The title says in four to ten words what one gets. The words never wait for the scene.
 - **Eye level.** The picture decides where things stand: words in its calm part, a panel where it is empty. Title and panel begin on one line. Their middle lies a little above that of the window, at 38 to 46%, with 96px or more below the words of the navigation, on a phone 32px. Only words above a picture stand higher. In a large window the picture grows too.
 - **A panel that answers.** A small panel with real data may lie on the picture, which shows what one picks in it.
 - **It never stands still.** It opens in one or two seconds, and then goes on: the wheel turns, the next case comes in, the cloth flows. A story lasts at least 15 seconds before it begins again. What crosses the window has a calm curve of its own, not the spring. Nothing blinks or bounces. One press pauses the whole page, with a button at each scene that goes on. It rests out of sight, and with reduced motion one sees the finished picture.
@@ -291,7 +294,7 @@ Work it out before the page.
 - **Light and shadow.** The components of Mystic throw no shadow and have no glow: a hairline and faint inner shadows set them apart, also under the pointer and when they open over the page. Do not add `shadow-md` or `drop-shadow` to them, or to a card, out of habit. Neither is forbidden: what you make yourself may have light or a shadow where it needs one.
 - **Overlays.** They render at the end of the page, outside a scoped `data-surface` or `.dark`. Copy both, and a scoped `data-density`, to the overlay. Mystic components do this themselves.
 
-One more utility belongs in the root layout, and is optional. `mystic-page` on the element around everything that is not `position: fixed` makes the page take one step back while a dialog or a drawer is open.
+Optional in the root layout: `mystic-page` on the element around everything that is not `position: fixed` makes the page take one step back while a dialog or a drawer is open.
 
 For a page that reads from right to left, `dir="rtl"` on `<html>` is not enough: also wrap the app in `<DirectionProvider direction="rtl">` from `@base-ui/react/direction-provider`, or thumbs, arrow keys and popups go the wrong way.
 
@@ -355,7 +358,7 @@ These utilities draw the surfaces. They set color, edges and transitions. Size, 
 Four rules for color:
 
 - **An error never fills anything.** One soft red line around the field (deep) or its tray (layered), and the icon and the message in red. The ground, the label and what was typed keep their colors. Do not put a red background behind a field, a row or a form. Only an action that destroys something, `variant="danger"`, is tinted, and a small Badge.
-- **What is picked has no color of its own.** Chosen rows and days lie on `--mystic-picked`, a neutral tone of the theme. The mark, black in the light theme and white in the dark one, says that it is chosen. Do not use blue for a selection, for the focus or for a field that is typed in: those take the neutral tones of the theme, so nothing turns blue under a press. Text that is selected in a field is neutral too, which the fields do by themselves. The only blue is what is set to `tone="accent"`, such as a Badge that says New.
+- **What is picked has no color of its own.** Chosen rows and days lie on `--mystic-picked`, a neutral tone of the theme. The mark, black in the light theme and white in the dark one, says that it is chosen. Do not use blue for a selection, for the focus or for a field that is typed in: those take the neutral tones of the theme. The only blue is what is set to `tone="accent"`, such as a Badge that says New.
 - **Contrast.** Text has at least 4.5:1 to its ground, text from 24px on 3:1, and so does every mark or icon that says something by itself. The shades of a chart may be fainter, because its names and values stand beside them. The text colors of Mystic have it on `bg-mystic-canvas` and `bg-mystic-card`, so measure colors of your own, in both themes.
 - **Never by color alone.** What a color says also stands there as a word, a sign or a form: an error has its message, a line of a chart its name, a change its plus or minus.
 
@@ -381,7 +384,7 @@ Mystic does not have everything. Then build it from the tokens, see "Tokens". He
   <div
     className="mystic-field flex h-(--mystic-height-control) items-center rounded-(--mystic-radius-control) pe-(--mystic-pad) text-sm/5"
     data-status={error ? "error" : undefined}
-    // As in Input: the ring is for the keyboard, a click only makes the edge a little clearer
+    // The ring is for the keyboard
     onPointerDown={(event) => { event.currentTarget.dataset.pointer = "" }}
     onBlur={(event) => { delete event.currentTarget.dataset.pointer }}
   >
