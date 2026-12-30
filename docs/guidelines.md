@@ -205,23 +205,23 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 
 ## Sites and landing pages
 
-For a page that presents a company, a product or an event to people who do not know it yet. What people work in there, such as a form or a table, keeps the other rules. Otherwise these count more.
+For a page that presents a company, a product or an event to people who do not know it yet. What people work in there, such as a form or a table, keeps the other rules, otherwise these count.
 
-- **Begin with the subject.** First write down in three sentences what people come for, what the product does or is made of, and what of it can be seen. The colors, the font and "the first screen" come from them.
-- **A whole page.** Below it, six to ten sections down to the footer, in the order of the questions people have: what does it do, can I try it, can I trust it, who uses it, what does it cost.
-- **No two sections alike.** Each has the form that its content needs: a large picture, two halves, a list over the full width. A number is shown as what it counts. Never the same row of three cards twice, and no small label above every title.
-- **Let them try it.** At least one section works, made from the components: switch a rule on, and the payments follow at once.
+- **Begin with the subject.** First write down in three sentences what people come for, what the product does or is made of, and what of it can be seen. Colors, font and "the first screen" come from them.
+- **A whole page.** Below it, six to ten sections down to the footer, in the order people ask: what does it do, can I try it, can I trust it, who uses it, what does it cost.
+- **No two sections alike.** Each has the form its content needs: a large picture, two halves, a list over the full width. A number is shown as what it counts. Never the same row of three cards twice, and no small label above every title.
+- **Let them try it.** At least one section works, made from the components: switch a rule on, and the payments follow.
 - **Every section moves.** What it shows happens in front of one, also with prices, questions and contact, each in a way of its own: rows arrive and are ticked off, a month closes, a line grows to its length. It starts when a good part is in view, never with the scrolling. What never ends in life, such as orders that come in, goes on, the rest can be played again or moved by hand. Titles and texts do not fade in.
 - **It answers.** What one points at does something of its own: a door opens a little.
 - **No box waits empty.** What waits for a choice shows an example of what comes.
 - **The idea comes back.** What the first screen is made of returns in two or three places, such as its material in the footer.
-- **Colors.** Take those of the project, or choose them from the subject. Two ways work: one bold color or two over whole sections, with black or white text and white between them, or a dark or light neutral ground with one or two signal colors. Not gray alone, and not blue or violet on near-black out of habit. Put them into the tokens, so that the components follow. What is picked, the focus and errors stay as they are.
-- **Font.** If the project has none, a modern sans serif of normal width with a weight of 500 or 600 for the titles, and the same one for the text. No slab, no script, no poster letters. Not Inter, Poppins, Familjen Grotesk or Bricolage Grotesque: they come to mind for every subject. Set the real title in three, and keep one.
-- **Sizes.** The title has 56 to 104px on a desktop and 34 to 48px on a phone, in two or three lines. Sections have 48 to 96px, on a phone 34 to 42px. The line height is about 1, the letters stand closer the larger they are, from -0.04em to -0.06em. Text has 17 to 20px, and nothing one has to read is below 16px, except in the components and in a small picture of the product.
-- **Space.** 96 to 168px between sections, on a phone about 96px, and 8 to 12px between cards that belong together. A line of text has up to 65 letters.
+- **Colors.** Take those of the project, or choose them from the subject. Two ways work: one bold color or two over whole sections, with black or white text and white between them, or a dark or light neutral ground with one or two signal colors. Not gray alone, and not blue or violet on near-black out of habit. Put them into the tokens, so that components follow. What is picked, the focus and errors stay as they are.
+- **Font.** If the project has none, a modern sans serif of normal width with 500 or 600 for the titles, and the same one for the text. No slab, no script, no poster letters. Not Inter, Poppins, Familjen Grotesk or Bricolage Grotesque: they come to mind for every subject. Set the real title in three, and keep one.
+- **Sizes.** The title has 56 to 104px, on a phone 34 to 48px, in two or three lines. Sections have 48 to 96px, on a phone 34 to 42px. The line height is about 1, the letters stand closer the larger they are, from -0.04em to -0.06em. Text has 17 to 20px, and nothing one has to read is below 16px, except in the components and in a small picture of the product.
+- **Space.** 96 to 168px from the end of a section to the next title, on a phone about 96px. Where the ground changes, 64 to 96px on each side. 8 to 12px between cards that belong together. A line of text has up to 65 letters.
 - **Wide windows.** Only grounds and scenes go to the edge. What one reads and uses is at most 1440px wide in the middle, with 48px or more at its sides, and 24 to 32px inside a large panel. A larger box gets more rows or larger ones, never more air between them, and no box is half empty. Look at 1440, 1920 and 2560px.
 - **The main action.** What people came to do is on the first screen, the thing itself if it is short: a search, a date, an amount. It has the strongest contrast, and comes back with the prices and at the end.
-- **A row of fields is one line.** Fields and button have one height and one middle: on the row, `--mystic-height-button` and `--mystic-radius-button` take the values of the fields. Nothing stands below a single field: a hint goes into the field, or into one line below the whole row. An error may stand there.
+- **A row of fields is one line.** Fields and button have one height and one middle: on the row, `--mystic-height-button` and `--mystic-radius-button` take the values of the fields. Nothing but an error stands below a single field: a hint goes into it, or into one line below the row.
 - **What belongs together lies on one ground.** What one sets stands beside what it changes: the number of pieces in the row of their price. Fields alone on the page look lost.
 - **Every button can be seen.** A second one has a ground or a line of its own.
 - **Each offer stands for itself.** What one chooses between, such as plans, routes or rooms, has a ground of its own and a gap to the next, never one shared panel or a bare table. It has its price in large digits and a button of its own, and the buttons stand on one line.
@@ -231,7 +231,7 @@ For a page that presents a company, a product or an event to people who do not k
 
 ## The first screen
 
-Work it out before the page below it.
+Work it out before the page.
 
 - **Understood in a second.** Picture and title together say what is offered. Show what everybody knows from this kind of product: its screen, the thing itself, the work it makes. No riddle, no play on words, no rare object.
 - **One idea.** It comes from what the product does or is made of, and the picture, the movement and the page below all use it.
@@ -243,20 +243,20 @@ Work it out before the page below it.
 | An object | What one owns or holds: a device, a bottle, a card | One to five pieces in real material and light |
 | A photograph or a film | Food, travel, places, people | It fills the window and has a calm part for the words |
 | The name | A studio, a festival, a brand with a short name | Letters as wide as the window, and one material that acts on them, such as glass or light |
-| The works | A studio, a shop, a maker | The works themselves, large and close together. Two or three of them move |
+| The works | A studio, a shop, a maker | The works themselves, large and close together. Two or three move |
 | A system of shapes | What cannot be seen, such as data or networks | A few simple shapes with one rule that change their form |
 
-- **Real material.** An interface from the components with real data, a photograph, a film, a render or a scene that is drawn live. A landscape or a thing put together from SVG shapes looks like clip art. If a picture is missing and you cannot make one, take a direction that needs none.
-- **The product at work.** Show three to five different cases with names, amounts and times, each from beginning to end and slow enough to read along. One can press a case. The window keeps its size.
+- **Real material.** An interface from the components with real data, a photograph, a film, a render or a scene drawn live. A landscape or a thing put together from SVG shapes looks like clip art. If you cannot make a picture, take a direction that needs none.
+- **The product at work.** Show three to five cases with names, amounts and times, each to its end and slow enough to read along. One can press a case. The window keeps its size.
 - **An object.** It has thickness, a large soft light, and shadows where its parts lie above each other. It leans a few degrees towards the pointer, on a spring, and what one picks beside it comes forward. Simple bodies, cloth and glass can be drawn live with WebGL, anything else is a photograph or a render.
 - **Draw it live.** What follows the hand is drawn anew for each picture of the screen, never a row of still pictures, which jump.
 - **The ground.** One strong color, two or three colors that lie close to each other, or one moving material such as cloth, calm where the words lie. Measure the contrast at its brightest place. Not: a gradient from purple to pink, glowing clouds, a grid that fades out, floating particles.
-- **Four things to read.** A navigation without a box (Header has one, so build it yourself), the title, one line and the main action, with a second action beside it at most. The title says in four to ten words what one gets, and stands above the picture or low at the left. It keeps 48 to 96px from the navigation, on a phone 32px or more. The words are there at once and never wait for the scene.
+- **Four things to read.** A navigation without a box (Header has one, so build it yourself), the title, one line and the main action, with a second action beside it at most. The title says in four to ten words what one gets, and stands above the picture or low at the left. What begins highest, also a panel beside it, keeps 48 to 96px from the navigation, on a phone 32px or more, and both begin on one line. The words never wait for the scene.
 - **A panel that answers.** A small panel with real data may lie on the picture. What one picks in it, the picture shows.
 - **It never stands still.** It opens in one or two seconds, and then goes on: the wheel turns, the next case comes in, the cloth flows. What only moves after a press looks like a photograph. A story lasts at least 15 seconds before it begins again. What crosses the window has a calm curve of its own, not the spring. Nothing blinks or bounces. One press pauses the whole page, with a button at each scene that goes on. It rests out of sight, and with reduced motion one sees the finished picture.
 - **Nothing in the way.** What swings, opens or passes never covers words, fields or buttons. Try each case.
-- **Smooth from the start.** Compile shaders beside the page, with `KHR_parallel_shader_compile`. A second scene further down starts less than a screen away. Draw soft things with gradients, not with blur.
-- **On a phone.** First the words and the action, then the picture, then the panel. The picture is cut or turned to fit, not made small.
+- **Smooth from the start.** Compile shaders beside the page, with `KHR_parallel_shader_compile`, and show a still picture of the scene until then. A second scene further down starts less than a screen away. Draw soft things with gradients, not with blur.
+- **On a phone.** First words and action, then the picture, then the panel. The picture is cut or turned to fit, not made small.
 - **Look at it.** Take pictures at the start, after two and six seconds, and on a phone. Is it clear without the words?
 
 ## Real content
