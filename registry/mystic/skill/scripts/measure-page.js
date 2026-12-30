@@ -14,6 +14,7 @@
  * Then `measurePage()` answers at the top of the page, at 1440x900, 1920x1080, 2560x1300, 1280x720 and 390x844, the last
  * one with touch. It stays there while the size of the window changes. `await measurePage.pauses(20)` waits 20 seconds
  * and tells how long the picture stood still. Call it right after the page has opened, in a new profile of the browser.
+ * `await measurePage.moves()` goes down the page and names the sections in which nothing moves, about 3 seconds for each.
  *
  * It changes nothing and sends nothing. The answer is a text: what is wrong, by how much, and what it should be. "Look"
  * is something it cannot decide.
@@ -398,6 +399,59 @@ globalThis.measurePage.pauses = async (seconds = 20) => {
     `Pauses between two frames, from ${(from / 1000).toFixed(1)}s after opening, over ${seconds}s. Measure twice to see which of them stay.`,
     ...(from < 3000 ? [`- ${told("In the first 3s", pauses.filter(({ at }) => at < 3))}`] : []),
     `- ${told("After that", pauses.filter(({ at }) => at >= 3))}`,
+  ].join("\n")
+}
+
+/** Goes to each section once, as one who scrolls does, and tells in which ones nothing moves and whose titles fade in. */
+globalThis.measurePage.moves = async (seconds = 2.5) => {
+  if (document.hidden) return "Not measured: a page that is not in front draws nothing."
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return "Not measured: less motion is on, so nothing should move."
+  const back = [scrollX, scrollY]
+  const wait = (time) => new Promise((done) => setTimeout(done, time))
+  const all = "section, footer"
+  const sections = [...document.querySelectorAll(all)].filter((one) => !one.parentElement.closest(all) && one.offsetHeight > 240)
+  if (!sections.length) return "Not measured: there is no section on this page. Each part of a page is a <section>."
+  const still = []
+  const fading = []
+  const unsure = []
+  for (const section of sections) {
+    const title = [...section.querySelectorAll("h1, h2, h3")].find((one) => one.offsetHeight > 2)
+    const name = title ? `"${title.innerText.trim().replace(/\s+/g, " ").slice(0, 40)}"` : section.matches("footer") ? "the footer" : `section ${sections.indexOf(section) + 1}`
+    let moved = 0
+    const watch = new MutationObserver((changes) => (moved += changes.length))
+    watch.observe(section, { attributes: true, attributeFilter: ["style", "transform", "d", "x", "y", "cx", "cy", "r", "width", "height", "points", "src"], characterData: true, childList: true, subtree: true })
+    const strength = () => {
+      let value = 1
+      for (let one = title; one && one !== section.parentElement; one = one.parentElement) value *= Number(getComputedStyle(one).opacity)
+      return value
+    }
+    // A tall one, such as a story in steps, is gone through from its beginning to its end
+    const { top, height } = section.getBoundingClientRect()
+    const from = top + scrollY
+    const places = height > innerHeight * 1.8 ? [0, 0.33, 0.67, 1].map((part) => from + part * (height - innerHeight)) : [from + (height - innerHeight) / 2]
+    let faint = 1
+    for (const place of places) {
+      scrollTo({ top: place, behavior: "instant" })
+      // Bars and links that only answer to the scrolling itself are done by then
+      const end = performance.now() + (seconds * 1000) / Math.min(places.length, 2)
+      while (performance.now() < end) {
+        if (title && place === places[0]) faint = Math.min(faint, strength())
+        const running = document.getAnimations().some(({ playState, effect }) => playState === "running" && effect?.target && section.contains(effect.target))
+        const film = [...section.querySelectorAll("video")].some((one) => !one.paused && !one.ended)
+        if (running || film || (section.querySelector("animate, animateTransform, animateMotion") && !section.querySelector("svg")?.animationsPaused?.())) moved++
+        await wait(80)
+      }
+    }
+    watch.disconnect()
+    if (title && faint < 0.9 && strength() > 0.95) fading.push(name)
+    if (moved < 3) (section.querySelector("canvas") ? unsure : still).push(name)
+  }
+  scrollTo({ left: back[0], top: back[1], behavior: "instant" })
+  return [
+    `Movement in ${sections.length} sections: ${sections.length - still.length - unsure.length} move.`,
+    ...(still.length ? [`- ${still.length} stand still: ${still.join(", ")}. What a section shows happens in front of one, also with prices, questions and contact.`] : []),
+    ...(fading.length ? [`- Titles that fade in: ${fading.join(", ")}. They are there from the start, only what the section shows moves.`] : []),
+    ...(unsure.length ? [`- Look: what is drawn in a canvas can't be read here: ${unsure.join(", ")}.`] : []),
   ].join("\n")
 }
 

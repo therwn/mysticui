@@ -67,37 +67,39 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 
 ## Where it differs from shadcn/ui
 
-| Component | What to know |
+Nothing is put together from parts such as `SelectTrigger`, `SelectItem`, `DialogHeader`, `AvatarImage`, `TableRow` or `CommandInput`: a component takes props and data.
+
+| Component | What it takes, and what to know |
 |---|---|
 | Button | `variant="danger"`, not `"destructive"`. No `asChild`, no `isLoading`: `status="loading"` |
-| ToggleGroup | A segmented control. Takes `options`, without `ToggleGroupItem`, and `multiple` instead of `type` |
+| ToggleGroup | A segmented control. `options`, and `multiple` instead of `type` |
 | ThemeSwitch | Works without `next-themes` and a provider. Its script goes into the head of the root layout |
 | SplitButton | ButtonGroup and DropdownMenu in one. `menu` takes the rows alone |
 | ButtonGroup | Goes around Buttons and takes a `label`. For actions only: where one stays pressed it is a ToggleGroup |
-| Toolbar | Takes `tools` as groups of data, and folds what has no room. |
+| Toolbar | `tools` as groups of data. Folds what has no room |
 | CopyButton | Takes the `text` and does the rest |
-| LikeButton | `count` is without the own like. Takes a like back when the promise of `onLikedChange` fails |
-| FloatingButton | Fixed in the corner by itself. `actions` as data |
+| LikeButton | `count` is without the own like. Takes it back when the promise of `onLikedChange` fails |
+| FloatingButton | Fixed in the corner. `actions` as data |
 | Checkbox, Switch | `label` is built in |
-| RadioGroup | Takes `label` and `options`, without `RadioGroupItem` |
+| RadioGroup | `label` and `options` |
 | ChoiceCards | `options` with `icon`, `description` and `note` |
-| TransferList | `options` and `value` as data. One press moves a row, without selecting first |
-| Select | Takes `options`, without `SelectTrigger` or `SelectItem` |
-| Combobox | The same `options` as Select, without `ComboboxInput` or `ComboboxItem`. `multiple` makes it a multi-select |
+| TransferList | `options` and `value` as data. One press moves a row |
+| Select | `options` |
+| Combobox | The same `options` as Select. `multiple` makes it a multi-select |
 | CountrySelect | Takes two letters and knows names and flags. No flag emojis |
 | NestedSelect | `options` inside `options`, and the value is the whole way as an array |
-| PasswordField, SearchField | Fields of their own, not an Input with a `type`, an icon or a button laid over it |
-| CodeField | What shadcn calls InputOTP. Without slots |
+| PasswordField, SearchField | Fields of their own, not an Input with a `type` or an icon |
+| CodeField | What shadcn calls InputOTP |
 | PhoneField | One field for the code and the number. Speaks in text such as `"+905321234567"` |
-| MaskField | Takes a `mask` such as `"00 / 00"` and gives only what was typed, without its signs |
+| MaskField | A `mask` such as `"00 / 00"`. Gives only what was typed, without its signs |
 | CurrencyField | Takes and gives a `number` in whole units, or `null`. Writes the currency itself, without a `format` |
 | TagField | Takes and gives words. With something to choose from, Combobox with `multiple` |
-| Form | No `react-hook-form`, `zod` resolver, `FormField` or `FormMessage`. Fields take part by their `name`, `rules` give a message, `onSubmit` gets `FormData` |
+| Form | No `react-hook-form` or `zod` resolver. Fields take part by their `name`, `rules` give a message, `onSubmit` gets `FormData` |
 | ColorPicker | A field that holds text such as `"#3b82f6"`. `variant="detailed"` for editors, and `ColorPanel` has the tools without the field |
 | MentionField | A Textarea that takes `options`. Its value is plain text, without ids or HTML in it. `tone` colors the names, and `MentionText` shows the text later |
-| EmojiPicker | Hands over a sign and writes nowhere. No `emoji-mart` |
+| EmojiPicker | Hands over a sign and writes nowhere |
 | Signature | Gives a picture as text for an `<img>` |
-| Rating | Takes `label` and gives a number. `Stars` shows an average |
+| Rating | Gives a number. `Stars` shows an average |
 | InlineEdit | Always a field, with `onSave`. No `editing` state, no Save and no Cancel |
 | NumberField | Takes and gives a `number`. Its `format` writes units and currencies |
 | Slider, Progress | `label` and value are built in. A Slider that goes to both sides of 0 gets `origin={0}` |
@@ -106,67 +108,65 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | WeekdayPicker | Takes and gives `"mon"` to `"sun"`, never a number. Names and first day follow the language |
 | TimePicker | Speaks in text on 24 hours such as `"14:30"`, never in `Date`, and shows it as the language does |
 | DurationField | A number of minutes |
-| FileUpload | Takes `files` with their progress |
-| Dialog | `title` and `description` are props of `DialogContent`, without `DialogHeader` or `DialogTitle` |
-| Drawer | The parts of Dialog and a `side`, without `Sheet`, `SheetContent` or `DrawerHeader` |
-| Popover | `title` and `description` like Dialog |
+| FileUpload | `files` with their progress |
+| Dialog, Popover | `title` and `description` are props of the content |
+| Drawer | The parts of Dialog and a `side`, also for a Sheet |
 | Menu | DropdownMenu. `MenuSub` and groups take a `label`, rows take `icon` and `shortcut` as props. Every row of a menu has an `icon` or none has: a single one is an `endIcon` |
 | Menubar | `MenubarMenu` takes its word as `label`, and the rows of Menu as children. |
-| ContextMenu | A trigger and a content of its own. Its rows are those of Menu |
-| Command | Takes `groups` as data, without `CommandInput` or `CommandItem` |
-| ConfirmPopover | AlertDialog for one row. Goes around the Button, and waits for the promise of `onConfirm`. |
-| Tooltip, HoverCard | Takes `content` and wraps the button or the link, without a trigger |
-| Tour | Takes `steps` with a selector each, without `driver.js` |
+| ContextMenu | A trigger and a content of its own, with the rows of Menu |
+| Command | `groups` as data |
+| ConfirmPopover | AlertDialog for one row. Goes around the Button and waits for the promise of `onConfirm` |
+| Tooltip, HoverCard | `content`. Wraps the button or the link, without a trigger |
+| Tour | `steps` with a selector each, without `driver.js` |
 | Toast | `toast()` comes from `@/components/mystic/toast`, not from `sonner` |
-| Alert | Takes `title`, `tone` and `action`, without `AlertTitle` or `AlertDescription` |
-| Banner | Goes first in the root layout. `remember="name"` closes it for good, without a cookie or an effect |
-| Card | Takes `title`, `description` and `action` |
-| AccordionItem | Takes `title` |
+| Alert | `title`, `tone` and `action` |
+| Banner | Goes first in the root layout. `remember="name"` closes it for good |
+| Card | `title`, `description` and `action` |
+| AccordionItem | `title` |
 | ReadMore | Goes around the whole text and measures it. Without `line-clamp` |
-| Badge | Takes a `tone`, not a `variant` |
-| Avatar | Takes `name` and `src`, without `AvatarImage` or `AvatarFallback` |
+| Badge | A `tone`, not a `variant` |
+| Avatar | `name` and `src` |
 | StatusDot | Goes around an Avatar as its parent, not inside it. Takes a `status`, not a color |
-| Kbd | Takes `keys="mod+k"` for the whole combination, without `KbdGroup`, and listens with `onPress` |
+| Kbd | `keys="mod+k"` for the whole combination. Listens with `onPress` |
 | Separator | Takes a word as its child. Decides nothing about the space around it |
-| ScrollArea | Takes a `label`, and its padding as `contentClassName`. Its bar is built in |
-| Table | Takes `columns` and `rows` as data, without `TableRow` or `TableCell`. Sorts and selects by itself |
-| DetailsList | Takes `items` with `label` and `value`. A missing value says "Not set" by itself |
-| FileCard | Takes `name` and `size` in bytes and writes the kind and "2.4 MB" itself |
-| ActionBar | Takes a `count` and `onClear`. Always rendered, it comes and goes by itself |
+| ScrollArea | A `label`, and its padding as `contentClassName`. Its bar is built in |
+| Table | `columns` and `rows` as data. Sorts and selects by itself |
+| DetailsList | `items` with `label` and `value`. A missing value says "Not set" by itself |
+| FileCard | `name` and `size` in bytes. Writes the kind and "2.4 MB" itself |
+| ActionBar | A `count` and `onClear`. Always rendered, it comes and goes by itself |
 | SwipeActions | Goes around a row and takes `end` and `start` as data |
-| SortableList | Takes `items` and a function for a row, without `dnd-kit` |
-| VirtualList | Takes `items` and a function that draws one row. Needs a height, and rows without margins |
+| SortableList | `items` and a function for a row, without `dnd-kit` |
+| VirtualList | `items` and a function that draws one row. Needs a height, and rows without margins |
 | InfiniteList | `onMore` returns a promise, and a failed one becomes a line with a button. Rows are your own `<li>`s |
-| Carousel | Takes the slides as children, without `CarouselContent` or `CarouselItem`. `controls` is `"dots"` or `"arrows"`, in the middle, never both. No autoplay and no loop |
-| Image | Takes `width` and `height` only for the proportion. Its size is that of its parent, or of `className`. `render` takes the `Image` of Next.js |
+| Carousel | The slides are its children. `controls` is `"dots"` or `"arrows"`, in the middle, never both. No autoplay and no loop |
+| Image | `width` and `height` only for the proportion. Its size is that of its parent, or of `className`. `render` takes the `Image` of Next.js |
 | MasonryGrid | Goes around the cards, each with a `key`. `minWidth` instead of a number of columns |
 | Splitter | What shadcn calls Resizable. Two children. `minStart` and `minEnd` are pixels |
-| LiveNumber | Takes a `value` and rolls to it. Does not count up from zero |
 | RelativeTime, Countdown | Take a moment, not a distance, and go on by themselves. No `setInterval`, no `date-fns` |
-| Tree | Takes `items` as data |
-| Pagination | Takes `page` and `count` |
+| Tree | `items` as data |
+| Pagination | `page` and `count` |
 | PageDots | Counts from 0. In a Carousel they are there already |
-| Breadcrumb | Takes `items` and folds them by itself |
+| Breadcrumb | `items`. Folds them by itself |
 | LanguageSelect | Takes codes and knows the names. No flags |
-| Sidebar | A `SidebarFrame` around it and the page, and rows that are all `SidebarItem`, without `SidebarProvider`, `SidebarMenu` or `useSidebar` |
+| Sidebar | A `SidebarFrame` around it and the page, and rows that are all `SidebarItem`. No `useSidebar` |
 | Header | NavigationMenu with its bar in six shapes and the menu for phones, with the `actions` in both |
 | BottomBar | Goes into the layout with `className="md:hidden"`, and its items are links |
-| TableOfContents | Takes `items`, or reads the headings itself. What scrolls beside it gets no ScrollBar |
-| Stepper | Takes `steps` as data and a `StepperContent` for each. You hold its `value` |
+| TableOfContents | `items`, or reads the headings itself. What scrolls beside it gets no ScrollBar |
+| Stepper | `steps` as data and a `StepperContent` for each. You hold its `value` |
 | Skeleton | Goes into a `SkeletonGroup` together with what it stands for |
 | Spinner | Only where no `status` and no Skeleton fits. `size` is `"sm"`, `"md"` or `"lg"` |
 | LoadingBar | Once in the root layout, with `page={usePathname()}`. No `nprogress` |
 | OfflineNotice | Once in the root layout. Listens to the browser itself |
 | PullToRefresh | `onRefresh` returns a promise. Works on touch only |
-| EmptyState | Takes `title`, `description` and `icon`. Its buttons are its children |
-| CodeBlock | Takes `code` and `language`, or `files`. Colors them itself, without Shiki |
+| EmptyState | `title`, `description` and `icon`. Its buttons are its children |
+| CodeBlock | `code` and `language`, or `files`. Colors them itself, without Shiki |
 | Highlight | Takes the text as children and `words` as typed. Finds words without their accents |
 | JsonView | Takes the data as `value`, not a text of it. `depth` levels are open at first |
-| LogView | Takes `lines` as texts or as `{ text, level, time }`. Follows the end by itself |
-| QRCode | Takes `value` and draws an accessible picture. No dark version of it |
+| LogView | `lines` as texts or as `{ text, level, time }`. Follows the end by itself |
+| QRCode | `value`. Draws an accessible picture. No dark version of it |
 | Prompt | Has files, send and stop. More goes behind its plus with `add`, a microphone is `dictate`, folder and branch go `below` |
 | Answer | Takes the whole `text` so far as Markdown: no `react-markdown`, no typewriter effect |
-| Thinking | Takes `steps` or `text` and folds by itself |
+| Thinking | `steps` or `text`. Folds by itself |
 | Conversation | Goes around the turns and scrolls by itself: no `scrollIntoView`. Its Prompt goes into `footer` |
 | ToolCalls | Takes all calls of one answer with their `status`, and for each the `tool` and its logo or an `icon`. Labels are sentences, not names of functions |
 | Sources | Goes around an Answer with `renderLink={sourceLink}` and its `SourceList`. The model writes normal links |
@@ -179,9 +179,9 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | ContextMeter, ModelScale | Go into `end` of a Prompt, the scale in a Popover. ModelScale is the effort alone |
 | AIVoice | `level` is the function that `useVoiceLevel(stream)` gives, not a number in state |
 | AnswerFeedback | Goes into `actions` of an Answer |
-| UsageCost | At the end of `actions` of an Answer. `cost` in the currency itself, and no sum: it adds up by itself |
+| UsageCost | At the end of `actions` of an Answer. `cost` in the currency itself, and no sum |
 | Confidence | Around the few uncertain words of a text. Three levels, never a percentage |
-| TonePicker | Takes `options` from formal to friendly, each with a `sample` sentence |
+| TonePicker | `options` from formal to friendly, each with a `sample` sentence |
 | AgentHandoff | In the conversation. `status` is `"done"` when the other one has begun, not after a fixed time |
 | AIImage, AIVideo | There from the question on, without `src`. No Skeleton that is swapped for an Image |
 | LiveCode | Takes the whole `code` so far and follows by itself. Stays when it is finished |
@@ -189,18 +189,18 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | AskInPlace | Takes a plain `value`. `onAsk` gives back only the passage, and `onValueChange` comes after Keep |
 | AgentCursor | The last thing in a `relative` box. Does nothing itself: act in `onArrive`, stop in `onTakeOver` |
 | AIMemory | A Card already. Hold `memories` and `enabled` yourself |
-| AgentBoard | Takes `agents` as data and puts them in order by their `state` |
-| Charts | No `recharts`, no ChartContainer or ChartTooltip. `BarChart`, `LineChart`, `AreaChart` and `BarList` take rows as `data`, and already have the legend and the numbers |
-| Sparkline, StatCard | StatCard is a Card already and takes `change` as a share: `0.12`, not `12` |
+| AgentBoard | `agents` as data. Puts them in order by their `state` |
+| Charts | No `recharts`. `BarChart`, `LineChart`, `AreaChart` and `BarList` take rows as `data`, and already have the legend and the numbers |
+| Sparkline, StatCard | StatCard is a Card and takes `change` as a share: `0.12`, not `12` |
 | DonutChart, Funnel, Gauge, Heatmap | Take amounts and count the shares themselves. The list or the names beside them are the legend |
-| LiveChart | Takes `points` with a time each, and moves by itself between them |
+| LiveChart | `points` with a time each. Moves by itself between them |
 | WorldMap | `data` with two-letter codes. Knows the names of the countries itself |
-| Timeline | Takes `items` as data. `state` only for a plan, not for what has happened |
+| Timeline | `items` as data. `state` only for a plan |
 | Filters | Holds plain data. Filter the rows with `passes`, or send `writeFilters` to the server |
 | Notifications, ActivityLog, WebStatus | Without a ground of their own: into a Card. Hold the data yourself |
 | ImageCompare | Two versions of one picture. Different ones stand side by side |
 | AI chat, Agent workspace, Voice call, Image studio | Whole screens from data, `h-dvh` or `h-full` inside something. Use one before you build a chat from its parts. What belongs to it goes into `panels` |
-| Dashboard, Analytics, Status page | Whole screens from data as well. A panel of the Dashboard is a Card already |
+| Dashboard, Analytics, Status page | The same. A panel of the Dashboard is a Card already |
 | Icons | From `@/components/mystic/icons`, such as `BellIcon`, not from `lucide-react` |
 
 ## Sites and landing pages
@@ -211,8 +211,12 @@ For a page that presents a company, a product or an event to people who do not k
 - **A whole page.** Six to ten sections down to the footer, in the order people ask: what does it do, can I try it, can I trust it, who uses it, what does it cost.
 - **No two sections alike.** Each has the form its content needs: a large picture, two halves, a list over the full width. A number is shown as what it counts. Never the same row of three cards twice, and no small label above every title.
 - **Let them try it.** At least one section works, made from the components.
-- **Every section moves.** What it shows happens in front of one, also with prices, questions and contact, each in a way of its own: rows arrive and are ticked off, a line grows to its length. It starts when a good part is in view, never with the scrolling. What never ends in life, such as orders that come in, goes on, the rest can be played again or moved by hand. Titles and texts do not fade in.
-- **It answers.** What one points at does something of its own.
+- **Every section moves.** What it shows happens in front of one, also with prices, questions and contact, each in a way of its own. It starts when a good part is in view. What never ends in life, such as orders that come in, goes on, the rest can be played again or moved by hand. Titles and texts do not fade in.
+- **First the cause, then the answer.** Something is pressed or arrives, and what follows comes out of that place: a night is lit, then the price counts. The scene answers too: the boat that was booked lies on the water.
+- **One thing stays.** It keeps its place or travels to its new one while the rest changes: the pressed picture becomes that of the next page, the picked days the head of the bill. What is new comes last.
+- **One large movement at a time.** It takes 0.5 to 0.8s, then there is a second or more to read. In a row the first takes its time and the others come faster.
+- **A story told step by step.** Scrolling chooses the step, half a window for each, back and forth, and so do its titles. The step plays by itself in about a second: tied to the hand it crawls and stays half done. Only a line of progress follows directly. With less motion each step is a finished picture.
+- **It answers.** What one points at changes from where the pointer came in, and back when it leaves. Beside a list the new picture pushes the old one out, without those of the rows in between. On touch a press does it.
 - **Navigation fits the site.** A bar over the full width for many pages, a floating one over a picture or a strong color, name and links as separate parts, an island for one small product, only name and menu button for a studio or a hotel: the `shape` of Header. Bare words without a ground are rare.
 - **It stays at hand.** It stays, or comes back when one scrolls up, with a ground, readable over every section. Where cards of the same color pass below it, a line and a soft shadow keep its edge. What one jumps to stops below it. Only a page with one form lets it go.
 - **What is in it.** 56 to 72px high, four to seven words of 14 to 16px, 24 to 32px apart, the one of this place marked, and the main action: quiet while the same one is in view, then in its color. On a phone: name, main action, menu button.
@@ -267,7 +271,7 @@ Work it out before the page.
 - **Smooth from the start.** Compile shaders beside the page, with `KHR_parallel_shader_compile`, and show a still picture of the scene until then. A second scene starts less than a screen away. Draw soft things with gradients, not with blur. What never changes is a finished file, never calculated in the browser. What moves is drawn only while it changes and is in sight, and sizes are read when the window changes, not in each frame.
 - **On a phone.** First words and action, then the picture, then the panel. The picture is cut or turned to fit, not made small.
 - **Look at it.** Take pictures at the start, after two and six seconds, and on a phone. Is it clear without the words?
-- **Measure it.** Run `scripts/measure-page.js`, also at mysticui.com/docs/measure-page.js, on every page of the site, at each size it names, until it finds nothing. Its `measurePage.pauses()` finds where the picture stands still for more than 50ms, over a full round of all that moves, in a new profile.
+- **Measure it.** Run `scripts/measure-page.js`, also at mysticui.com/docs/measure-page.js, on every page of the site, at each size it names, until it finds nothing. Its `measurePage.pauses()` finds where the picture stands still for more than 50ms, over a full round of all that moves, in a new profile. `measurePage.moves()` names the sections in which nothing moves.
 
 ## Real content
 
@@ -417,7 +421,7 @@ To shake it on an error, call `shake(element)` from `@/lib/mystic-motion` on the
 
 ## Motion and icons
 
-- **Motion.** One spring for movement and size. No other easing or bounce for them. Only Progress, Answer, Thinking, ToolCalls, AIVoice, AIImage, AgentHandoff, AgentCursor and LiveChart move by their own rules, such as a flowing bar, words that settle in, stones that go round each other, colors that drift like mist and paint that spreads, because they show work that goes on by itself. Colors and opacity fade with a plain ease. Nothing jumps from one state to the next, nothing slows to a stop and starts again, and nothing moves because the page is scrolled. A color changes in place and all at once, it does not run across. Two texts never lie on top of each other, not even on the way: the old one has faded before the new one can be read, and words that travel only go where the same words will stand. Respect `prefers-reduced-motion`.
+- **Motion.** One spring for movement and size. No other easing or bounce for them. Only Progress, Answer, Thinking, ToolCalls, AIVoice, AIImage, AgentHandoff, AgentCursor and LiveChart move by their own rules, such as a flowing bar, words that settle in and stones that go round each other, because they show work that goes on by itself. Colors and opacity fade with a plain ease. Nothing jumps from one state to the next, and nothing slows to a stop and starts again. A color changes in place and all at once, it does not run across. Two texts never lie on top of each other, not even on the way: the old one has faded before the new one can be read, and words that travel only go where the same words will stand. Respect `prefers-reduced-motion`.
 - **Typed text.** What is typed into a field of Mystic rises into its place and what is deleted falls. A secret that is shown turns its dots into letters, one after the other, and back the other way. Both come with the fields, so do not add your own. A text of yours that is shown and hidden uses `turnLetters` from `@/lib/mystic-typing` instead of a fade.
 - **Opening.** What opens grows out of the control that opened it and goes back into it. If the control stays in view, it comes out from behind it and never covers its label. The rest of the page keeps its place. A drawer comes from an edge of the window instead, and leaves to that edge. Only a dialog or a drawer may let the whole page step back a little, through `mystic-page`.
 - **When a page opens.** What is there from the start simply stands there: no cards that fade in one after the other. Only what comes, goes or changes later moves. On a site the first screen may move by itself, see "The first screen".
