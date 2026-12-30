@@ -187,6 +187,8 @@ globalThis.measurePage = () => {
       const words = links
         .filter((link) => link.matches("nav *") && !buttons.includes(link) && /[a-z]{2}/i.test(link.textContent) && !/^(tel|mailto):/.test(link.getAttribute("href") ?? ""))
         .flatMap((link) => textsIn(link).slice(0, 1).map((at) => ({ ...at, size: parseFloat(getComputedStyle(holder(link)).fontSize) })))
+        // Not what an open menu shows, whose words may be large
+        .filter((at) => at.top < 100 && at.size < 40)
         .sort((a, b) => a.left - b.left)
       if (words.length > 7) look.push(`The navigation has ${words.length} words. Four to seven can be read at a glance.`)
       const small = [...words].sort((a, b) => a.size - b.size)[words.length >> 1]

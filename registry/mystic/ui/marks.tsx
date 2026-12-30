@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 
 /* Signs with two states. One turns into the other, so nobody has to look for it again. Where data-icons is
    "static" they change at once. CopyButton, PasswordField, Rating, SearchField, TimePicker, Tree, StatusDot,
-   OfflineNotice, ThemeSwitch, LikeButton, Prompt and VoiceCall share them. */
+   OfflineNotice, ThemeSwitch, LikeButton, Prompt, VoiceCall and Header share them. */
 
 type MarkProps = { className?: string }
 
@@ -171,6 +171,31 @@ function FolderMark({ open, className }: MarkProps & { open: boolean }) {
           moves,
           "[transform-origin:12px_19.5px]",
           !open && "[transform:skewX(16deg)] opacity-0"
+        )}
+      />
+    </svg>
+  )
+}
+
+/** Three lines, of which the outer two cross and the middle one goes. */
+function MenuMark({ open, className }: MarkProps & { open: boolean }) {
+  return (
+    <svg data-slot="mark" {...drawing} className={cn(size, className)}>
+      <path
+        d="M5 7h14"
+        className={cn(
+          moves,
+          "[transform-origin:12px_7px]",
+          open && "[transform:translateY(5px)_rotate(45deg)]"
+        )}
+      />
+      <path d="M5 12h14" className={cn(moves, open && "opacity-0")} />
+      <path
+        d="M5 17h14"
+        className={cn(
+          moves,
+          "[transform-origin:12px_17px]",
+          open && "[transform:translateY(-5px)_rotate(-45deg)]"
         )}
       />
     </svg>
@@ -459,6 +484,7 @@ export {
   EyeMark,
   FolderMark,
   HeartMark,
+  MenuMark,
   MicMark,
   PresenceMark,
   SearchMark,

@@ -4447,10 +4447,16 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "@mystic/action-row",
         "@mystic/button",
+        "@mystic/colors",
         "@mystic/drawer",
         "@mystic/icons",
-        "@mystic/popup"
+        "@mystic/list",
+        "@mystic/marks",
+        "@mystic/motion",
+        "@mystic/popup",
+        "@mystic/scope"
       ],
       "type": "registry:ui",
       "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/header.md",
@@ -4459,6 +4465,11 @@
           "path": "registry/mystic/ui/header.tsx",
           "type": "registry:ui",
           "target": "@components/mystic/header.tsx"
+        },
+        {
+          "path": "registry/mystic/ui/header-window.tsx",
+          "type": "registry:ui",
+          "target": "@components/mystic/header-window.tsx"
         }
       ]
     },

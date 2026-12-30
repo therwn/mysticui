@@ -82,7 +82,7 @@
 | Breadcrumb | Takes `items` and folds them by itself |
 | LanguageSelect | Takes codes and knows the names. No flags |
 | Sidebar | A `SidebarFrame` around it and the page, and rows that are all `SidebarItem`, without `SidebarProvider`, `SidebarMenu` or `useSidebar` |
-| Header | NavigationMenu with its bar and the menu for phones, with the `actions` in both |
+| Header | NavigationMenu with its bar in six shapes and the menu for phones, with the `actions` in both |
 | BottomBar | Goes into the layout with `className="md:hidden"`, and its items are links |
 | TableOfContents | Takes `items`, or reads the headings itself. What scrolls beside it gets no ScrollBar |
 | Stepper | Takes `steps` as data and a `StepperContent` for each. You hold its `value` |
