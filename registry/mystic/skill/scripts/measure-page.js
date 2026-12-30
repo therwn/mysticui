@@ -128,6 +128,10 @@ globalThis.measurePage = () => {
       else if (wide && middle < 0.38)
         look.push(`The words of the first screen have their middle at ${percent} of the window. They belong at 38 to 46%.`)
     }
+    // What is drawn in a canvas has no place that can be read. It may not have come up yet
+    const drawn = [...first.querySelectorAll("canvas")].find((one) => box(one).top < 160 && box(one).width > innerWidth * 0.6)
+    if (header && drawn)
+      look.push(`The first screen is drawn in a canvas. Look at it: words or things in it begin ${wide ? 96 : 32}px or more below the words of the navigation too.`)
     if (wide && beside) {
       const starts = Math.abs(words.top - beside.top)
       const middles = Math.abs(words.top + words.bottom - beside.top - beside.bottom) / 2
@@ -223,7 +227,11 @@ globalThis.measurePage = () => {
       if (one.matches("button, input, a") || isPicture(one)) return true
       return !clear(getComputedStyle(one).backgroundColor)
     })
-    const inside = [...textsIn(section), ...parts.map(box)].filter((at) => at.top >= all.top - 1 && at.bottom <= all.bottom + 1)
+    // What stays in the window while one scrolls comes to rest at the end of what it lies in
+    const rests = [...section.querySelectorAll("*")]
+      .filter((one) => getComputedStyle(one).position === "sticky" && seen(one))
+      .map((one) => ({ ...box(one), bottom: box(one.parentElement).bottom - parseFloat(getComputedStyle(one.parentElement).paddingBottom) }))
+    const inside = [...textsIn(section), ...parts.map(box), ...rests].filter((at) => at.top >= all.top - 1 && at.bottom <= all.bottom + 1)
     const heading = [...section.querySelectorAll("h2, h3")].find(seen)
     const first = Math.min(all.bottom, ...inside.map((at) => at.top))
     return {

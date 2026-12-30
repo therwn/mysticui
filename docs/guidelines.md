@@ -81,10 +81,9 @@ Nothing is put together from parts such as `SelectTrigger`, `SelectItem`, `Dialo
 | LikeButton | `count` is without the own like. Takes it back when the promise of `onLikedChange` fails |
 | FloatingButton | Fixed in the corner. `actions` as data |
 | Checkbox, Switch | `label` is built in |
-| RadioGroup | `label` and `options` |
 | ChoiceCards | `options` with `icon`, `description` and `note` |
 | TransferList | `options` and `value` as data. One press moves a row |
-| Select | `options` |
+| RadioGroup, Select | `label` and `options` |
 | Combobox | The same `options` as Select. `multiple` makes it a multi-select |
 | CountrySelect | Takes two letters and knows names and flags. No flag emojis |
 | NestedSelect | `options` inside `options`, and the value is the whole way as an array |
@@ -113,22 +112,21 @@ Nothing is put together from parts such as `SelectTrigger`, `SelectItem`, `Dialo
 | Drawer | The parts of Dialog and a `side`, also for a Sheet |
 | Menu | DropdownMenu. `MenuSub` and groups take a `label`, rows take `icon` and `shortcut` as props. Every row of a menu has an `icon` or none has: a single one is an `endIcon` |
 | Menubar | `MenubarMenu` takes its word as `label`, and the rows of Menu as children. |
-| ContextMenu | A trigger and a content of its own, with the rows of Menu |
-| Command | `groups` as data |
+| ContextMenu | Its own trigger and content, with the rows of Menu |
+| Command, Tree | `groups`, or `items`, as data |
 | ConfirmPopover | AlertDialog for one row. Goes around the Button and waits for the promise of `onConfirm` |
-| Tooltip, HoverCard | `content`. Wraps the button or the link, without a trigger |
+| Tooltip, HoverCard | `content`. Wraps the button or the link |
 | Tour | `steps` with a selector each, without `driver.js` |
 | Toast | `toast()` comes from `@/components/mystic/toast`, not from `sonner` |
 | Alert | `title`, `tone` and `action` |
 | Banner | Goes first in the root layout. `remember="name"` closes it for good |
 | Card | `title`, `description` and `action` |
-| AccordionItem | `title` |
 | ReadMore | Goes around the whole text and measures it. Without `line-clamp` |
 | Badge | A `tone`, not a `variant` |
 | Avatar | `name` and `src` |
-| StatusDot | Goes around an Avatar as its parent, not inside it. Takes a `status`, not a color |
+| StatusDot | Goes around an Avatar. Takes a `status`, not a color |
 | Kbd | `keys="mod+k"` for the whole combination. Listens with `onPress` |
-| Separator | Takes a word as its child. Decides nothing about the space around it |
+| Separator | Takes a word as its child. Adds no space |
 | ScrollArea | A `label`, and its padding as `contentClassName`. Its bar is built in |
 | Table | `columns` and `rows` as data. Sorts and selects by itself |
 | DetailsList | `items` with `label` and `value`. A missing value says "Not set" by itself |
@@ -143,8 +141,6 @@ Nothing is put together from parts such as `SelectTrigger`, `SelectItem`, `Dialo
 | MasonryGrid | Goes around the cards, each with a `key`. `minWidth` instead of a number of columns |
 | Splitter | What shadcn calls Resizable. Two children. `minStart` and `minEnd` are pixels |
 | RelativeTime, Countdown | Take a moment, not a distance, and go on by themselves. No `setInterval`, no `date-fns` |
-| Tree | `items` as data |
-| Pagination | `page` and `count` |
 | PageDots | Counts from 0. In a Carousel they are there already |
 | Breadcrumb | `items`. Folds them by itself |
 | LanguageSelect | Takes codes and knows the names. No flags |
@@ -156,12 +152,12 @@ Nothing is put together from parts such as `SelectTrigger`, `SelectItem`, `Dialo
 | Skeleton | Goes into a `SkeletonGroup` together with what it stands for |
 | Spinner | Only where no `status` and no Skeleton fits. `size` is `"sm"`, `"md"` or `"lg"` |
 | LoadingBar | Once in the root layout, with `page={usePathname()}`. No `nprogress` |
-| OfflineNotice | Once in the root layout. Listens to the browser itself |
+| OfflineNotice | Once in the root layout |
 | PullToRefresh | `onRefresh` returns a promise. Works on touch only |
 | EmptyState | `title`, `description` and `icon`. Its buttons are its children |
 | CodeBlock | `code` and `language`, or `files`. Colors them itself, without Shiki |
 | Highlight | Takes the text as children and `words` as typed. Finds words without their accents |
-| JsonView | Takes the data as `value`, not a text of it. `depth` levels are open at first |
+| JsonView | The data as `value`, not as text. `depth` levels are open at first |
 | LogView | `lines` as texts or as `{ text, level, time }`. Follows the end by itself |
 | QRCode | `value`. Draws an accessible picture. No dark version of it |
 | Prompt | Has files, send and stop. More goes behind its plus with `add`, a microphone is `dictate`, folder and branch go `below` |
@@ -213,7 +209,7 @@ For a page that presents a company, a product or an event to people who do not k
 - **Let them try it.** At least one section works, made from the components.
 - **Every section moves.** What it shows happens in front of one, also with prices, questions and contact, each in a way of its own. It starts when a good part is in view. What never ends in life, such as orders that come in, goes on, the rest can be played again or moved by hand. Titles and texts do not fade in.
 - **First the cause, then the answer.** Something is pressed or arrives, and what follows comes out of that place: a night is lit, then the price counts. The scene answers too: the boat that was booked lies on the water.
-- **One thing stays.** It keeps its place or travels to its new one while the rest changes: the pressed picture becomes that of the next page, the picked days the head of the bill. What is new comes last.
+- **One thing stays.** It keeps its place or travels to its new one while the rest changes: the pressed picture becomes that of the next page, the picked days the head of the bill. It is one thing on the way, never two sizes that fade over each other, and passes below the navigation. What is new comes last.
 - **One large movement at a time.** It takes 0.5 to 0.8s, then there is a second or more to read. In a row the first takes its time and the others come faster.
 - **A story told step by step.** Scrolling chooses the step, half a window for each, back and forth, and so do its titles. The step plays by itself in about a second: tied to the hand it crawls and stays half done. Only a line of progress follows directly. With less motion each step is a finished picture.
 - **It answers.** What one points at changes from where the pointer came in, and back when it leaves. Beside a list the new picture pushes the old one out, without those of the rows in between. On touch a press does it.
@@ -263,12 +259,12 @@ Work it out before the page.
 - **Draw it live.** What follows the hand is drawn anew each time, never a row of still pictures, which jump.
 - **The ground.** One strong color, two or three colors that lie close to each other, or one moving material such as cloth, calm where the words lie. Measure the contrast at its brightest place. Not: a gradient from purple to pink, glowing clouds, a grid that fades out, floating particles.
 - **Four things to read.** The navigation, the title, one line and the main action, with a second action beside it at most. The title says in four to ten words what one gets. The words never wait for the scene.
-- **Eye level.** The picture decides where things stand: words in its calm part, a panel where it is empty. Title and panel begin on one line. Their middle lies a little above that of the window, at 38 to 46%, with 96px or more below the words of the navigation, on a phone 32px. What lies below the title counts with it. In a large window the picture grows too, or the space around it.
+- **Eye level.** The picture decides where things stand: words in its calm part, a panel where it is empty. Title and panel begin on one line. Their middle lies a little above that of the window, at 38 to 46%, with 96px or more below the words of the navigation, on a phone 32px, also for words in the picture. What lies below the title counts with it. In a large window the picture grows too, or the space around it.
 - **Words in the picture.** The title may be a part of it, such as letters on a sign, if it stays text and nothing passes before it.
 - **A panel that answers.** A small panel with real data may lie on the picture, which shows what one picks in it.
 - **It never stands still.** It opens in one or two seconds, and then goes on: the wheel turns, the next case comes in, the cloth flows. A story lasts at least 15 seconds before it begins again. What crosses the window has a calm curve of its own, not the spring. Nothing blinks or bounces. One press pauses the whole page, with a button at each scene that goes on. It rests out of sight, and with reduced motion one sees the finished picture.
 - **Nothing in the way.** What swings, opens or passes never covers words, fields or buttons. Try each case.
-- **Smooth from the start.** Compile shaders beside the page, with `KHR_parallel_shader_compile`, and show a still picture of the scene until then. A second scene starts less than a screen away. Draw soft things with gradients, not with blur. What never changes is a finished file, never calculated in the browser. What moves is drawn only while it changes and is in sight, and sizes are read when the window changes, not in each frame.
+- **Smooth from the start.** Compile shaders beside the page, with `KHR_parallel_shader_compile`: ask for nothing but `COMPLETION_STATUS_KHR` until it is true, since `LINK_STATUS` stops the page for seconds, and show a still picture of the scene until then. A second scene starts less than a screen away. Draw soft things with gradients, not with blur. What never changes is a finished file, never calculated in the browser. What moves is drawn only while it changes and is in sight, and sizes are read when the window changes, not in each frame.
 - **On a phone.** First words and action, then the picture, then the panel. The picture is cut or turned to fit, not made small.
 - **Look at it.** Take pictures at the start, after two and six seconds, and on a phone. Is it clear without the words?
 - **Measure it.** Run `scripts/measure-page.js`, also at mysticui.com/docs/measure-page.js, on every page of the site, at each size it names, until it finds nothing. Its `measurePage.pauses()` finds where the picture stands still for more than 50ms, over a full round of all that moves, in a new profile. `measurePage.moves()` names the sections in which nothing moves.
