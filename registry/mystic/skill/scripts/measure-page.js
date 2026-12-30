@@ -4,9 +4,9 @@
  * It also finds what looks the same on every site: the bar of the browser, and links that only get a line under the
  * pointer. The rules are in ../rules/first-screen.md and ../rules/sites.md.
  *
- * Run all of it in the browser on the finished page, in the console or with the tool that runs code on a page, at
- * 1440x900, 1920x1080, 2560x1300, 1280x720 and 390x844, at the top of the page. It changes nothing and sends nothing. The answer is a text: what is
- * wrong, by how much, and what it should be. "Look" is something it cannot decide.
+ * Run all of it in the browser on every finished page of the site, in the console or with the tool that runs code on a
+ * page, at 1440x900, 1920x1080, 2560x1300, 1280x720 and 390x844, at the top of the page. It changes nothing and sends
+ * nothing. The answer is a text: what is wrong, by how much, and what it should be. "Look" is something it cannot decide.
  */
 ;(() => {
   const wide = innerWidth >= 1024
@@ -83,6 +83,16 @@
       .sort((a, b) => a.top - b.top)
     for (const at of inColumn) if (at.top - words.bottom <= 64) words.bottom = Math.max(words.bottom, at.bottom)
 
+    // Without anything beside it, a panel or a picture right below the title belongs to it, as far as one sees it
+    const under =
+      !beside &&
+      [...first.querySelectorAll("*")]
+        .filter((one) => !one.contains(title) && !inHeader(one) && seen(one))
+        .filter((one) => isPicture(one) || !clear(getComputedStyle(one).backgroundColor))
+        .map(box)
+        .filter((at) => at.width > innerWidth * 0.2 && at.height > 160 && at.top >= box(title).bottom - 8 && at.top < innerHeight * 0.8)
+        .reduce((end, at) => Math.max(end, Math.min(at.bottom, innerHeight)), 0)
+
     const top = Math.min(words.top, beside?.top ?? Infinity)
     const bottom = Math.max(words.bottom, beside?.bottom ?? 0)
     const which = beside && beside.top < words.top ? "the panel or picture beside the title" : "the title"
@@ -94,7 +104,7 @@
       const least = wide ? 96 : 32
       if (end && top - end < least - 2)
         wrong.push(`Below the navigation: ${px(top - end)} from its words to ${which}. At least ${least}px.`)
-      const middle = (top + bottom) / 2 / innerHeight
+      const middle = (top + Math.max(bottom, under || 0)) / 2 / innerHeight
       const percent = `${Math.round(middle * 100)}%`
       if (wide && beside) {
         const move = Math.abs(middle - 0.42) * innerHeight
@@ -102,8 +112,10 @@
           sure.push(`Eye level: the middle of the title and what is beside it is at ${percent} of the window. It belongs at 38 to 46%, so about ${px(move)} lower.`)
         if (middle > 0.46 && top - end > least + 16)
           sure.push(`Eye level: the middle of the title and what is beside it is at ${percent} of the window. It belongs at 38 to 46%, so about ${px(move)} higher.`)
-      } else if (wide && middle < 0.38)
-        look.push(`The words of the first screen have their middle at ${percent} of the window. That is right only above a picture. Otherwise they belong at 38 to 46%.`)
+      } else if (wide && under && middle < 0.38)
+        wrong.push(`Eye level: the middle of the title and what is below it is at ${percent} of the window. It belongs at 38 to 46%, so about ${px((0.42 - middle) * innerHeight)} lower. Let the picture grow, or the space above and below.`)
+      else if (wide && middle < 0.38)
+        look.push(`The words of the first screen have their middle at ${percent} of the window. They belong at 38 to 46%.`)
     }
     if (wide && beside) {
       const starts = Math.abs(words.top - beside.top)
@@ -140,9 +152,26 @@
     }
     if (stays && ![...layers, ...links.flatMap((link) => [link, link.parentElement])].some(painted))
       look.push("The navigation stays, but has no ground here. It needs one as soon as something passes below it.")
+    const bar = layers.find((one) => painted(one) && one.offsetHeight < 120)
+    if (stays && bar) {
+      const { backgroundColor, boxShadow, borderBottomWidth, borderBottomColor, backdropFilter } = getComputedStyle(bar)
+      const alpha = (color) => (/^(rgb|hsl)a?\([^/]*$/.test(color) && color.split(",").length < 4 ? 1 : parseFloat(color.match(/[/,]\s*([\d.]+)\)$/)?.[1] ?? "1"))
+      // A shadow that lies inside, or can hardly be seen, keeps no edge
+      const outside = boxShadow.split(/,(?![^(]*\))/).some((one) => one !== "none" && !one.includes("inset") && alpha(one.match(/[a-z]+\([^)]*\)/)?.[0] ?? "") > 0.05)
+      const line = parseFloat(borderBottomWidth) > 0 && alpha(borderBottomColor) > 0.05
+      const same = [...document.querySelectorAll("main *")].filter((one) => {
+        if (one.offsetWidth < 240 || one.offsetHeight < 140 || getComputedStyle(one).backgroundColor !== backgroundColor) return false
+        const [at, own] = [box(one), box(bar)]
+        return seen(one) && at.left < own.right && at.right > own.left && !clear(backgroundColor)
+      })
+      const floats = bar.offsetWidth < innerWidth - 8
+      if (floats && same.length && !outside && !line && backdropFilter === "none")
+        wrong.push(`The navigation has the color of ${same.length} cards that pass below it, so its edge gets lost there. Give it a line and a soft shadow. If it gets them as soon as one scrolls, this is fine.`)
+    }
     if (wide) {
       const buttons = links.filter((link) => painted(link) && link.textContent.trim().length > 1)
-      if (!buttons.some((link) => link.getAttribute("aria-current") === null))
+      // On its own page it may be marked, like the word of any other page
+      if (!buttons.some((link) => link.getAttribute("aria-current") === null || link === links.at(-1)))
         wrong.push("The navigation has no main action. Put what people came to do at its end, as a button.")
       const holder = (link) => [link, ...link.querySelectorAll("*")].findLast((one) => [...one.childNodes].some((node) => node.nodeType === 3 && node.data.trim())) ?? link
       const words = links

@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/mystic/button"
 import {
   Drawer,
+  DrawerActions,
   DrawerBody,
   DrawerClose,
   DrawerContent,
@@ -23,6 +24,8 @@ type HeaderProps = Omit<React.ComponentProps<"header">, "children"> & {
   logo?: React.ReactNode
   /** What is always in view at the end: a search, one or two buttons. */
   actions?: React.ReactNode
+  /** The buttons at the bottom of the menu where there is little room. Without it, the `actions` again. */
+  menuActions?: React.ReactNode
   /** Names the navigation for screen readers. */
   label?: string
   /** Where there is little room: the name of the button that opens everything, and its title. */
@@ -36,6 +39,7 @@ type HeaderProps = Omit<React.ComponentProps<"header">, "children"> & {
 function Header({
   logo,
   actions,
+  menuActions = actions,
   label = "Main",
   menuLabel = "Menu",
   closeLabel = "Close",
@@ -104,7 +108,11 @@ function Header({
           {actions}
           {children ? (
             <div className="@3xl/header:hidden">
-              <Everything title={menuLabel} closeLabel={closeLabel}>
+              <Everything
+                title={menuLabel}
+                closeLabel={closeLabel}
+                actions={menuActions}
+              >
                 {children}
               </Everything>
             </div>
@@ -119,13 +127,19 @@ function Header({
 function Everything({
   title,
   closeLabel,
+  actions,
   children,
 }: {
   title: string
   closeLabel: string
+  actions?: React.ReactNode
   children: React.ReactNode
 }) {
   const [open, setOpen] = React.useState(false)
+  // It has done its work once it leads somewhere
+  const leave = ({ target }: React.MouseEvent) => {
+    if (target instanceof Element && target.closest("a[href]")) setOpen(false)
+  }
   return (
     <Drawer open={open} onOpenChange={setOpen}>
       <Button
@@ -137,17 +151,12 @@ function Everything({
         onClick={() => setOpen(true)}
       />
       <DrawerContent title={title}>
-        <DrawerBody
-          className="gap-0"
-          onClick={(event) => {
-            // It has done its work once it leads somewhere
-            const { target } = event
-            if (target instanceof Element && target.closest("a[href]"))
-              setOpen(false)
-          }}
-        >
+        <DrawerBody className="gap-0" onClick={leave}>
           <PlaceContext value="drawer">{children}</PlaceContext>
         </DrawerBody>
+        {actions ? (
+          <DrawerActions onClick={leave}>{actions}</DrawerActions>
+        ) : null}
         <DrawerClose
           aria-label={closeLabel}
           className="absolute end-1 -top-1"
@@ -268,7 +277,9 @@ function HeaderLink({
       row,
       // Two lines make a 60px row
       description && "py-[calc(0.625rem+var(--mystic-half))]",
-      place === "drawer" && "px-(--mystic-pad)",
+      // Larger, for a thumb
+      place === "drawer" &&
+        "min-h-[calc(3rem+var(--mystic-step))] px-(--mystic-pad) text-[1.0625rem]/6 tracking-[-0.01em] pointer-coarse:min-h-[calc(3rem+var(--mystic-step))]",
       className
     ),
     children: (

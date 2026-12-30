@@ -14,6 +14,7 @@ import { Header, HeaderLink, HeaderMenu } from "@/components/mystic/header"
 |---|---|---|---|---|
 | `logo` | `Header` | `ReactNode` | | Usually a link to the first page |
 | `actions` | `Header` | `ReactNode` | | At the end, always in view. One or two Buttons in their normal size |
+| `menuActions` | `Header` | `ReactNode` | the `actions` | The buttons at the bottom of the menu on a phone. `null` for none |
 | `label` | `Header` | `string` | `"Main"` | The name of the navigation for screen readers |
 | `menuLabel`, `closeLabel` | `Header` | `string` | `"Menu"`, `"Close"` | The two buttons it has where there is little room |
 | `className` | `Header` | `string` | | For its place: `sticky top-3 z-40` |
@@ -28,8 +29,9 @@ import { Header, HeaderLink, HeaderMenu } from "@/components/mystic/header"
 
 - It is what shadcn/ui calls NavigationMenu, with the bar around it. There is no `NavigationMenuList`, `NavigationMenuItem`, `NavigationMenuTrigger` or `NavigationMenuContent`: `HeaderLink`s and `HeaderMenu`s go directly into `Header`.
 - The same `HeaderLink` is a word in the bar, a row in a `HeaderMenu`, and a row in the drawer. Write every link once. Do not build a second menu for phones.
-- Narrower than 768px, a button with the name `menuLabel` opens everything in a drawer. It goes by the width of the Header itself, not of the window. With two `actions`, hide the less important one where it is narrow, by the same width: `className="@max-lg/header:hidden"`. The logo, one button and the menu have to fit 300px.
+- Narrower than 768px, a button with the name `menuLabel` opens everything in a drawer, with large rows and the `actions` once more at its bottom. It goes by the width of the Header itself, not of the window. With two `actions`, hide the less important one where it is narrow, by the same width: `className="@max-lg/header:hidden"`. In the drawer it is there again. Pass `menuActions` if a search is among the `actions`, or if the main button is quiet in the bar: in the menu it has its color. The logo, one button and the menu have to fit 300px.
 - It does not place itself. Give it `className="sticky top-3 z-40"` and the page the usual space at the sides, so it floats with 12px above it.
+- Where cards of the same color pass below it, its edge gets lost. Give it a line and a soft shadow: `className="[&_[data-slot=header-bar]]:shadow-[0_0_0_1px_rgb(20_22_30/0.08),0_0.5rem_1.5rem_-0.5rem_rgb(20_22_30/0.22)]"`.
 - Menus open when they are pointed at, and with a click or Enter. Links inside them close the panel.
 - Only links go into a menu. Things that act belong in a Menu, and a search in `actions`.
 - Descriptions are one short line. If one link of a menu has one, all of them do. Two columns from four links on.

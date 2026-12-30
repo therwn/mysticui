@@ -5,7 +5,7 @@
 | Button | `variant="danger"`, not `"destructive"`. No `asChild`, no `isLoading`: `status="loading"` |
 | ToggleGroup | A segmented control. Takes `options`, without `ToggleGroupItem`, and `multiple` instead of `type` |
 | ThemeSwitch | Works without `next-themes` and a provider. Its script goes into the head of the root layout |
-| SplitButton | What shadcn builds from ButtonGroup and DropdownMenu. `menu` takes the rows alone |
+| SplitButton | ButtonGroup and DropdownMenu in one. `menu` takes the rows alone |
 | ButtonGroup | Goes around Buttons and takes a `label`. For actions only: where one stays pressed it is a ToggleGroup, and with a menu a SplitButton |
 | Toolbar | Takes `tools` as groups of data, and folds what has no room. |
 | CopyButton | Takes the `text` and does the rest |
@@ -43,7 +43,7 @@
 | Dialog | `title` and `description` are props of `DialogContent`, without `DialogHeader` or `DialogTitle` |
 | Drawer | The parts of Dialog and a `side`, without `Sheet`, `SheetContent` or `DrawerHeader` |
 | Popover | `title` and `description` like Dialog |
-| Menu | What shadcn calls DropdownMenu. `MenuSub` and groups take a `label`, rows take `icon` and `shortcut` as props. Every row of a menu has an `icon` or none has: a single one is an `endIcon` |
+| Menu | DropdownMenu. `MenuSub` and groups take a `label`, rows take `icon` and `shortcut` as props. Every row of a menu has an `icon` or none has: a single one is an `endIcon` |
 | Menubar | `MenubarMenu` takes its word as `label`, and the rows of Menu as children. |
 | ContextMenu | A trigger and a content of its own. Its rows are those of Menu |
 | Command | Takes `groups` as data, without `CommandInput` or `CommandItem` |
@@ -70,8 +70,8 @@
 | SortableList | Takes `items` and a function for a row, without `dnd-kit` |
 | VirtualList | Takes `items` and a function that draws one row. Needs a height, and rows without margins |
 | InfiniteList | `onMore` returns a promise, and a failed one becomes a line with a button. Rows are your own `<li>`s |
-| Carousel | Takes the slides as children, without `CarouselContent` or `CarouselItem`. `controls` is `"dots"` or `"arrows"`, in the middle and never both. No autoplay and no loop |
-| Image | Takes `width` and `height` only for the proportion. Its size on the page is that of its parent, or of `className`. `render` takes the `Image` of Next.js |
+| Carousel | Takes the slides as children, without `CarouselContent` or `CarouselItem`. `controls` is `"dots"` or `"arrows"`, in the middle, never both. No autoplay and no loop |
+| Image | Takes `width` and `height` only for the proportion. Its size is that of its parent, or of `className`. `render` takes the `Image` of Next.js |
 | MasonryGrid | Goes around the cards, each with a `key`. `minWidth` instead of a number of columns |
 | Splitter | What shadcn calls Resizable. Two children. `minStart` and `minEnd` are pixels |
 | LiveNumber | Takes a `value` and rolls to it. Does not count up from zero |
@@ -82,9 +82,9 @@
 | Breadcrumb | Takes `items` and folds them by itself |
 | LanguageSelect | Takes codes and knows the names. No flags |
 | Sidebar | A `SidebarFrame` around it and the page, and rows that are all `SidebarItem`, without `SidebarProvider`, `SidebarMenu` or `useSidebar` |
-| Header | What shadcn calls NavigationMenu, together with the bar around it and the drawer for phones |
+| Header | NavigationMenu with its bar and the menu for phones, with the `actions` in both |
 | BottomBar | Goes into the layout with `className="md:hidden"`, and its items are links |
-| TableOfContents | Takes `items`, or reads the headings itself. It shows where you are, so what scrolls beside it gets no ScrollBar |
+| TableOfContents | Takes `items`, or reads the headings itself. What scrolls beside it gets no ScrollBar |
 | Stepper | Takes `steps` as data and a `StepperContent` for each. You hold its `value` |
 | Skeleton | Goes into a `SkeletonGroup` together with what it stands for |
 | Spinner | Only where nothing else fits: a button has `status`, content a Skeleton. `size` is `"sm"`, `"md"` or `"lg"` |
@@ -97,7 +97,7 @@
 | JsonView | Takes the data as `value`, not a text of it. `depth` levels are open at first |
 | LogView | Takes `lines` as texts or as `{ text, level, time }`. Follows the end by itself |
 | QRCode | Takes `value` and draws an accessible picture. No dark version of it |
-| Prompt | The whole field of an assistant, with its files and its send and stop button. More to add goes behind its plus with `add`, a microphone comes with `dictate`, the folder and the branch go `below` |
+| Prompt | The whole field of an assistant, with files, send and stop. More to add goes behind its plus with `add`, a microphone comes with `dictate`, the folder and the branch go `below` |
 | Answer | Takes the whole `text` so far as Markdown: no `react-markdown`, no typewriter effect |
 | Thinking | Takes `steps` or `text` and folds by itself |
 | Conversation | Goes around the turns and scrolls by itself: no `scrollIntoView`. Its Prompt goes into `footer` |
@@ -131,7 +131,7 @@
 | Timeline | Takes `items` as data. `state` only for a plan, not for what has happened |
 | Filters | Holds plain data. Filter the rows with `passes`, or send `writeFilters` to the server |
 | Notifications, ActivityLog, WebStatus | Without a ground of their own: into a Card. Hold the data yourself |
-| ImageCompare | Two versions of the same picture. Two different ones stand next to each other |
+| ImageCompare | Two versions of one picture. Different ones stand side by side |
 | AI chat, Agent workspace, Voice call, Image studio | Whole screens from data. What belongs to a chat goes into `panels` of AI chat, not into a second column of your own. Use one before you put a chat together from its parts. `h-dvh` by themselves, or `h-full` inside something |
 | Dashboard, Analytics, Status page | Whole screens from data as well. A panel of the Dashboard is a Card already |
 | Icons | From `@/components/mystic/icons`, such as `BellIcon`, not from `lucide-react` |

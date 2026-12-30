@@ -72,7 +72,7 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | Button | `variant="danger"`, not `"destructive"`. No `asChild`, no `isLoading`: `status="loading"` |
 | ToggleGroup | A segmented control. Takes `options`, without `ToggleGroupItem`, and `multiple` instead of `type` |
 | ThemeSwitch | Works without `next-themes` and a provider. Its script goes into the head of the root layout |
-| SplitButton | What shadcn builds from ButtonGroup and DropdownMenu. `menu` takes the rows alone |
+| SplitButton | ButtonGroup and DropdownMenu in one. `menu` takes the rows alone |
 | ButtonGroup | Goes around Buttons and takes a `label`. For actions only: where one stays pressed it is a ToggleGroup, and with a menu a SplitButton |
 | Toolbar | Takes `tools` as groups of data, and folds what has no room. |
 | CopyButton | Takes the `text` and does the rest |
@@ -110,7 +110,7 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | Dialog | `title` and `description` are props of `DialogContent`, without `DialogHeader` or `DialogTitle` |
 | Drawer | The parts of Dialog and a `side`, without `Sheet`, `SheetContent` or `DrawerHeader` |
 | Popover | `title` and `description` like Dialog |
-| Menu | What shadcn calls DropdownMenu. `MenuSub` and groups take a `label`, rows take `icon` and `shortcut` as props. Every row of a menu has an `icon` or none has: a single one is an `endIcon` |
+| Menu | DropdownMenu. `MenuSub` and groups take a `label`, rows take `icon` and `shortcut` as props. Every row of a menu has an `icon` or none has: a single one is an `endIcon` |
 | Menubar | `MenubarMenu` takes its word as `label`, and the rows of Menu as children. |
 | ContextMenu | A trigger and a content of its own. Its rows are those of Menu |
 | Command | Takes `groups` as data, without `CommandInput` or `CommandItem` |
@@ -137,8 +137,8 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | SortableList | Takes `items` and a function for a row, without `dnd-kit` |
 | VirtualList | Takes `items` and a function that draws one row. Needs a height, and rows without margins |
 | InfiniteList | `onMore` returns a promise, and a failed one becomes a line with a button. Rows are your own `<li>`s |
-| Carousel | Takes the slides as children, without `CarouselContent` or `CarouselItem`. `controls` is `"dots"` or `"arrows"`, in the middle and never both. No autoplay and no loop |
-| Image | Takes `width` and `height` only for the proportion. Its size on the page is that of its parent, or of `className`. `render` takes the `Image` of Next.js |
+| Carousel | Takes the slides as children, without `CarouselContent` or `CarouselItem`. `controls` is `"dots"` or `"arrows"`, in the middle, never both. No autoplay and no loop |
+| Image | Takes `width` and `height` only for the proportion. Its size is that of its parent, or of `className`. `render` takes the `Image` of Next.js |
 | MasonryGrid | Goes around the cards, each with a `key`. `minWidth` instead of a number of columns |
 | Splitter | What shadcn calls Resizable. Two children. `minStart` and `minEnd` are pixels |
 | LiveNumber | Takes a `value` and rolls to it. Does not count up from zero |
@@ -149,9 +149,9 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | Breadcrumb | Takes `items` and folds them by itself |
 | LanguageSelect | Takes codes and knows the names. No flags |
 | Sidebar | A `SidebarFrame` around it and the page, and rows that are all `SidebarItem`, without `SidebarProvider`, `SidebarMenu` or `useSidebar` |
-| Header | What shadcn calls NavigationMenu, together with the bar around it and the drawer for phones |
+| Header | NavigationMenu with its bar and the menu for phones, with the `actions` in both |
 | BottomBar | Goes into the layout with `className="md:hidden"`, and its items are links |
-| TableOfContents | Takes `items`, or reads the headings itself. It shows where you are, so what scrolls beside it gets no ScrollBar |
+| TableOfContents | Takes `items`, or reads the headings itself. What scrolls beside it gets no ScrollBar |
 | Stepper | Takes `steps` as data and a `StepperContent` for each. You hold its `value` |
 | Skeleton | Goes into a `SkeletonGroup` together with what it stands for |
 | Spinner | Only where nothing else fits: a button has `status`, content a Skeleton. `size` is `"sm"`, `"md"` or `"lg"` |
@@ -164,7 +164,7 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | JsonView | Takes the data as `value`, not a text of it. `depth` levels are open at first |
 | LogView | Takes `lines` as texts or as `{ text, level, time }`. Follows the end by itself |
 | QRCode | Takes `value` and draws an accessible picture. No dark version of it |
-| Prompt | The whole field of an assistant, with its files and its send and stop button. More to add goes behind its plus with `add`, a microphone comes with `dictate`, the folder and the branch go `below` |
+| Prompt | The whole field of an assistant, with files, send and stop. More to add goes behind its plus with `add`, a microphone comes with `dictate`, the folder and the branch go `below` |
 | Answer | Takes the whole `text` so far as Markdown: no `react-markdown`, no typewriter effect |
 | Thinking | Takes `steps` or `text` and folds by itself |
 | Conversation | Goes around the turns and scrolls by itself: no `scrollIntoView`. Its Prompt goes into `footer` |
@@ -198,7 +198,7 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | Timeline | Takes `items` as data. `state` only for a plan, not for what has happened |
 | Filters | Holds plain data. Filter the rows with `passes`, or send `writeFilters` to the server |
 | Notifications, ActivityLog, WebStatus | Without a ground of their own: into a Card. Hold the data yourself |
-| ImageCompare | Two versions of the same picture. Two different ones stand next to each other |
+| ImageCompare | Two versions of one picture. Different ones stand side by side |
 | AI chat, Agent workspace, Voice call, Image studio | Whole screens from data. What belongs to a chat goes into `panels` of AI chat, not into a second column of your own. Use one before you put a chat together from its parts. `h-dvh` by themselves, or `h-full` inside something |
 | Dashboard, Analytics, Status page | Whole screens from data as well. A panel of the Dashboard is a Card already |
 | Icons | From `@/components/mystic/icons`, such as `BellIcon`, not from `lucide-react` |
@@ -214,8 +214,8 @@ For a page that presents a company, a product or an event to people who do not k
 - **Every section moves.** What it shows happens in front of one, also with prices, questions and contact, each in a way of its own: rows arrive and are ticked off, a month closes, a line grows to its length. It starts when a good part is in view, never with the scrolling. What never ends in life, such as orders that come in, goes on, the rest can be played again or moved by hand. Titles and texts do not fade in.
 - **It answers.** What one points at does something of its own: a door opens a little.
 - **Navigation fits the site.** A bar over the full width for many pages, a floating one over a picture or a strong color, name and links as separate parts, an island at the upper edge for one small product, only name and menu button for a studio or a hotel. Bare words without a ground are rare.
-- **It stays at hand.** It stays, or comes back when one scrolls up, with a ground, readable over every section. What one jumps to stops below it. Only a page with one form lets it go.
-- **What is in it.** 56 to 72px high, four to seven words of 14 to 16px, 24 to 32px apart, the one of this place marked, and the main action: quiet while the same one is in view, then in its color. A menu opens only where pages lie below a word, as in Header, with a picture or news beside them. On a phone: name, main action, menu button, and in the menu large rows with the action at the bottom.
+- **It stays at hand.** It stays, or comes back when one scrolls up, with a ground, readable over every section. Where cards of the same color pass below it, a line and a soft shadow keep its edge. What one jumps to stops below it. Only a page with one form lets it go.
+- **What is in it.** 56 to 72px high, four to seven words of 14 to 16px, 24 to 32px apart, the one of this place marked, and the main action: quiet while the same one is in view, then in its color. A menu opens only where pages lie below a word, as in Header, with a picture or news beside them. On a phone: name, main action, menu button. The menu has large rows and the action at its bottom.
 - **Links stay quiet.** In 0.2s a word goes from 70% to full strength or back, takes a color of the site, or gets a faint ground. Choose one for the navigation by the design. No line below every word, and no show. Inside a text a link always has its line.
 - **No box waits empty.** What waits for a choice shows an example of what comes.
 - **The idea comes back.** What the first screen is made of returns in two or three places.
@@ -257,14 +257,14 @@ Work it out before the page.
 - **Draw it live.** What follows the hand is drawn anew each time, never a row of still pictures, which jump.
 - **The ground.** One strong color, two or three colors that lie close to each other, or one moving material such as cloth, calm where the words lie. Measure the contrast at its brightest place. Not: a gradient from purple to pink, glowing clouds, a grid that fades out, floating particles.
 - **Four things to read.** The navigation, the title, one line and the main action, with a second action beside it at most. The title says in four to ten words what one gets. The words never wait for the scene.
-- **Eye level.** The picture decides where things stand: words in its calm part, a panel where it is empty. Title and panel begin on one line. Their middle lies a little above that of the window, at 38 to 46%, with 96px or more below the words of the navigation, on a phone 32px. Only words above a picture stand higher. In a large window the picture grows too.
+- **Eye level.** The picture decides where things stand: words in its calm part, a panel where it is empty. Title and panel begin on one line. Their middle lies a little above that of the window, at 38 to 46%, with 96px or more below the words of the navigation, on a phone 32px. What lies below the title counts with it. In a large window the picture grows too, or the space around it.
 - **A panel that answers.** A small panel with real data may lie on the picture, which shows what one picks in it.
 - **It never stands still.** It opens in one or two seconds, and then goes on: the wheel turns, the next case comes in, the cloth flows. A story lasts at least 15 seconds before it begins again. What crosses the window has a calm curve of its own, not the spring. Nothing blinks or bounces. One press pauses the whole page, with a button at each scene that goes on. It rests out of sight, and with reduced motion one sees the finished picture.
 - **Nothing in the way.** What swings, opens or passes never covers words, fields or buttons. Try each case.
 - **Smooth from the start.** Compile shaders beside the page, with `KHR_parallel_shader_compile`, and show a still picture of the scene until then. A second scene starts less than a screen away. Draw soft things with gradients, not with blur.
 - **On a phone.** First words and action, then the picture, then the panel. The picture is cut or turned to fit, not made small.
 - **Look at it.** Take pictures at the start, after two and six seconds, and on a phone. Is it clear without the words?
-- **Measure it.** Run `scripts/measure-page.js`, also at mysticui.com/docs/measure-page.js, in the open page at each size it names, until it finds nothing.
+- **Measure it.** Run `scripts/measure-page.js`, also at mysticui.com/docs/measure-page.js, on every page of the site, at each size it names, until it finds nothing.
 
 ## Real content
 
