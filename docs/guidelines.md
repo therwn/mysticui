@@ -93,10 +93,10 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | CurrencyField | Takes and gives a `number` in whole units, or `null`. Writes the currency itself, without a `format` |
 | TagField | Takes and gives words. With something to choose from, Combobox with `multiple` |
 | Form | No `react-hook-form`, `zod` resolver, `FormField` or `FormMessage`. Fields take part by their `name`, `rules` give a message, `onSubmit` gets `FormData` |
-| ColorPicker | A field that holds text such as `"#3b82f6"`. No Popover with a picker in it to build. `variant="detailed"` for editors, and `ColorPanel` has the tools without the field |
+| ColorPicker | A field that holds text such as `"#3b82f6"`. `variant="detailed"` for editors, and `ColorPanel` has the tools without the field |
 | MentionField | A Textarea that takes `options`. Its value is plain text, without ids or HTML in it. `tone` colors the names, and `MentionText` shows the text later |
 | EmojiPicker | Hands over a sign and writes nowhere. No `emoji-mart` |
-| Signature | Gives a picture as text for an `<img>`, without a canvas or a `ref` to read it from |
+| Signature | Gives a picture as text for an `<img>` |
 | Rating | Takes `label` and gives a number. `Stars` shows an average |
 | InlineEdit | Always a field, with `onSave`. No `editing` state, no Save and no Cancel |
 | NumberField | Takes and gives a `number`. Its `format` writes units and currencies |
@@ -114,7 +114,7 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | Menubar | `MenubarMenu` takes its word as `label`, and the rows of Menu as children. No trigger and no content |
 | ContextMenu | A trigger and a content of its own. Its rows are those of Menu |
 | Command | Takes `groups` as data, without `CommandInput` or `CommandItem` |
-| ConfirmPopover | What people build from AlertDialog for one row. Goes around the Button, and waits for the promise of `onConfirm`. No `open` to hold |
+| ConfirmPopover | What people build from AlertDialog for one row. Goes around the Button, and waits for the promise of `onConfirm`. |
 | Tooltip, HoverCard | One component that takes `content` and wraps the button or the link, without a trigger or a content part |
 | Tour | Takes `steps` with a selector each, without `driver.js` or a ref on what it shows |
 | Toast | `toast()` comes from `@/components/mystic/toast`, not from `sonner` |
@@ -122,7 +122,7 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | Banner | Goes first in the root layout. `remember="name"` closes it for good, without a cookie or an effect |
 | Card | Takes `title`, `description` and `action` |
 | AccordionItem | Takes `title` |
-| ReadMore | Goes around the whole text and measures it. Without `line-clamp`, and without a check how long it is |
+| ReadMore | Goes around the whole text and measures it. Without `line-clamp` |
 | Badge | Takes a `tone`, not a `variant` |
 | Avatar | Takes `name` and `src`, without `AvatarImage` or `AvatarFallback` |
 | StatusDot | Goes around an Avatar as its parent, not inside it. Takes a `status`, not a color |
@@ -142,8 +142,8 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | MasonryGrid | Goes around the cards, each with a `key`. `minWidth` instead of a number of columns |
 | Splitter | What shadcn calls Resizable. Two children, without a panel or a handle to write. `minStart` and `minEnd` are pixels |
 | LiveNumber | Takes a `value` and rolls to it. Does not count up from zero |
-| RelativeTime, Countdown | Take a moment, not a distance, and go on by themselves. No `setInterval`, no `date-fns`, no `useEffect` against a hydration warning |
-| Tree | Takes `items` as data, without a component for a row |
+| RelativeTime, Countdown | Take a moment, not a distance, and go on by themselves. No `setInterval`, no `date-fns` |
+| Tree | Takes `items` as data |
 | Pagination | Takes `page` and `count` |
 | PageDots | Counts from 0. In a Carousel they are there already |
 | Breadcrumb | Takes `items` and folds them by itself |
@@ -155,7 +155,7 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | Stepper | Takes `steps` as data and a `StepperContent` for each. You hold its `value` |
 | Skeleton | Goes into a `SkeletonGroup` together with what it stands for |
 | Spinner | Only where nothing else fits: a button has `status`, content a Skeleton. `size` is `"sm"`, `"md"` or `"lg"`, without a class for the size |
-| LoadingBar | Once in the root layout, with `page={usePathname()}`. No `nprogress` and no events of the router |
+| LoadingBar | Once in the root layout, with `page={usePathname()}`. No `nprogress` |
 | OfflineNotice | Once in the root layout. Listens to the browser itself |
 | PullToRefresh | `onRefresh` returns a promise. Works on touch only, so there is a button for the same thing as well |
 | EmptyState | Takes `title`, `description` and `icon`. Its buttons are its children |
@@ -167,7 +167,7 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 | Prompt | The whole field of an assistant, with its files and its send and stop button. More to add goes behind its plus with `add`, a microphone comes with `dictate`, the folder and the branch go `below` |
 | Answer | Takes the whole `text` so far as Markdown: no `react-markdown`, no typewriter effect |
 | Thinking | Takes `steps` or `text` and folds by itself |
-| Conversation | Goes around the turns and scrolls by itself: no `scrollIntoView` and no effect on the messages. Its Prompt goes into `footer` |
+| Conversation | Goes around the turns and scrolls by itself: no `scrollIntoView`. Its Prompt goes into `footer` |
 | ToolCalls | Takes all calls of one answer with their `status`, and for each the `tool` and its logo or an `icon`. Labels are sentences, not names of functions |
 | Sources | Goes around an Answer with `renderLink={sourceLink}` and its `SourceList`. The model writes normal links |
 | Branches | Each `content` is a whole Answer. A new answer is one more branch, the old one stays |
@@ -205,24 +205,26 @@ React components on Base UI and Tailwind CSS v4, installed as source with the sh
 
 ## Sites and landing pages
 
-For a page that presents a company, a product or an event to people who do not know it yet. What people work in there, such as a form or a table, keeps the other rules, otherwise these count.
+For a page that presents a company, a product or an event to people who do not know it yet. A form or a table on it keeps the other rules.
 
-- **Begin with the subject.** First write down in three sentences what people come for, what the product does or is made of, and what of it can be seen. Colors, font and "the first screen" come from them.
-- **A whole page.** Below it, six to ten sections down to the footer, in the order people ask: what does it do, can I try it, can I trust it, who uses it, what does it cost.
+- **Begin with the subject.** First write in three sentences what people come for, what the product does or is made of, and what of it can be seen. Colors, font and "the first screen" come from them.
+- **A whole page.** Six to ten sections down to the footer, in the order people ask: what does it do, can I try it, can I trust it, who uses it, what does it cost.
 - **No two sections alike.** Each has the form its content needs: a large picture, two halves, a list over the full width. A number is shown as what it counts. Never the same row of three cards twice, and no small label above every title.
 - **Let them try it.** At least one section works, made from the components: switch a rule on, and the payments follow.
 - **Every section moves.** What it shows happens in front of one, also with prices, questions and contact, each in a way of its own: rows arrive and are ticked off, a month closes, a line grows to its length. It starts when a good part is in view, never with the scrolling. What never ends in life, such as orders that come in, goes on, the rest can be played again or moved by hand. Titles and texts do not fade in.
 - **It answers.** What one points at does something of its own: a door opens a little.
+- **Links stay quiet.** In 0.2s a word goes from 70% to full strength or back, takes a color of the site, or gets a faint ground. Choose one for the navigation by the design. No line below every word, and no show. Inside a text a link always has its line.
 - **No box waits empty.** What waits for a choice shows an example of what comes.
-- **The idea comes back.** What the first screen is made of returns in two or three places, such as its material in the footer.
-- **Colors.** Take those of the project, or choose them from the subject. Two ways work: one bold color or two over whole sections, with black or white text and white between them, or a dark or light neutral ground with one or two signal colors. Not gray alone, and not blue or violet on near-black out of habit. Put them into the tokens, so that components follow. What is picked, the focus and errors stay as they are.
-- **Font.** If the project has none, a modern sans serif of normal width with 500 or 600 for the titles, and the same one for the text. No slab, no script, no poster letters. Not Inter, Poppins, Familjen Grotesk or Bricolage Grotesque: they come to mind for every subject. Set the real title in three, and keep one.
+- **The idea comes back.** What the first screen is made of returns in two or three places.
+- **Colors.** Take those of the project, or choose them from the subject. Two ways work: one bold color or two over whole sections, with black or white text and white between them, or a dark or light neutral ground with one or two signal colors. Not gray alone, and not blue or violet on near-black out of habit. Put them into the tokens. What is picked, the focus and errors stay as they are.
+- **Font.** If the project has none, a modern sans serif of normal width with 500 or 600 for the titles, and the same one for the text. No slab, no script, no poster letters. Not Inter, Poppins, Familjen Grotesk or Bricolage Grotesque. Set the real title in three, and keep one.
 - **Sizes.** The title has 56 to 104px, on a phone 34 to 48px, in two or three lines. Sections have 48 to 96px, on a phone 34 to 42px. The line height is about 1, the letters stand closer the larger they are, from -0.04em to -0.06em. Text has 17 to 20px, and nothing one has to read is below 16px, except in the components and in a small picture of the product.
 - **Space.** 96 to 168px from the end of a section to the next title, on a phone about 96px. Where the ground changes, 64 to 96px on each side. 8 to 12px between cards that belong together. A line of text has up to 65 letters.
-- **Wide windows.** Only grounds and scenes go to the edge. What one reads and uses is at most 1440px wide in the middle, with 48px or more at its sides, and 24 to 32px inside a large panel. A larger box gets more rows or larger ones, never more air between them, and no box is half empty. Look at 1440, 1920 and 2560px.
+- **Wide windows.** Only grounds and scenes go to the edge. What one reads and uses is at most 1440px wide in the middle, with 48px or more at its sides, and 24 to 32px inside a large panel. A larger box gets more rows or larger ones, never more air between them, and no box is half empty.
+- **A scrollbar of its own.** `<PageScrollBar />` from `@/components/mystic/scroll-area` at the end of `<body>`, never that of the browser. It has the color of the words beside it, or the one in `--mystic-bar-page`.
 - **The main action.** What people came to do is on the first screen, the thing itself if it is short: a search, a date, an amount. It has the strongest contrast, and comes back with the prices and at the end.
 - **A row of fields is one line.** Fields and button have one height and one middle: on the row, `--mystic-height-button` and `--mystic-radius-button` take the values of the fields. Nothing but an error stands below a single field: a hint goes into it, or into one line below the row.
-- **What belongs together lies on one ground.** What one sets stands beside what it changes: the number of pieces in the row of their price. Fields alone on the page look lost.
+- **What belongs together lies on one ground.** What one sets stands beside what it changes: the number of pieces in the row of their price.
 - **Every button can be seen.** A second one has a ground or a line of its own.
 - **Each offer stands for itself.** What one chooses between, such as plans, routes or rooms, has a ground of its own and a gap to the next, never one shared panel or a bare table. It has its price in large digits and a button of its own, and the buttons stand on one line.
 - **Voices.** One real sentence of a customer, large, with name, work and company. None given, none shown.
@@ -235,7 +237,7 @@ Work it out before the page.
 
 - **Understood in a second.** Picture and title together say what is offered. Show what everybody knows from this kind of product: its screen, the thing itself, the work it makes. No riddle, no play on words, no rare object.
 - **One idea.** It comes from what the product does or is made of, and the picture, the movement and the page below all use it.
-- **Choose from three.** Write down three of these that fit, each with what one would see and what would move. Take the one that shows the most of the product.
+- **Choose from three.** Write down three that fit, each with what one would see and what would move. Take what shows the most of the product.
 
 | What carries the screen | It fits | What one sees |
 |---|---|---|
@@ -248,16 +250,18 @@ Work it out before the page.
 
 - **Real material.** An interface from the components with real data, a photograph, a film, a render or a scene drawn live. A landscape or a thing put together from SVG shapes looks like clip art. If you cannot make a picture, take a direction that needs none.
 - **The product at work.** Show three to five cases with names, amounts and times, each to its end and slow enough to read along. One can press a case. The window keeps its size.
-- **An object.** It has thickness, a large soft light, and shadows where its parts lie above each other. It leans a few degrees towards the pointer, on a spring, and what one picks beside it comes forward. Simple bodies, cloth and glass can be drawn live with WebGL, anything else is a photograph or a render.
-- **Draw it live.** What follows the hand is drawn anew for each picture of the screen, never a row of still pictures, which jump.
+- **An object.** It has thickness, a large soft light, and shadows where its parts lie above each other. It leans a few degrees towards the pointer, on a spring, and what one picks beside it comes forward. Simple bodies, cloth and glass can be drawn live with WebGL, all else is a photograph or a render.
+- **Draw it live.** What follows the hand is drawn anew each time, never a row of still pictures, which jump.
 - **The ground.** One strong color, two or three colors that lie close to each other, or one moving material such as cloth, calm where the words lie. Measure the contrast at its brightest place. Not: a gradient from purple to pink, glowing clouds, a grid that fades out, floating particles.
-- **Four things to read.** A navigation without a box (Header has one, so build it yourself), the title, one line and the main action, with a second action beside it at most. The title says in four to ten words what one gets, and stands above the picture or low at the left. What begins highest, also a panel beside it, keeps 48 to 96px from the navigation, on a phone 32px or more, and both begin on one line. The words never wait for the scene.
-- **A panel that answers.** A small panel with real data may lie on the picture. What one picks in it, the picture shows.
-- **It never stands still.** It opens in one or two seconds, and then goes on: the wheel turns, the next case comes in, the cloth flows. What only moves after a press looks like a photograph. A story lasts at least 15 seconds before it begins again. What crosses the window has a calm curve of its own, not the spring. Nothing blinks or bounces. One press pauses the whole page, with a button at each scene that goes on. It rests out of sight, and with reduced motion one sees the finished picture.
+- **Four things to read.** A navigation without a box (Header has one, so build it yourself), the title, one line and the main action, with a second action beside it at most. The title says in four to ten words what one gets. The words never wait for the scene.
+- **Eye level.** The picture decides where things stand: words in its calm part, a panel where it is empty. Title and panel begin on one line. Their middle lies a little above that of the window, at 38 to 46%, with 96px or more below the words of the navigation, on a phone 32px. Only words above a picture stand higher. In a large window the picture grows too.
+- **A panel that answers.** A small panel with real data may lie on the picture, which shows what one picks in it.
+- **It never stands still.** It opens in one or two seconds, and then goes on: the wheel turns, the next case comes in, the cloth flows. A story lasts at least 15 seconds before it begins again. What crosses the window has a calm curve of its own, not the spring. Nothing blinks or bounces. One press pauses the whole page, with a button at each scene that goes on. It rests out of sight, and with reduced motion one sees the finished picture.
 - **Nothing in the way.** What swings, opens or passes never covers words, fields or buttons. Try each case.
-- **Smooth from the start.** Compile shaders beside the page, with `KHR_parallel_shader_compile`, and show a still picture of the scene until then. A second scene further down starts less than a screen away. Draw soft things with gradients, not with blur.
+- **Smooth from the start.** Compile shaders beside the page, with `KHR_parallel_shader_compile`, and show a still picture of the scene until then. A second scene starts less than a screen away. Draw soft things with gradients, not with blur.
 - **On a phone.** First words and action, then the picture, then the panel. The picture is cut or turned to fit, not made small.
 - **Look at it.** Take pictures at the start, after two and six seconds, and on a phone. Is it clear without the words?
+- **Measure it.** Run `scripts/measure-page.js`, also at mysticui.com/docs/measure-page.js, in the open page at each size it names, until it finds nothing.
 
 ## Real content
 
@@ -370,7 +374,7 @@ A card with a form, on both surfaces and in both themes:
 </Card>
 ```
 
-Mystic does not have everything. Then build it from the tokens, see "Tokens". For example, a field that holds more than Input does, such as the fixed end of an address. It lines up with Input: as high as every field, a small label on top, the message below.
+Mystic does not have everything. Then build it from the tokens, see "Tokens". Here a field with the fixed end of an address, that lines up with Input:
 
 ```tsx
 <div>
@@ -397,10 +401,10 @@ Mystic does not have everything. Then build it from the tokens, see "Tokens". Fo
 </div>
 ```
 
-To shake it on an error, call `shake(element)` from `@/lib/mystic-motion` on the `mystic-field` element. It is already there once any component is installed.
+To shake it on an error, call `shake(element)` from `@/lib/mystic-motion` on the `mystic-field` element.
 
 - **Focus.** A 2px line in `--mystic-ring`, 2px away from the control. `mystic-field` and `mystic-plate` with `data-pressable` have it built in. Everything else needs `outline-0 outline-offset-2 outline-(--mystic-ring) focus-visible:outline-2`. Do not fade the color. It is a neutral gray in both themes, above 3:1 contrast.
-- **Scrolling.** What scrolls up and down inside a surface shows that it does. Put `<ScrollBar />` from `@/components/mystic/list` right after the part that scrolls, in the same `relative` box, and give that part `[scrollbar-width:none]`. It is only there when something is hidden. For a menu that stays on the page, pass `quiet`: then it comes with the pointer. Select, Combobox, Menu, Popover, Command, Drawer and Sidebar have it already. For a part of your own there is ScrollArea, which also dissolves the ends. If you build one yourself and nothing in it takes the focus, it needs `tabIndex={0}`, `role="region"`, a name and `overscroll-contain`.
+- **Scrolling.** What scrolls up and down inside a surface shows that it does. Put `<ScrollBar />` from `@/components/mystic/list` right after the part that scrolls, in the same `relative` box, and give that part `[scrollbar-width:none]`. For a menu that stays on the page, pass `quiet`: then it comes with the pointer. The lists and windows of Mystic have it already. For a part of your own there is ScrollArea, which also dissolves the ends. If you build one yourself and nothing in it takes the focus, it needs `tabIndex={0}`, `role="region"`, a name and `overscroll-contain`.
 - **Not only under the pointer.** What shows itself with `group-hover` also does so with `group-focus-within`, and on touch it is always there: `pointer-coarse:opacity-100`.
 - **What folds comes back from the same place.** The button that folds a panel stays where it is and opens it again, only its label changes. Never put the only one into the panel, where it leaves with it. Where the panel lies over that button, it has a second one.
 - **Closed is out of reach.** What is hidden but stays on the page gets `inert`. With opacity alone, Tab still goes into it.
@@ -462,7 +466,7 @@ Open the page and look at it. Reading the code does not show these:
 7. **Reduced motion.** Everything still works, and nothing moves.
 8. **Round in round.** Where two round shapes lie close in each other, the outer corner is the inner one plus the space between them. Never the same corner twice.
 9. **Unkind content.** Long names, a missing value, none and one of something.
-10. **On a site.** The first screen shows the offer without words, and the page is full to its footer.
+10. **On a site.** The first screen shows the offer without words, the page is full to its footer, and `scripts/measure-page.js` finds nothing.
 11. **The rules that are broken most:** no shadow or glow out of habit, no blue on what is picked or in focus, no red fill on an error, no gray hover on a light plate, one primary button.
 
 Then send each file you wrote to `check_code` on the mystic-ui MCP server, if it is connected. Say what you did not look at instead of leaving it out. Without a browser that is all of the above.

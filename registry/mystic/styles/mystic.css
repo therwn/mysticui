@@ -622,6 +622,18 @@
     color-scheme: light;
   }
 
+  /* PageScrollBar stands in for the bar of the browser, where there is a pointer that can hold it */
+  @media (pointer: fine) and (forced-colors: none) and (scripting: enabled) {
+    :root:has([data-slot="page-scroll-bar"]) {
+      scrollbar-width: none;
+
+      /* Safari before 18.2 */
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+
   /* While a dialog or a drawer is open, the page does not scroll and its scrollbar leaves an empty strip.
      Nothing can cover that strip, it shows the root. So the root dims along with the backdrop */
   :root {

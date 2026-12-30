@@ -296,10 +296,18 @@ function pullAlong(
   const pull = (event: PointerEvent) => {
     const room = box.size - 2 * edge - held.size
     const at = (spot(event) - grab - box.start - edge) / room
-    if (sideways)
-      list.scrollLeft =
-        (rtl ? at - 1 : at) * (list.scrollWidth - list.clientWidth)
-    else list.scrollTop = at * (list.scrollHeight - list.clientHeight)
+    // At once, also on a page that glides to its links
+    list.scrollTo(
+      sideways
+        ? {
+            left: (rtl ? at - 1 : at) * (list.scrollWidth - list.clientWidth),
+            behavior: "instant",
+          }
+        : {
+            top: at * (list.scrollHeight - list.clientHeight),
+            behavior: "instant",
+          }
+    )
   }
   if (!inside) pull(event)
   const stop = new AbortController()
@@ -342,4 +350,4 @@ function Tick({ className }: { className?: string }) {
   )
 }
 
-export { fadeEdges, fadeSides, Highlight, ScrollBar, Tick }
+export { fadeEdges, fadeSides, Highlight, pullAlong, ScrollBar, Tick }

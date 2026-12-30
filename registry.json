@@ -523,6 +523,11 @@
           "target": "~/.claude/skills/mystic-ui/rules/tokens.md"
         },
         {
+          "path": "registry/mystic/skill/scripts/measure-page.js",
+          "type": "registry:file",
+          "target": "~/.claude/skills/mystic-ui/scripts/measure-page.js"
+        },
+        {
           "path": "docs/button.md",
           "type": "registry:file",
           "target": "~/.claude/skills/mystic-ui/references/button.md"

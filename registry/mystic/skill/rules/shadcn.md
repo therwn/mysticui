@@ -26,10 +26,10 @@
 | CurrencyField | Takes and gives a `number` in whole units, or `null`. Writes the currency itself, without a `format` |
 | TagField | Takes and gives words. With something to choose from, Combobox with `multiple` |
 | Form | No `react-hook-form`, `zod` resolver, `FormField` or `FormMessage`. Fields take part by their `name`, `rules` give a message, `onSubmit` gets `FormData` |
-| ColorPicker | A field that holds text such as `"#3b82f6"`. No Popover with a picker in it to build. `variant="detailed"` for editors, and `ColorPanel` has the tools without the field |
+| ColorPicker | A field that holds text such as `"#3b82f6"`. `variant="detailed"` for editors, and `ColorPanel` has the tools without the field |
 | MentionField | A Textarea that takes `options`. Its value is plain text, without ids or HTML in it. `tone` colors the names, and `MentionText` shows the text later |
 | EmojiPicker | Hands over a sign and writes nowhere. No `emoji-mart` |
-| Signature | Gives a picture as text for an `<img>`, without a canvas or a `ref` to read it from |
+| Signature | Gives a picture as text for an `<img>` |
 | Rating | Takes `label` and gives a number. `Stars` shows an average |
 | InlineEdit | Always a field, with `onSave`. No `editing` state, no Save and no Cancel |
 | NumberField | Takes and gives a `number`. Its `format` writes units and currencies |
@@ -47,7 +47,7 @@
 | Menubar | `MenubarMenu` takes its word as `label`, and the rows of Menu as children. No trigger and no content |
 | ContextMenu | A trigger and a content of its own. Its rows are those of Menu |
 | Command | Takes `groups` as data, without `CommandInput` or `CommandItem` |
-| ConfirmPopover | What people build from AlertDialog for one row. Goes around the Button, and waits for the promise of `onConfirm`. No `open` to hold |
+| ConfirmPopover | What people build from AlertDialog for one row. Goes around the Button, and waits for the promise of `onConfirm`. |
 | Tooltip, HoverCard | One component that takes `content` and wraps the button or the link, without a trigger or a content part |
 | Tour | Takes `steps` with a selector each, without `driver.js` or a ref on what it shows |
 | Toast | `toast()` comes from `@/components/mystic/toast`, not from `sonner` |
@@ -55,7 +55,7 @@
 | Banner | Goes first in the root layout. `remember="name"` closes it for good, without a cookie or an effect |
 | Card | Takes `title`, `description` and `action` |
 | AccordionItem | Takes `title` |
-| ReadMore | Goes around the whole text and measures it. Without `line-clamp`, and without a check how long it is |
+| ReadMore | Goes around the whole text and measures it. Without `line-clamp` |
 | Badge | Takes a `tone`, not a `variant` |
 | Avatar | Takes `name` and `src`, without `AvatarImage` or `AvatarFallback` |
 | StatusDot | Goes around an Avatar as its parent, not inside it. Takes a `status`, not a color |
@@ -75,8 +75,8 @@
 | MasonryGrid | Goes around the cards, each with a `key`. `minWidth` instead of a number of columns |
 | Splitter | What shadcn calls Resizable. Two children, without a panel or a handle to write. `minStart` and `minEnd` are pixels |
 | LiveNumber | Takes a `value` and rolls to it. Does not count up from zero |
-| RelativeTime, Countdown | Take a moment, not a distance, and go on by themselves. No `setInterval`, no `date-fns`, no `useEffect` against a hydration warning |
-| Tree | Takes `items` as data, without a component for a row |
+| RelativeTime, Countdown | Take a moment, not a distance, and go on by themselves. No `setInterval`, no `date-fns` |
+| Tree | Takes `items` as data |
 | Pagination | Takes `page` and `count` |
 | PageDots | Counts from 0. In a Carousel they are there already |
 | Breadcrumb | Takes `items` and folds them by itself |
@@ -88,7 +88,7 @@
 | Stepper | Takes `steps` as data and a `StepperContent` for each. You hold its `value` |
 | Skeleton | Goes into a `SkeletonGroup` together with what it stands for |
 | Spinner | Only where nothing else fits: a button has `status`, content a Skeleton. `size` is `"sm"`, `"md"` or `"lg"`, without a class for the size |
-| LoadingBar | Once in the root layout, with `page={usePathname()}`. No `nprogress` and no events of the router |
+| LoadingBar | Once in the root layout, with `page={usePathname()}`. No `nprogress` |
 | OfflineNotice | Once in the root layout. Listens to the browser itself |
 | PullToRefresh | `onRefresh` returns a promise. Works on touch only, so there is a button for the same thing as well |
 | EmptyState | Takes `title`, `description` and `icon`. Its buttons are its children |
@@ -100,7 +100,7 @@
 | Prompt | The whole field of an assistant, with its files and its send and stop button. More to add goes behind its plus with `add`, a microphone comes with `dictate`, the folder and the branch go `below` |
 | Answer | Takes the whole `text` so far as Markdown: no `react-markdown`, no typewriter effect |
 | Thinking | Takes `steps` or `text` and folds by itself |
-| Conversation | Goes around the turns and scrolls by itself: no `scrollIntoView` and no effect on the messages. Its Prompt goes into `footer` |
+| Conversation | Goes around the turns and scrolls by itself: no `scrollIntoView`. Its Prompt goes into `footer` |
 | ToolCalls | Takes all calls of one answer with their `status`, and for each the `tool` and its logo or an `icon`. Labels are sentences, not names of functions |
 | Sources | Goes around an Answer with `renderLink={sourceLink}` and its `SourceList`. The model writes normal links |
 | Branches | Each `content` is a whole Answer. A new answer is one more branch, the old one stays |

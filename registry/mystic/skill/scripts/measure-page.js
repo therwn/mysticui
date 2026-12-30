@@ -1,0 +1,238 @@
+/*
+ * Measures how a site stands in the window: whether the first screen is at eye level, how much room lies below the
+ * navigation, between the sections and at the sides. It also finds what looks the same on every site: the bar of the
+ * browser, and links that only get a line under the pointer. The rules are in ../rules/first-screen.md and ../rules/sites.md.
+ *
+ * Run all of it in the browser on the finished page, in the console or with the tool that runs code on a page, at
+ * 1440x900, 1920x1080, 2560x1300, 1280x720 and 390x844. It changes nothing and sends nothing. The answer is a text: what is
+ * wrong, by how much, and what it should be. "Look" is something it cannot decide.
+ */
+;(() => {
+  const wide = innerWidth >= 1024
+  const wrong = []
+  const look = []
+  const px = (value) => `${Math.round(value)}px`
+  const clear = (color) => /^transparent$|rgba\(.+, 0\)$|\/ 0\)$/.test(color)
+
+  const box = (element) => {
+    const { left, right, top, bottom, width, height } = element.getBoundingClientRect()
+    return { left, right, top: top + scrollY, bottom: bottom + scrollY, width, height }
+  }
+  const seen = (element) => {
+    const { width, height } = element.getBoundingClientRect()
+    if (width < 3 || height < 3) return false
+    return element.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) ?? true
+  }
+  const isPicture = (element) => /^(img|video|canvas|picture|svg)$/i.test(element.tagName)
+
+  /** Every piece of text with where it stands. */
+  const textsIn = (root) => {
+    const found = []
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+    while (walker.nextNode()) {
+      const { data, parentElement } = walker.currentNode
+      if (!data.trim() || !seen(parentElement)) continue
+      const range = document.createRange()
+      range.selectNodeContents(walker.currentNode)
+      const at = box(range)
+      if (at.width > 2 && at.height > 2) found.push({ ...at, text: data.trim().replace(/\s+/g, " ") })
+    }
+    return found
+  }
+
+  /** The top of its capital letters. The box of a large title begins higher. */
+  const topOf = (title) => {
+    const style = getComputedStyle(title)
+    const size = parseFloat(style.fontSize)
+    const line = parseFloat(style.lineHeight) || size * 1.2
+    return box(title).top + parseFloat(style.paddingTop) + Math.max(0, (line - size * 0.72) / 2)
+  }
+
+  // The first screen
+  const title = [...document.querySelectorAll("h1")].find(seen)
+  const header = [...document.querySelectorAll("header, nav, [role=banner]")].find((one) => seen(one) && box(one).top < 80)
+  const first = title && (title.closest("section, header") ?? title.parentElement)
+  if (!title) look.push("There is no h1, so the first screen was not measured.")
+  else {
+    const inHeader = (element) => header && header !== first && header.contains(element)
+    const words = { ...box(title), top: topOf(title) }
+
+    // What stands beside the title: a panel, or a picture that does not fill the window
+    const beside = [...first.querySelectorAll("*")]
+      .filter((one) => {
+        if (one.contains(title) || title.contains(one) || inHeader(one) || !seen(one)) return false
+        const at = box(one)
+        if (at.width < 200 || at.height < 120 || at.width > innerWidth * 0.8) return false
+        if (at.top > words.bottom || at.bottom < words.top) return false
+        const range = document.createRange()
+        range.selectNodeContents(title)
+        const { left, right } = range.getBoundingClientRect()
+        if (at.left < right - 8 && at.right > left + 8) return false
+        return isPicture(one) || !clear(getComputedStyle(one).backgroundColor)
+      })
+      .map((one) => ({ ...box(one), picture: isPicture(one) }))
+      .sort((a, b) => a.picture - b.picture || b.width * b.height - a.width * a.height)[0]
+    // A panel has one right place. A picture is part of a composition, so there it only says where to look.
+    const sure = beside?.picture ? look : wrong
+
+    // The title and what follows it closely: its line, a button, a row of fields
+    const inColumn = [...textsIn(first), ...[...first.querySelectorAll("button, input, a")].filter(seen).map(box)]
+      .filter((at) => at.left < words.right && at.right > words.left && at.top >= words.top)
+      .filter((at) => !beside || at.right <= beside.left + 8 || at.left >= beside.right - 8)
+      .sort((a, b) => a.top - b.top)
+    for (const at of inColumn) if (at.top - words.bottom <= 64) words.bottom = Math.max(words.bottom, at.bottom)
+
+    const top = Math.min(words.top, beside?.top ?? Infinity)
+    const bottom = Math.max(words.bottom, beside?.bottom ?? 0)
+    const which = beside && beside.top < words.top ? "the panel or picture beside the title" : "the title"
+
+    if (header) {
+      const links = [...header.querySelectorAll("a, button")].filter(seen)
+      const texts = links.length ? links.flatMap(textsIn) : textsIn(header)
+      const end = Math.max(...texts.map((at) => at.bottom).filter((value) => value < Math.min(top, 160)), 0)
+      const least = wide ? 96 : 32
+      if (end && top - end < least - 2)
+        wrong.push(`Below the navigation: ${px(top - end)} from its words to ${which}. At least ${least}px.`)
+      const middle = (top + bottom) / 2 / innerHeight
+      const percent = `${Math.round(middle * 100)}%`
+      if (wide && beside) {
+        const move = Math.abs(middle - 0.42) * innerHeight
+        if (middle < 0.38)
+          sure.push(`Eye level: the middle of the title and what is beside it is at ${percent} of the window. It belongs at 38 to 46%, so about ${px(move)} lower.`)
+        if (middle > 0.46 && top - end > least + 16)
+          sure.push(`Eye level: the middle of the title and what is beside it is at ${percent} of the window. It belongs at 38 to 46%, so about ${px(move)} higher.`)
+      } else if (wide && middle < 0.38)
+        look.push(`The words of the first screen have their middle at ${percent} of the window. That is right only above a picture. Otherwise they belong at 38 to 46%.`)
+    }
+    if (wide && beside) {
+      const starts = Math.abs(words.top - beside.top)
+      const middles = Math.abs(words.top + words.bottom - beside.top - beside.bottom) / 2
+      if (starts > 16 && middles > 16)
+        sure.push(`The title and what is beside it: one begins ${px(starts)} lower than the other. They begin on one line, or have the same middle.`)
+      if (beside.bottom > innerHeight + 2 && beside.top < innerHeight)
+        look.push(`The panel beside the title ends ${px(beside.bottom - innerHeight)} below the window.`)
+    }
+  }
+
+  // The sections
+  /** What a section stands on: its own color, that of a part that fills it, or that of the page. */
+  const groundOf = (section) => {
+    const size = section.offsetWidth * section.offsetHeight
+    const fills = (one) => one.offsetWidth * one.offsetHeight > size * 0.85 && seen(one)
+    for (const one of [section, ...section.querySelectorAll(":scope > *, :scope > * > *, :scope > * > * > *")]) {
+      if (one !== section && !(one.offsetWidth ? fills(one) : false)) continue
+      const { backgroundColor, backgroundImage } = getComputedStyle(one)
+      if (isPicture(one) || backgroundImage !== "none") return { color: "a picture", element: one }
+      if (!clear(backgroundColor)) return { color: backgroundColor, element: one }
+    }
+    let above = section.parentElement
+    while (above && clear(getComputedStyle(above).backgroundColor)) above = above.parentElement
+    return { color: above ? getComputedStyle(above).backgroundColor : "", element: null }
+  }
+  /** Its first and its last text, control, card or picture. */
+  const contentOf = (section) => {
+    const all = box(section)
+    const parts = [...section.querySelectorAll("*")].filter((one) => {
+      if (!seen(one) || box(one).height > all.height * 0.85) return false
+      if (one.matches("button, input, a") || isPicture(one)) return true
+      return !clear(getComputedStyle(one).backgroundColor)
+    })
+    const inside = [...textsIn(section), ...parts.map(box)].filter((at) => at.top >= all.top - 1 && at.bottom <= all.bottom + 1)
+    const heading = [...section.querySelectorAll("h2, h3")].find(seen)
+    const first = Math.min(all.bottom, ...inside.map((at) => at.top))
+    return {
+      /** A picture or a color that begins at the very edge does so on purpose. */
+      flush: parts.some((one) => Math.abs(box(one).top - all.top) < 12),
+      start: heading && Math.abs(box(heading).top - first) < 24 ? topOf(heading) : first,
+      end: Math.max(all.top, ...inside.map((at) => at.bottom)),
+    }
+  }
+  const sections = [...document.querySelectorAll("section, footer, main > div, main > article")]
+    .filter((one) => seen(one) && one.offsetHeight > 200 && one.offsetWidth > Math.min(innerWidth * 0.6, 900))
+    .filter((one) => !one.closest("[role=dialog]") && !one.parentElement.closest("section, footer"))
+    .filter((one) => !/^(DIV|ARTICLE)$/.test(one.tagName) || !one.querySelector("section"))
+  const side = [64, 96]
+  const [least, most] = wide ? [96, 168] : [72, 128]
+  const onOne = []
+  const atEdge = []
+  let measured = 0
+  for (const [index, section] of sections.entries()) {
+    const before = sections[index - 1]
+    const heading = [...section.querySelectorAll("h2")].find(seen)
+    if (!before || !heading) continue
+    measured++
+    const name = `"${heading.textContent.trim().replace(/\s+/g, " ").slice(0, 32)}"`
+    const { start, flush } = contentOf(section)
+    const { end } = contentOf(before)
+    const [ground, last] = [groundOf(section), groundOf(before)]
+    // Its ground may end before the section does. What follows then stands on that of the page already.
+    const below = last.element && end > box(last.element).bottom + 1
+    if ((ground.color === last.color && ground.color !== "a picture") || (below && !ground.element)) {
+      const room = start - end
+      if (!flush && (room < least - 8 || room > most + 16)) onOne.push(`${px(room)} above ${name}`)
+      continue
+    }
+    const edge = ground.element ? box(ground.element).top : last.element ? box(last.element).bottom : box(section).top
+    for (const [where, room] of [["before", edge - end], ["after", start - edge]]) {
+      // What goes to the edge on purpose, and the end of the first screen
+      if (where === "before" && (room < 12 || before === first || before.contains(title))) continue
+      if (where === "after" && flush) continue
+      if (room < side[0] - 8 || room > side[1] + 16) atEdge.push(`${px(room)} ${where} the edge above ${name}`)
+    }
+  }
+  if (onOne.length)
+    wrong.push(`Between sections on one ground, from the end of one to the next title: ${least} to ${most}px. Here: ${onOne.join(", ")}.`)
+  if (atEdge.length)
+    wrong.push(`Where the ground changes: ${side[0]} to ${side[1]}px on each side of the edge. Here: ${atEdge.join(", ")}.`)
+
+  // The sides
+  // Short ones are the labels of a chart or a map, which may go to the edge
+  const readable = sections.flatMap(textsIn).filter(({ left, text }) => left >= 0 && text.length > 12)
+  const [nearest] = readable.sort((a, b) => a.left - b.left)
+  const room = wide ? 48 : 16
+  if (nearest && nearest.left < room - 1)
+    look.push(`"${nearest.text.slice(0, 32)}" stands ${px(nearest.left)} from the side of the window. What one reads keeps ${room}px.`)
+  const over = document.documentElement.scrollWidth - document.documentElement.clientWidth
+  if (over > 0) wrong.push(`The page scrolls sideways by ${px(over)}.`)
+
+  // Links whose hover is only a line below the word
+  const plain = new Set()
+  const lines = (rules, outer) => {
+    for (const rule of rules) {
+      const own = rule.selectorText
+      // Tailwind writes the hover into the class: .a { &:hover { … } }
+      const full = own && outer ? (own.includes("&") ? own.replaceAll("&", `:is(${outer})`) : `:is(${outer}) ${own}`) : (own ?? outer)
+      const says = rule.style ? `${rule.style.textDecorationLine} ${rule.style.textDecoration}` : ""
+      if (full?.includes(":hover") && says.includes("underline")) {
+        try {
+          for (const link of document.querySelectorAll(full.replaceAll(":hover", ""))) if (link.matches("a")) plain.add(link)
+        } catch {
+          // A selector that only counts under the pointer
+        }
+      }
+      if (rule.cssRules?.length) lines(rule.cssRules, full)
+    }
+  }
+  for (const sheet of document.styleSheets) {
+    try {
+      lines(sheet.cssRules)
+    } catch {
+      // From another address, and closed to scripts
+    }
+  }
+  const underlined = [...plain].filter((link) => seen(link) && !getComputedStyle(link).textDecorationLine.includes("underline"))
+  if (wide && underlined.length > 2)
+    wrong.push(`${underlined.length} links only get a line below them under the pointer, such as "${underlined[0].textContent.trim().slice(0, 24)}". Let the word change its strength or color instead, or give it a faint ground.`)
+
+  // The bar of the page. On touch that of the device stays
+  const page = getComputedStyle(document.documentElement)
+  const own = page.scrollbarWidth === "none" || page.scrollbarColor !== "auto" || getComputedStyle(document.documentElement, "::-webkit-scrollbar").width !== "auto"
+  if (!own && matchMedia("(pointer: fine) and (forced-colors: none)").matches && document.documentElement.scrollHeight > innerHeight)
+    wrong.push("The page has the scrollbar of the browser. Give it one that belongs to the design.")
+
+  return [
+    `${innerWidth}x${innerHeight}: ${wrong.length ? `${wrong.length} to fix` : "nothing to fix"}. Measured: ${title ? "the first screen" : "no first screen"}, ${measured} of ${sections.length} sections.`,
+    ...wrong.map((text) => `- ${text}`),
+    ...look.map((text) => `- Look: ${text}`),
+  ].join("\n")
+})()

@@ -47,7 +47,7 @@ Open the page and look at it. Reading the code does not show these:
 7. **Reduced motion.** Everything still works, and nothing moves.
 8. **Round in round.** Where two round shapes lie close in each other, the outer corner is the inner one plus the space between them. Never the same corner twice.
 9. **Unkind content.** Long names, a missing value, none and one of something.
-10. **On a site.** The first screen shows the offer without words, and the page is full to its footer.
+10. **On a site.** The first screen shows the offer without words, the page is full to its footer, and `scripts/measure-page.js` finds nothing.
 11. **The rules that are broken most:** no shadow or glow out of habit, no blue on what is picked or in focus, no red fill on an error, no gray hover on a light plate, one primary button.
 
 Then send each file you wrote to `check_code` on the mystic-ui MCP server, if it is connected. Say what you did not look at instead of leaving it out. Without a browser that is all of the above.
