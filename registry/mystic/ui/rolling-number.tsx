@@ -10,6 +10,43 @@ import { prefersReducedMotion, springOf, springTo } from "@/lib/mystic-motion"
 const line =
   "inline-flex overflow-clip whitespace-pre tabular-nums data-rolling:[mask-image:linear-gradient(transparent,#000_20%,#000_80%,transparent)]"
 
+let ready = false
+
+/**
+ * The first time that digits roll, the browser has to learn how to draw a soft edge and to make room for what
+ * moves. Everything on the page stood still meanwhile, for a tenth of a second or more. So a line that nobody
+ * sees rolls once before that, while the page loads. In a page that has long been there it waits a moment,
+ * because the number may have come with a window that is just opening.
+ */
+function getReady() {
+  if (ready || prefersReducedMotion()) return
+  const loading = performance.now() < 3000
+  setTimeout(
+    () => {
+      if (ready) return
+      ready = true
+      const unseen = document.createElement("span")
+      unseen.setAttribute("aria-hidden", "true")
+      unseen.setAttribute("data-rolling", "")
+      unseen.className = cn(
+        line,
+        "pointer-events-none fixed start-0 top-0 opacity-[0.01] select-none"
+      )
+      const rolls = ["100%", "-100%", "100%", "-100%"].map((from) => {
+        const digit = unseen.appendChild(document.createElement("span"))
+        digit.className = "inline-block"
+        digit.textContent = "0"
+        return { digit, from }
+      })
+      document.body.append(unseen)
+      for (const { digit, from } of rolls)
+        digit.animate({ translate: [`0 ${from}`, "0 0"] }, 600).onfinish = () =>
+          unseen.remove()
+    },
+    loading ? 0 : 1000
+  )
+}
+
 /**
  * Words with numbers in them, such as "12 of 40 files". A digit that changes rolls over, upward when
  * the value grows. The words around it stay as they are.
@@ -28,6 +65,7 @@ function RollingNumber({
   // Runs after the effects of the digits, so those of the first number stand still
   React.useLayoutEffect(() => {
     startedRef.current = true
+    getReady()
   }, [])
 
   return (
@@ -134,6 +172,7 @@ type Roll = (spring: ReturnType<typeof springOf>) => void
 const rolls = new Map<Element, Roll>()
 
 function rollTogether(digit: Element, roll: Roll) {
+  ready = true
   if (!rolls.size)
     queueMicrotask(() => {
       const ready = [...rolls].map(
@@ -221,6 +260,7 @@ function RollingSign({ value, children }: { value: number; children: string }) {
   const startedRef = React.useRef(false)
   React.useLayoutEffect(() => {
     startedRef.current = true
+    getReady()
   }, [])
 
   return (

@@ -23,7 +23,8 @@ Read the first two before the first screen of a task, and each of the others whe
 | [Choosing a component](rules/choosing.md) | Always: which control, what opens, lists, navigation |
 | [Spacing and sizes](rules/layout.md) | Always: the page, cards, corners, gaps, text sizes |
 | [Where it differs from shadcn/ui](rules/shadcn.md) | Before you use a component you know from shadcn/ui, and to see in one line what each one takes |
-| [Sites and landing pages](rules/sites.md) | A page that presents a company or a product |
+| [Sites and landing pages](rules/sites.md) | A page to present something |
+| [The first screen](rules/first-screen.md) | With it |
 | [Real content](rules/content.md) | Names, texts, numbers, sample data |
 | [Theme and surface](rules/surfaces.md) | Setting up the root layout, dark theme, density, a ground or an edge of your own, right to left |
 | [Tokens](rules/tokens.md) | Any class or CSS of your own: colors, sizes, corners, the `mystic-*` utilities |
@@ -46,7 +47,7 @@ Open the page and look at it. Reading the code does not show these:
 7. **Reduced motion.** Everything still works, and nothing moves.
 8. **Round in round.** Where two round shapes lie close in each other, the outer corner is the inner one plus the space between them. Never the same corner twice.
 9. **Unkind content.** Long names, a missing value, none and one of something.
-10. **On a site.** Without its words, the first screen still shows what it is about. One thing moves, then it stands still.
+10. **On a site.** The first screen shows the offer without words, and the page is full to its footer.
 11. **The rules that are broken most:** no shadow or glow out of habit, no blue on what is picked or in focus, no red fill on an error, no gray hover on a light plate, one primary button.
 
 Then send each file you wrote to `check_code` on the mystic-ui MCP server, if it is connected. Say what you did not look at instead of leaving it out. Without a browser that is all of the above.
