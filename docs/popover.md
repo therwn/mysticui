@@ -45,7 +45,7 @@ The parts are laid out like those of Dialog.
 - To close it after the work is done, control `open` and set it to `false`. The motion is the same.
 - A click outside closes it without asking. So keep unsaved choices in a draft, take them over with the button, and reset the draft in `onOpenChange` when it is called with `true`. The example does this.
 - Changes that take effect at once need no buttons at the bottom. Leave out `PopoverActions`.
-- Plain text, CheckboxGroup, RadioGroup and Switch in `PopoverBody` take `className="px-(--mystic-pad)"`, to line up with the title. Fields do not.
+- Plain text, CheckboxGroup, RadioGroup and Switch in `PopoverBody` take `className="px-(--mystic-indent)"`, to line up with the title. Fields do not.
 - Select and Tooltip work inside it.
 - Popover or something else: a list of actions is a Menu. A decision that has to be made now, or more than about three fields, is a Dialog. A few words about a button are a Tooltip.
 
@@ -105,7 +105,7 @@ export default function PopoverDemo({
       >
         <PopoverBody>
           <CheckboxGroup
-            className="px-(--mystic-pad)"
+            className="px-(--mystic-indent)"
             label="Status"
             options={states}
             value={draft}

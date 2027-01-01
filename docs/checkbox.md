@@ -37,7 +37,7 @@ import { Checkbox, CheckboxGroup } from "@/components/mystic/checkbox"
 ## Behavior
 
 - `label` is built in. Do not wrap it in a `<label>`, and do not put a `Label` next to it.
-- A row is 36px high, 56px with a description, 4px more on touch, and has no side padding. Inside a card, a dialog or among fields, give it `className="px-(--mystic-pad)"`, so it starts where the titles and the text of the fields start.
+- A row is 36px high, 56px with a description, 4px more on touch, and has no side padding. Inside a card or a window, give it `className="px-(--mystic-indent)"`, so it starts where the title starts.
 - Rows of a group need no gap. Several single checkboxes neither: stack them in a plain `<div>`.
 - An error means it has to be ticked: `status="error"` with a `message`, set on submit. Focus it through `ref`. Clear both in `onCheckedChange`.
 - For "select all", use one `Checkbox` with `indeterminate` above the others, as in the example. The rows below it take `ps-9`.
@@ -72,7 +72,7 @@ export default function CheckboxDemo() {
     >
       <Checkbox
         ref={box}
-        className="px-(--mystic-pad)"
+        className="px-(--mystic-indent)"
         label={
           <>
             I agree to the{" "}

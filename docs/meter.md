@@ -27,7 +27,7 @@ import { Meter } from "@/components/mystic/meter"
 - The color does not change by itself, because only you know what a value means: `tone={used > 0.9 ? "warning" : "neutral"}`. Never by color alone: say it in `message` too.
 - More than `max` is drawn as full, and the text says the true number.
 - The parts go from dark to light, not through colors. More than five: put the small ones together as "Other".
-- It has no side padding. Among fields, give it `className="px-(--mystic-pad)"`.
+- It has no side padding. In a card or a window, give it `className="px-(--mystic-indent)"`.
 
 ## Examples
 

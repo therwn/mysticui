@@ -39,7 +39,7 @@ import { Rating, Stars } from "@/components/mystic/rating"
 - Whole stars only. For an exact number use a Slider or a NumberField.
 - The stars have the color of the text. Do not make them yellow.
 - To show an average use `Stars`, never a disabled Rating. Beside an average, write how many people it is from.
-- In a Card or among fields it takes `className="px-(--mystic-pad)"`, like Checkbox.
+- In a card or a window it takes `className="px-(--mystic-indent)"`, like Checkbox.
 - `status="error"` belongs to a question that has to be answered. Write what is missing into `message`.
 
 ## Examples
@@ -79,7 +79,7 @@ export default function RatingDemo({
       >
         <Rating
           label="How was it?"
-          className="px-(--mystic-pad)"
+          className="px-(--mystic-indent)"
           words={words}
           value={stars}
           onValueChange={(stars) => {

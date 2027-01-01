@@ -44,7 +44,7 @@ export default function SignatureDemo({
           }
         />
         <Checkbox
-          className="px-(--mystic-pad)"
+          className="px-(--mystic-indent)"
           label="My name counts as my signature"
           checked={typed}
           onCheckedChange={(typed) => {

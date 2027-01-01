@@ -130,10 +130,10 @@ function PopoverContent({
             <div className="relative">
               <div
                 data-slot="popover-content"
-                className="max-h-(--available-height) overflow-y-auto overscroll-contain rounded-(--mystic-radius-card) p-(--mystic-pad-small) [scrollbar-width:none]"
+                className="max-h-(--available-height) overflow-y-auto overscroll-contain mystic-inset rounded-(--mystic-radius-card) p-(--mystic-inset) [--mystic-inset-fields:var(--mystic-pad)] [scrollbar-width:none]"
               >
                 {title || description ? (
-                  <div className="px-(--mystic-pad) pt-(--mystic-pad-row) last:pb-(--mystic-pad-row)">
+                  <div className="px-(--mystic-indent) pt-(--mystic-indent-row) last:pb-(--mystic-indent-row)">
                     {title ? (
                       <PopoverPrimitive.Title
                         render={<p />}

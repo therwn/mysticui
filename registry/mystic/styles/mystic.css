@@ -741,6 +741,32 @@
 }
 
 /* The raised surface. Add data-tone or data-status to color it, data-pressable to make it react */
+/* What holds other things: a card, a dialog, a drawer, a popover. --mystic-inset lies between its edge and the boxes
+   in it, --mystic-indent is what plain text takes on top of that. Without fields, text stands further in than the
+   buttons. With fields everything begins where the text does, with the same air on all four sides */
+@utility mystic-inset {
+  --mystic-inset: var(--mystic-pad-small);
+  --mystic-indent: var(--mystic-pad);
+  --mystic-indent-row: var(--mystic-pad-row);
+
+  &:has(
+      [data-slot$="-control"]:not([data-slot="prompt-control"]),
+      [data-slot="search-field"]
+    ) {
+    --mystic-inset: var(
+      --mystic-inset-fields,
+      calc(var(--mystic-pad-small) + var(--mystic-pad))
+    );
+    --mystic-indent: 0rem;
+    --mystic-indent-row: 0rem;
+
+    /* On the narrowest phones, and with the page at four times its size, the fields need the room */
+    @media (width < 24rem) {
+      --mystic-inset: var(--mystic-pad);
+    }
+  }
+}
+
 @utility mystic-plate {
   --plate: var(--mystic-fill);
   --plate-hover: var(--mystic-fill-hover);

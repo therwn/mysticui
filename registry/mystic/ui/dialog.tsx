@@ -120,10 +120,10 @@ function DialogContent({
   return (
     <DialogWindow
       className={cn("max-w-100", className)}
-      contentClassName="px-(--mystic-pad-small) pt-[calc(1.25rem+var(--mystic-step))] pb-(--mystic-pad-small)"
+      contentClassName="mystic-inset p-(--mystic-inset) pt-[calc(var(--mystic-inset)+var(--mystic-indent-row))]"
       {...props}
     >
-      <div className="px-(--mystic-pad)">
+      <div className="px-(--mystic-indent)">
         <DialogPrimitive.Title className="text-base/6 font-semibold tracking-[-0.01em] wrap-anywhere">
           {title}
         </DialogPrimitive.Title>

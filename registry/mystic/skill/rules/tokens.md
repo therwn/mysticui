@@ -23,9 +23,10 @@ Sizes. The numbers here and in the guides are those of medium. They change with 
 | `--mystic-height-small` | 28, 32, 36px | Small buttons, tabs |
 | `--mystic-height-button` | 36, 40, 44px | Buttons, rows of small controls |
 | `--mystic-height-control` | 44, 48, 52px | Fields, rows of a table |
-| `--mystic-pad` | 14, 16, 18px | Beside the text of a field or a button, and of text among fields |
+| `--mystic-pad` | 14, 16, 18px | Beside the text of a field or a button, and of the label above it |
 | `--mystic-pad-small` | 10, 12, 14px | Beside the text of a small button or a row, and inside a card |
 | `--mystic-pad-row` | 6, 8, 10px | Above and below the text of a row |
+| `--mystic-inset`, `--mystic-indent` | 12, 16px. With a field 28, 0px | Set by `mystic-inset` on a box: its padding, and what plain text takes on top |
 | `--mystic-gap` | 8, 12, 16px on deep, 4px more on layered | Between neighbouring controls |
 | `--mystic-gap-tools` | 8px on deep, 12px on layered | Between icon buttons that belong together |
 | `--mystic-gap-card` | 8, 12, 16px | Between cards and around them |

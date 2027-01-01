@@ -32,7 +32,7 @@ export default function RadioGroupDemo() {
     >
       <RadioGroup
         ref={group}
-        className="px-(--mystic-pad)"
+        className="px-(--mystic-indent)"
         label="Plan"
         options={plans}
         value={plan}

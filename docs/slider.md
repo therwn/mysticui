@@ -24,7 +24,7 @@ import { Slider, type SliderRange } from "@/components/mystic/slider"
 | `thumbLabels` | `[string, string]` | `["From", "To"]` | Names of the two thumbs of a range for screen readers. Pass them in the language of the page |
 | `name` | `string` | | Submitted with the form. A range submits two values under the same name |
 | `disabled` | `boolean` | `false` | Fades it |
-| `className` | `string` | | Goes to the whole row. Among fields: `className="px-(--mystic-pad)"` |
+| `className` | `string` | | Goes to the whole row. In a card or a window: `className="px-(--mystic-indent)"` |
 
 ## Behavior
 
@@ -32,7 +32,7 @@ import { Slider, type SliderRange } from "@/components/mystic/slider"
 - Limits of your own work: if you put a smaller value into state than `onValueChange` gave you, the thumb stays there.
 - Arrow keys move by one `step`, Page Up and Page Down by about a tenth of the range, Home and End to the ends.
 - In a range the thumbs do not pass each other. The one that is moved pushes the other.
-- It fills its container and has no side padding. In a card, a dialog or a drawer, `className="px-(--mystic-pad)"` lines its label up with the text of the fields.
+- It fills its container and has no side padding. In a card, a dialog or a drawer, `className="px-(--mystic-indent)"` lines its label up with the title.
 - Use it where about right is enough: a price range, a volume, a team size. For an exact number, use Input with `inputMode="numeric"`.
 - For a pair in state, give the type: `React.useState<SliderRange>([200, 800])`. Without it TypeScript sees `number[]`.
 - There is no `status`. A slider cannot be wrong, only its meaning can: say that in `message`.

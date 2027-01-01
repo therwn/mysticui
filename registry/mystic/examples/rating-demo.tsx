@@ -32,7 +32,7 @@ export default function RatingDemo({
       >
         <Rating
           label="How was it?"
-          className="px-(--mystic-pad)"
+          className="px-(--mystic-indent)"
           words={words}
           value={stars}
           onValueChange={(stars) => {

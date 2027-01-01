@@ -171,7 +171,7 @@ function DrawerContent({
             className={cn(
               // The mouse selects text in the content, so it pulls the drawer by the space around that.
               // Off the window it still has a shadow, so it goes a little further than its own size
-              "group/drawer mystic-on-card relative flex max-h-full w-full flex-col px-(--mystic-pad-small) pt-[calc(1.25rem+var(--mystic-step))] pb-(--mystic-pad-small) text-start text-sm/5 text-mystic-ink outline-none select-none [scale:calc(1-var(--nested-drawers,0)*0.04)] [transform:translate(var(--drawer-swipe-movement-x,0px),var(--drawer-swipe-movement-y,0px))] [transition:transform_var(--mystic-duration)_var(--mystic-ease),scale_var(--mystic-duration)_var(--mystic-ease),opacity_.2s]",
+              "group/drawer mystic-on-card relative flex max-h-full w-full flex-col mystic-inset p-(--mystic-inset) pt-[calc(var(--mystic-inset)+var(--mystic-indent-row))] text-start text-sm/5 text-mystic-ink outline-none select-none [scale:calc(1-var(--nested-drawers,0)*0.04)] [transform:translate(var(--drawer-swipe-movement-x,0px),var(--drawer-swipe-movement-y,0px))] [transition:transform_var(--mystic-duration)_var(--mystic-ease),scale_var(--mystic-duration)_var(--mystic-ease),opacity_.2s]",
               "data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*464ms)] data-swiping:duration-0",
               "motion-reduce:transition-opacity motion-reduce:duration-200 motion-reduce:data-ending-style:opacity-0 motion-reduce:data-starting-style:opacity-0",
               side === "bottom" &&
@@ -198,7 +198,7 @@ function DrawerContent({
               data-slot="drawer-content"
               className="relative flex min-h-0 flex-1 touch-auto flex-col select-text *:shrink-0 [&_[data-slot=drawer-actions]]:mt-auto [&>form]:flex [&>form]:min-h-0 [&>form]:flex-1 [&>form]:flex-col"
             >
-              <div className="px-(--mystic-pad)">
+              <div className="px-(--mystic-indent)">
                 <DrawerPrimitive.Title className="text-base/6 font-semibold tracking-[-0.01em] wrap-anywhere">
                   {title}
                 </DrawerPrimitive.Title>
@@ -246,7 +246,7 @@ function DrawerBody({
         data-slot="drawer-body"
         onScroll={(event) => fadeEdges(event.currentTarget)}
         // Wider than its content, so the tray and the ring of a field are not cut off
-        className="-mx-(--mystic-pad-small) mt-3 -mb-4 min-h-0 !shrink grow overflow-y-auto overscroll-contain px-(--mystic-pad-small) pt-2 pb-4 [mask-image:linear-gradient(transparent,#000_var(--above,0px),#000_calc(100%-var(--below,0px)),transparent)] [scrollbar-width:none] [&:has(+[data-slot=scroll-bar]:last-child)]:-mb-(--mystic-pad-small)"
+        className="-mx-(--mystic-inset) mt-3 -mb-4 min-h-0 !shrink grow overflow-y-auto overscroll-contain px-(--mystic-inset) pt-2 pb-4 [mask-image:linear-gradient(transparent,#000_var(--above,0px),#000_calc(100%-var(--below,0px)),transparent)] [scrollbar-width:none] [&:has(+[data-slot=scroll-bar]:last-child)]:-mb-(--mystic-inset)"
       >
         <div
           ref={inner}

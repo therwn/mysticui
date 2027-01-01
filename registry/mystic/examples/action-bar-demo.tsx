@@ -43,7 +43,7 @@ export default function ActionBarDemo({
       <Card>
         <CheckboxGroup
           label="Files"
-          className="px-(--mystic-pad)"
+          className="px-(--mystic-indent)"
           options={rows}
           value={chosen}
           onValueChange={setChosen}

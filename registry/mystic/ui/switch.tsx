@@ -11,6 +11,8 @@ import { StatusIcon } from "@/components/mystic/status-icon"
 
 type SwitchStatus = "idle" | "loading" | "error"
 
+type SwitchShape = "soft" | "round"
+
 type SwitchProps = Omit<
   React.ComponentProps<typeof SwitchPrimitive.Root>,
   "className" | "render" | "children" | "style" | "nativeButton"
@@ -25,6 +27,8 @@ type SwitchProps = Omit<
   status?: SwitchStatus
   /** Draws a check in the thumb while it is on. */
   tick?: boolean
+  /** "soft" has the corners of a checkbox, "round" is round all the way. */
+  shape?: SwitchShape
   /** Applies to the whole row, for example its width. */
   className?: string
 }
@@ -35,6 +39,7 @@ function Switch({
   message: ownMessage,
   status: ownStatus = "idle",
   tick = false,
+  shape = "soft",
   name,
   disabled,
   readOnly,
@@ -74,7 +79,12 @@ function Switch({
             readOnly={readOnly || loading}
             aria-busy={loading || undefined}
             // The thumb is a checkbox on the move: 20px with a 6px corner. The track adds 4px around it
-            className="group/switch mystic-well relative col-start-2 h-7 rounded-[calc(var(--mystic-radius-key)+4px)] outline-0 outline-offset-2 outline-(--mystic-ring) [--mystic-well:var(--mystic-track)] focus-visible:outline-2 contrast-more:shadow-[inset_0_0_0_1.5px_var(--mystic-mute)] forced-colors:border"
+            className={cn(
+              "group/switch mystic-well relative col-start-2 h-7 outline-0 outline-offset-2 outline-(--mystic-ring) [--mystic-well:var(--mystic-track)] focus-visible:outline-2 contrast-more:shadow-[inset_0_0_0_1.5px_var(--mystic-mute)] forced-colors:border",
+              shape === "round"
+                ? "rounded-full"
+                : "rounded-[calc(var(--mystic-radius-key)+4px)]"
+            )}
             {...props}
           >
             <span
@@ -86,7 +96,8 @@ function Switch({
             />
             <SwitchPrimitive.Thumb
               className={cn(
-                "mystic-knob absolute top-1 start-1 grid h-5 w-5 place-items-center rounded-(--mystic-radius-key) text-mystic-ink [--mystic-knob:var(--mystic-thumb)] [--way:1] rtl:[--way:-1] [transition:translate_var(--mystic-duration)_var(--mystic-ease),width_var(--mystic-duration)_var(--mystic-ease),background-color_.28s_ease] motion-reduce:transition-none data-checked:translate-x-[calc(var(--way)*1rem)] data-checked:[--mystic-knob:var(--mystic-thumb-on)]",
+                "mystic-knob absolute top-1 start-1 grid h-5 w-5 place-items-center text-mystic-ink [--mystic-knob:var(--mystic-thumb)] [--way:1] rtl:[--way:-1] [transition:translate_var(--mystic-duration)_var(--mystic-ease),width_var(--mystic-duration)_var(--mystic-ease),background-color_.28s_ease] motion-reduce:transition-none data-checked:translate-x-[calc(var(--way)*1rem)] data-checked:[--mystic-knob:var(--mystic-thumb-on)]",
+                shape === "round" ? "rounded-full" : "rounded-(--mystic-radius-key)",
                 // Pressed, it leans to where it will go
                 !loading &&
                   !readOnly &&
@@ -111,4 +122,4 @@ function Switch({
   )
 }
 
-export { Switch, type SwitchProps, type SwitchStatus }
+export { Switch, type SwitchProps, type SwitchShape, type SwitchStatus }

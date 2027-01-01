@@ -18,6 +18,7 @@ import { Switch, type SwitchStatus } from "@/components/mystic/switch"
 | `onCheckedChange` | `(checked: boolean) => void` | | |
 | `status` | `"idle" \| "loading" \| "error"` | `"idle"` | While loading, the thumb shows a spinner and a press does nothing. An error shakes the row once |
 | `tick` | `boolean` | `false` | Draws a check in the thumb while it is on. While loading, the spinner takes its place. Same choice for every switch of an app |
+| `shape` | `"soft" \| "round"` | `"soft"` | "round" is round all the way, track and thumb. Same choice for every switch of an app |
 | `message` | `ReactNode` | | One line below, for example why it went back. Announced to screen readers |
 | `ref` | `Ref<HTMLElement>` | | The switch, for example to focus it. `id` and `name` go to the hidden native input. In a test, find it by its role and label: `getByRole("switch", { name: "Email notifications" })` |
 | `disabled` | `boolean` | `false` | |
@@ -26,7 +27,7 @@ import { Switch, type SwitchStatus } from "@/components/mystic/switch"
 ## Behavior
 
 - `label` is built in. Do not wrap it in a `<label>` or in your own row with `justify-between`.
-- It fills its container. A row is 44px high, 56px with a description, and has no side padding. Stack them in a plain `<div>` without a gap. Inside a card, a dialog or among fields, give it `className="px-(--mystic-pad)"`, so it starts where the titles and the text of the fields start.
+- It fills its container. A row is 44px high, 56px with a description, and has no side padding. Stack them in a plain `<div>` without a gap. Inside a card or a window, give it `className="px-(--mystic-indent)"`, so it starts where the title starts.
 - There is no Save button next to a switch. If the setting is sent with a form, use a Checkbox.
 - Saving on a server: move it first, then save. Set `checked` to the new value together with `status="loading"`. When it is saved, go back to `"idle"`. If that fails, set `checked` back, and say so with `status="error"` and a `message`. There is no success status, because the switch itself shows it. With `tick`, the check is drawn when the spinner leaves.
 - A save so fast that nobody would see the spinner does not need `loading`.

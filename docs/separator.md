@@ -21,7 +21,7 @@ import { Separator } from "@/components/mystic/separator"
 
 - It has no space around it. The `gap` of the layout gives it, so the line stands in the middle of it. Do not add `my-4`.
 - Try without it first. Space alone sets two parts apart, and so do cards. A line helps where the parts are close together, or look alike.
-- In a Card it runs through to the edges of the fields. For a line under text only, give it `className="mx-(--mystic-pad) w-auto"`.
+- In a Card it runs through to the edges of the fields. For a line under text only, give it `className="mx-(--mystic-indent) w-auto"`.
 - Between the rows of a menu there is `MenuSeparator`.
 - With a word in it, the word is read out. Without one, it is a `separator` for screen readers.
 - It needs no `"use client"`.

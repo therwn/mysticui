@@ -27,7 +27,7 @@ import { RadioGroup } from "@/components/mystic/radio-group"
 
 - It is one component. There is no `RadioGroupItem`, and no `Label` to add.
 - Two to five options. With more, or in a tight place, use Select.
-- Rows are 36px high, 56px with a description, 4px more on touch, and have no side padding. Inside a card, a dialog or among fields, give the group `className="px-(--mystic-pad)"`, so it starts where the titles and the text of the fields start.
+- Rows are 36px high, 56px with a description, 4px more on touch, and have no side padding. Inside a card or a window, give the group `className="px-(--mystic-indent)"`, so it starts where the title starts.
 - If one option is right for most people, choose it from the start. If not, start with `null` and check on submit: `status="error"` with a `message` that says what to do, "Choose a plan", and `ref.current?.focus()`. Clear both in `onValueChange`.
 - What belongs to one option goes into its `description`, not into the `message`.
 - The arrow keys move and choose at the same time. Tab goes to the chosen option and then out of the group.
@@ -71,7 +71,7 @@ export default function RadioGroupDemo() {
     >
       <RadioGroup
         ref={group}
-        className="px-(--mystic-pad)"
+        className="px-(--mystic-indent)"
         label="Plan"
         options={plans}
         value={plan}

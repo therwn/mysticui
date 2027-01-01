@@ -52,7 +52,7 @@ import {
 - With a form, put the `<form>` inside `DialogContent`, around both `DialogBody` and `DialogActions`. The save button is `type="submit"`.
 - State in your own component survives closing. Reset fields and errors in `onOpenChange` when it is called with `true`, as the form example does. Not when it closes, or the fields empty themselves while the dialog is still leaving. State inside a component that you render in `DialogContent` starts fresh every time.
 - `onOpenChange` is called for what the person does: the trigger, `DialogClose`, Escape, a click outside. It is not called when your own code sets `open`. If a state opens the dialog, reset in the same place where you set it.
-- Plain text of your own in `DialogBody` needs `px-(--mystic-pad)` to line up with the title. Fields and other boxes do not.
+- It pads 12px, and 28px once there is a field in it. Plain text of your own in `DialogBody` takes `px-(--mystic-indent)` to line up with the title either way. Fields and other boxes do not.
 - Every dialog needs a visible way to close it. There is no cross in the corner, so use `DialogClose`.
 - With a list, a menu or a popover open in the dialog, a click beside both closes only that. The dialog and what was typed in it stay.
 - Do not open a dialog from a dialog. Do not use one for a message that needs no decision. That is a toast.

@@ -36,7 +36,7 @@ export default function DrawerDemo() {
       >
         <DrawerBody>
           <Slider
-            className="px-(--mystic-pad)"
+            className="px-(--mystic-indent)"
             label="Monthly rent"
             min={anyRent[0]}
             max={anyRent[1]}
@@ -51,7 +51,7 @@ export default function DrawerDemo() {
             thumbLabels={["Lowest rent", "Highest rent"]}
           />
           <CheckboxGroup
-            className="px-(--mystic-pad)"
+            className="px-(--mystic-indent)"
             label="Kind of home"
             options={kinds}
             value={kind}

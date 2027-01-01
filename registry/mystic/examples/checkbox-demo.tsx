@@ -22,7 +22,7 @@ export default function CheckboxDemo() {
     >
       <Checkbox
         ref={box}
-        className="px-(--mystic-pad)"
+        className="px-(--mystic-indent)"
         label={
           <>
             I agree to the{" "}

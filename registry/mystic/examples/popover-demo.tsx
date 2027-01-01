@@ -51,7 +51,7 @@ export default function PopoverDemo({
       >
         <PopoverBody>
           <CheckboxGroup
-            className="px-(--mystic-pad)"
+            className="px-(--mystic-indent)"
             label="Status"
             options={states}
             value={draft}

@@ -17,7 +17,7 @@ type CardProps = Omit<React.ComponentProps<"div">, "title"> & {
   render?: React.ReactElement
 }
 
-/** Holds what belongs together. Controls sit 12px from its edge, text 28px, in line with the text of the fields. */
+/** Holds what belongs together. Buttons sit 12px from its edge, text 28px. With fields in it everything begins at 28px. */
 function Card({
   title,
   description,
@@ -35,7 +35,7 @@ function Card({
         data-slot="card-header"
         className="flex items-start justify-between gap-3"
       >
-        <div className="min-w-0 px-(--mystic-pad) pt-(--mystic-pad-row) in-[[data-slot=card-header]:last-child]:pb-(--mystic-pad-row)">
+        <div className="min-w-0 px-(--mystic-indent) pt-(--mystic-indent-row) in-[[data-slot=card-header]:last-child]:pb-(--mystic-indent-row)">
           {title ? (
             <Heading className="text-base/6 font-semibold tracking-[-0.01em] wrap-anywhere">
               {title}
@@ -48,7 +48,10 @@ function Card({
           ) : null}
         </div>
         {action ? (
-          <div className="mt-1 me-1 flex shrink-0">{action}</div>
+          // As far from the top as from the side
+          <div className="mt-[calc(var(--mystic-indent-row)-0.25rem)] me-[calc(var(--mystic-indent-row)-0.25rem)] flex shrink-0">
+            {action}
+          </div>
         ) : null}
       </div>
     ) : null
@@ -60,7 +63,7 @@ function Card({
       "data-pressable": render ? "" : undefined,
       ...props,
       className: cn(
-        "flex w-full flex-col gap-[calc(1.25rem+var(--mystic-step))] rounded-(--mystic-radius-card) p-(--mystic-pad-small) text-start text-sm/5 text-mystic-ink",
+        "mystic-inset flex w-full flex-col gap-[calc(1.25rem+var(--mystic-step))] rounded-(--mystic-radius-card) p-(--mystic-inset) text-start text-sm/5 text-mystic-ink",
         // What scrolls in it lies further in, and its rows are round like a button
         "[&>[data-slot=scroll-area]]:rounded-(--mystic-radius-button)",
         render
@@ -85,7 +88,7 @@ function CardText({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-text"
       className={cn(
-        "min-w-0 px-(--mystic-pad) wrap-anywhere first:pt-(--mystic-pad-row) last:pb-(--mystic-pad-row)",
+        "min-w-0 px-(--mystic-indent) wrap-anywhere first:pt-(--mystic-indent-row) last:pb-(--mystic-indent-row)",
         className
       )}
       {...props}

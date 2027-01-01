@@ -58,7 +58,7 @@ The parts are those of Dialog, with the same props. Only `side` and the scrollin
 ```
 
 - To open one drawer from every row of a list, leave out `DrawerTrigger` and control `open`. How to keep the row and where the focus goes: see Dialog.
-- Fields fill the width. Checkbox, Switch, Slider, Progress and plain text take `className="px-(--mystic-pad)"` in it, to line up with the title.
+- Fields fill the width. Checkbox, Switch, Slider, Progress and plain text take `className="px-(--mystic-indent)"` in it, to line up with the title.
 - A mouse pulls it by the space around the content, a finger by anything. Text in it can still be selected with the mouse, and a Slider in it still slides.
 - For a swipe gesture of your own inside it, such as a carousel, put `data-base-ui-swipe-ignore` on that element.
 - Focus starts on the drawer itself, so on a phone no keyboard jumps up, and goes back to the button afterwards.
@@ -108,7 +108,7 @@ export default function DrawerDemo() {
       >
         <DrawerBody>
           <Slider
-            className="px-(--mystic-pad)"
+            className="px-(--mystic-indent)"
             label="Monthly rent"
             min={anyRent[0]}
             max={anyRent[1]}
@@ -123,7 +123,7 @@ export default function DrawerDemo() {
             thumbLabels={["Lowest rent", "Highest rent"]}
           />
           <CheckboxGroup
-            className="px-(--mystic-pad)"
+            className="px-(--mystic-indent)"
             label="Kind of home"
             options={kinds}
             value={kind}

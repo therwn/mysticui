@@ -45,13 +45,13 @@ function ActionRow({
       >
         <div role="alert" className="min-h-0 overflow-clip">
           {failed ? (
-            <p className="px-(--mystic-pad) pt-(--mystic-pad-small) text-[0.8125rem]/5 text-pretty wrap-anywhere text-mystic-error">
+            <p className="px-(--mystic-indent) pt-(--mystic-pad-small) text-[0.8125rem]/5 text-pretty wrap-anywhere text-mystic-error">
               {error}
             </p>
           ) : (
             <p
               aria-hidden="true"
-              className="px-(--mystic-pad) pt-(--mystic-pad-small) text-[0.8125rem]/5 text-pretty wrap-anywhere text-mystic-error"
+              className="px-(--mystic-indent) pt-(--mystic-pad-small) text-[0.8125rem]/5 text-pretty wrap-anywhere text-mystic-error"
             >
               {last}
             </p>

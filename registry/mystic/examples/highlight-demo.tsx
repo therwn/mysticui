@@ -20,7 +20,7 @@ export default function HighlightDemo() {
         value={query}
         onValueChange={setQuery}
       />
-      <ul className="grid gap-3 px-(--mystic-pad) text-sm/5">
+      <ul className="grid gap-3 px-(--mystic-indent) text-sm/5">
         {answers.map((answer) => (
           <li key={answer}>
             <Highlight words={query}>{answer}</Highlight>

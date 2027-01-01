@@ -20,7 +20,7 @@ import { Progress } from "@/components/mystic/progress"
 | `shape` | `"line" \| "upload" \| "stones"` | `"line"` | What it is drawn with. See below |
 | `status` | `"idle" \| "success" \| "error"` | `"idle"` | You own it. `"success"` fills it. `"error"` keeps it where it stopped |
 | `message` | `ReactNode` | | One line below: what is happening now, or what went wrong and what to do. In `"upload"` it takes the place of the `format` words. Announced to screen readers |
-| `className` | `string` | | Goes to the whole row. Among fields: `className="px-(--mystic-pad)"` |
+| `className` | `string` | | Goes to the whole row. In a card or a window: `className="px-(--mystic-indent)"` |
 
 ## Which shape
 

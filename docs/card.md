@@ -27,7 +27,8 @@ import { Card, CardActions, CardText } from "@/components/mystic/card"
 
 ## Behavior
 
-- The card pads 12px. Fields, buttons, an Accordion, a Tree and a CodeBlock go right inside it, as children. Text goes in `CardText`, 28px from the edge, in line with the text of the fields. Do not add padding of your own.
+- The card pads 12px, and its title and text stand 28px from the edge. With a field in it, everything begins at 28px: the title, the fields, the rows and the buttons, with the same air below. It sees that by itself, so do not add padding of your own.
+- Fields, buttons, an Accordion, a Tree and a CodeBlock go right inside it, as children. Text goes in `CardText`, and a row of your own takes `px-(--mystic-indent)`.
 - 20px between the header, the content and the actions is built in. A group of fields sets the space between them: `<form className="grid gap-(--mystic-gap)">`. Its button goes at the end of the form with `fullWidth`, and `CardActions` is not needed.
 - A list of people or things is plain rows in a `CardText`, without lines between them. The state stands before the button, so the states are below each other. A ghost button at the end takes `-mr-3`, or `-mr-2` with only an icon, so that its label and not its padding ends where the text ends:
 
