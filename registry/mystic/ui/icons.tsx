@@ -247,6 +247,11 @@ const ArrowOutIcon = icon(["M8 16l8-8M9.5 8H16v6.5"], { x: 1.8, y: -1.8 })
 const CloseIcon = icon(["m7 7 10 10M17 7 7 17"], { spin: 90 })
 const PlusIcon = icon(["M12 6.5v11M6.5 12h11"], { spin: 90 })
 const MinusIcon = icon(["M6.5 12h11"], { scale: [0.55, 1] })
+const MeasureIcon = icon([
+  ["M4.5 7v10", { x: -1.4 }],
+  ["M19.5 7v10", { x: 1.4 }],
+  "M8.5 12h7",
+])
 const CheckIcon = icon([["m5.5 12.5 4.2 4.2L18.5 8", { draw: true }]])
 const DotsIcon = icon(
   [
@@ -742,6 +747,7 @@ export {
   ListIcon,
   LockIcon,
   MailIcon,
+  MeasureIcon,
   MicIcon,
   MinusIcon,
   MobileIcon,

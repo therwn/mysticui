@@ -122,6 +122,8 @@ Nothing is put together from parts such as `SelectTrigger`, `SelectItem`, `Dialo
 | Charts | No `recharts`. `BarChart`, `LineChart`, `AreaChart` and `BarList` take rows as `data`, and already have the legend and the numbers |
 | Sparkline, StatCard | StatCard is a Card and takes `change` as a share: `0.12`, not `12` |
 | DonutChart, Funnel, Gauge, Heatmap | Take amounts and count the shares themselves. The list or the names beside them are the legend |
+| Histogram, CohortTable | Take raw values or people, and count the shares themselves |
+| WaterfallChart | `value` is a change, with `total: true` a sum |
 | LiveChart | `points` with a time each. Moves by itself between them |
 | WorldMap | `data` with two-letter codes. Knows the names of the countries itself |
 | Timeline | `items` as data. `state` only for a plan |
