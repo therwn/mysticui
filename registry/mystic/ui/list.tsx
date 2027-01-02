@@ -3,12 +3,34 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { keepSpeed } from "@/lib/mystic-motion"
 
 /** One patch slides from row to row, so the eye follows it. Pass what is highlighted, in any form. */
 function Highlight({ item }: { item: unknown }) {
+  React.useEffect(keepSpeed, [])
   const patch = React.useRef<HTMLDivElement>(null)
   // A row that was only just drawn is marked a moment after the list has said which one it is
   const [late, setLate] = React.useState(0)
+  /** A key is held down. It goes at once then, because sliding would leave it rows behind. */
+  const hurry = React.useRef(false)
+
+  React.useEffect(() => {
+    let last = 0
+    const press = ({ repeat, timeStamp }: KeyboardEvent) => {
+      hurry.current = repeat || timeStamp - last < 150
+      last = timeStamp
+    }
+    const point = ({ movementX, movementY }: PointerEvent) => {
+      // A list that scrolls under a pointer at rest sends these too
+      if (movementX || movementY) hurry.current = false
+    }
+    document.addEventListener("keydown", press, true)
+    document.addEventListener("pointermove", point, true)
+    return () => {
+      document.removeEventListener("keydown", press, true)
+      document.removeEventListener("pointermove", point, true)
+    }
+  }, [])
 
   React.useLayoutEffect(() => {
     const element = patch.current
@@ -51,7 +73,7 @@ function Highlight({ item }: { item: unknown }) {
       element.style.transition = ""
     }
     // It slides from wherever it can still be seen. Out of sight, it moves first and then appears
-    if (getComputedStyle(element).opacity === "0") jump()
+    if (hurry.current || getComputedStyle(element).opacity === "0") jump()
     place()
     element.style.opacity = "1"
     // A list that has just opened may not have its width yet, and its rows are higher until then

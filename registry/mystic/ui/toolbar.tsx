@@ -4,6 +4,7 @@ import * as React from "react"
 import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar"
 
 import { cn } from "@/lib/utils"
+import { keepSpeed } from "@/lib/mystic-motion"
 import { DotsIcon } from "@/components/mystic/icons"
 import {
   Menu,
@@ -55,6 +56,7 @@ function Toolbar({
   ref,
   ...props
 }: ToolbarProps) {
+  React.useEffect(keepSpeed, [])
   const bar = React.useRef<HTMLDivElement>(null)
   React.useImperativeHandle(ref, () => bar.current!)
   const patch = React.useRef<HTMLSpanElement>(null)

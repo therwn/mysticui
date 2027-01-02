@@ -3,7 +3,13 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { prefersReducedMotion, springOf, springTo } from "@/lib/mystic-motion"
+import {
+  prefersReducedMotion,
+  speedOf,
+  springOf,
+  springOn,
+  springTo,
+} from "@/lib/mystic-motion"
 
 /* What leaves melts at the edge of the line instead of being cut off. Only while a digit rolls: a mask
    at rest makes Chrome drop frames when the line first comes into view */
@@ -116,12 +122,16 @@ function Figures({
     // The new digits are there already. The old ones are measured once more beside them
     going.textContent = was.text
     const from = widthOf(opening.current ? element : going)
+    const speed = speedOf(opening.current)
     opening.current?.cancel()
     going.textContent = ""
     const to = widthOf(element)
     if (prefersReducedMotion() || Math.abs(from - to) < 0.5) return
     element.dataset.opening = ""
-    const open = springTo(element, { width: [`${from}px`, `${to}px`] })
+    const open = springOn(
+      springTo(element, { width: [`${from}px`, `${to}px`] }),
+      speed
+    )
     opening.current = open
     open.onfinish = open.oncancel = () => {
       if (opening.current !== open) return

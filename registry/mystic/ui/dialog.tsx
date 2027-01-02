@@ -5,7 +5,14 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 
 import { cn } from "@/lib/utils"
 import { between, boxOf, cut, isOnPage, ride } from "@/lib/mystic-box"
-import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
+import {
+  arrivalOf,
+  goWith,
+  prefersReducedMotion,
+  speedOf,
+  springOn,
+  springTo,
+} from "@/lib/mystic-motion"
 import {
   clickedJustNow,
   meantForInner,
@@ -304,6 +311,7 @@ function GrowingPopup({
 
     // Wherever an unfinished motion has left it
     const start = reopened || !open ? boxOf(panel, root) : null
+    const speed = speedOf(...moving.current)
     moving.current.forEach((animation) => animation.cancel())
     moving.current = []
     const full = boxOf(panel, root)
@@ -311,7 +319,11 @@ function GrowingPopup({
       element: Element,
       keyframes: PropertyIndexedKeyframes,
       options?: KeyframeAnimationOptions
-    ) => moving.current.push(springTo(element, keyframes, options))
+    ) => {
+      const motion = springTo(element, keyframes, options)
+      moving.current.push(motion)
+      return motion
+    }
     const fade = (
       keyframes: PropertyIndexedKeyframes,
       options: KeyframeAnimationOptions
@@ -331,9 +343,10 @@ function GrowingPopup({
       const small = start ?? boxOf(from, root)
       // The sheet of a menu lies beside its rows, not behind them
       if (menu && !start) small.color = full.color
-      play(panel, { ...between(small, full) })
-      play(cover, { clipPath: [cut(small, full), cut(full, full)] })
-      play(inner, { transform: [ride(small, full), "none"] })
+      const grown = springOn(play(panel, between(small, full)), speed)
+      const clip = { clipPath: [cut(small, full), cut(full, full)] }
+      goWith(play(cover, clip), grown)
+      goWith(play(inner, { transform: [ride(small, full), "none"] }), grown)
       fade(
         { opacity: [0, 1] },
         { duration: 260, delay: 90, fill: "backwards", easing: "ease-out" }
@@ -360,9 +373,14 @@ function GrowingPopup({
     const small = boxOf(from, root)
     const large = start ?? full
     const quick = { duration: 464, fill: "both" } as const
-    play(panel, { ...between(large, small) }, quick)
-    play(cover, { clipPath: [cut(large, full), cut(small, full)] }, quick)
-    play(inner, { transform: ["none", ride(small, full)] }, quick)
+    const shrunk = springOn(play(panel, between(large, small), quick), speed)
+    const there = Math.max(300, arrivalOf(shrunk) + 50)
+    const clip = { clipPath: [cut(large, full), cut(small, full)] }
+    goWith(play(cover, clip, quick), shrunk)
+    goWith(
+      play(inner, { transform: ["none", ride(small, full)] }, quick),
+      shrunk
+    )
     fade(
       { opacity: [1, 0] },
       { duration: 150, fill: "forwards", easing: "ease-out" }
@@ -370,10 +388,10 @@ function GrowingPopup({
     // It has arrived over the button by now, and dissolves into it
     const dissolve = root.animate(
       { opacity: [1, 0] },
-      { duration: 130, delay: 300, fill: "both", easing: "ease" }
+      { duration: 130, delay: there, fill: "both", easing: "ease" }
     )
     moving.current.push(dissolve)
-    awayTimer.current = window.setTimeout(showButton, 300)
+    awayTimer.current = window.setTimeout(showButton, there)
   }, [open, known, finalFocus])
 
   // However it left the page, the button is there again

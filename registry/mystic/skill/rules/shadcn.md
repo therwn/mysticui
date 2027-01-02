@@ -10,7 +10,7 @@ Nothing is put together from parts such as `SelectTrigger`, `SelectItem`, `Dialo
 | SplitButton | ButtonGroup and DropdownMenu in one. `menu` takes the rows alone |
 | ButtonGroup | Goes around Buttons and takes a `label`. For actions only: where one stays pressed it is a ToggleGroup |
 | Toolbar | `tools` as groups of data. Folds what has no room |
-| CopyButton | Takes the `text` and does the rest |
+| CopyButton | Takes the `text` |
 | LikeButton | `count` is without the own like. Takes it back when the promise of `onLikedChange` fails |
 | FloatingButton | Fixed in the corner. `actions` as data |
 | Checkbox, Switch | `label` is built in |
@@ -21,14 +21,14 @@ Nothing is put together from parts such as `SelectTrigger`, `SelectItem`, `Dialo
 | CountrySelect | Takes two letters and knows names and flags. No flag emojis |
 | NestedSelect | `options` inside `options`, and the value is the whole way as an array |
 | PasswordField, SearchField | Fields of their own, not an Input with a `type` or an icon |
-| CodeField | What shadcn calls InputOTP |
+| CodeField | InputOTP |
 | PhoneField | One field for the code and the number. Speaks in text such as `"+905321234567"` |
 | MaskField | A `mask` such as `"00 / 00"`. Gives only what was typed, without its signs |
 | CurrencyField | Takes and gives a `number` in whole units, or `null`. Writes the currency itself, without a `format` |
 | TagField | Takes and gives words. With something to choose from, Combobox with `multiple` |
 | Form | No `react-hook-form` or `zod` resolver. Fields take part by their `name`, `rules` give a message, `onSubmit` gets `FormData` |
 | ColorPicker | A field that holds text such as `"#3b82f6"`. `variant="detailed"` for editors, and `ColorPanel` has the tools without the field |
-| MentionField | A Textarea that takes `options`. Its value is plain text, without ids or HTML in it. `tone` colors the names, and `MentionText` shows the text later |
+| MentionField | A Textarea that takes `options`. Its value is plain text, without ids or HTML. `tone` colors the names, and `MentionText` shows the text later |
 | EmojiPicker | Hands over a sign and writes nowhere |
 | Signature | Gives a picture as text for an `<img>` |
 | Rating | Gives a number. `Stars` shows an average |
@@ -72,7 +72,7 @@ Nothing is put together from parts such as `SelectTrigger`, `SelectItem`, `Dialo
 | Carousel | The slides are its children. `controls` is `"dots"` or `"arrows"`, in the middle, never both. No autoplay and no loop |
 | Image | `width` and `height` only for the proportion. Its size is that of its parent, or of `className`. `render` takes the `Image` of Next.js |
 | MasonryGrid | Goes around the cards, each with a `key`. `minWidth` instead of a number of columns |
-| Splitter | What shadcn calls Resizable. Two children. `minStart` and `minEnd` are pixels |
+| Splitter | Resizable. Two children. `minStart` and `minEnd` are pixels |
 | RelativeTime, Countdown | Take a moment, not a distance, and go on by themselves. No `setInterval`, no `date-fns` |
 | PageDots | Counts from 0. In a Carousel they are there already |
 | Breadcrumb | `items`. Folds them by itself |
@@ -92,7 +92,7 @@ Nothing is put together from parts such as `SelectTrigger`, `SelectItem`, `Dialo
 | Highlight | Takes the text as children and `words` as typed. Finds words without their accents |
 | JsonView | The data as `value`, not as text. `depth` levels are open at first |
 | LogView | `lines` as texts or as `{ text, level, time }`. Follows the end by itself |
-| QRCode | `value`. Draws an accessible picture. No dark version of it |
+| QRCode | `value`. No dark version of it |
 | Prompt | Has files, send and stop. More goes behind its plus with `add`, a microphone is `dictate`, folder and branch go `below` |
 | Answer | Takes the whole `text` so far as Markdown: no `react-markdown`, no typewriter effect |
 | Thinking | `steps` or `text`. Folds by itself |
@@ -122,7 +122,7 @@ Nothing is put together from parts such as `SelectTrigger`, `SelectItem`, `Dialo
 | Charts | No `recharts`. `BarChart`, `LineChart`, `AreaChart` and `BarList` take rows as `data`, and already have the legend and the numbers |
 | Sparkline, StatCard | StatCard is a Card and takes `change` as a share: `0.12`, not `12` |
 | DonutChart, Funnel, Gauge, Heatmap | Take amounts and count the shares themselves. The list or the names beside them are the legend |
-| Histogram, CohortTable | Take raw values or people, and count the shares themselves |
+| Histogram, CohortTable | Take raw values or people, not shares |
 | WaterfallChart | `value` is a change, with `total: true` a sum |
 | LiveChart | `points` with a time each. Moves by itself between them |
 | WorldMap | `data` with two-letter codes. Knows the names of the countries itself |
@@ -132,4 +132,4 @@ Nothing is put together from parts such as `SelectTrigger`, `SelectItem`, `Dialo
 | ImageCompare | Two versions of one picture. Different ones stand side by side |
 | AI chat, Agent workspace, Voice call, Image studio | Whole screens from data, `h-dvh` or `h-full` inside something. Use one before you build a chat from its parts. What belongs to it goes into `panels` |
 | Dashboard, Analytics, Status page | The same. A panel of the Dashboard is a Card already |
-| Icons | From `@/components/mystic/icons`, such as `BellIcon`, not from `lucide-react` |
+| Icons | From `@/components/mystic/icons`, not from `lucide-react` |

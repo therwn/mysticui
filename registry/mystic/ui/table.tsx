@@ -4,7 +4,12 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 import { pageLanguage } from "@/lib/mystic-language"
-import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
+import {
+  prefersReducedMotion,
+  speedOf,
+  springOn,
+  springTo,
+} from "@/lib/mystic-motion"
 import { CheckboxMark } from "@/components/mystic/checkbox"
 import { fadeSides } from "@/components/mystic/list"
 import { RollingNumber } from "@/components/mystic/rolling-number"
@@ -549,8 +554,9 @@ function useTravel(
         was + (parseFloat(getComputedStyle(row).translate.split(" ")[1]) || 0)
       const way = seen - now.get(key)!
       if (Math.abs(way) < 1) return
+      const speed = speedOf(...row.getAnimations())
       row.getAnimations().forEach((animation) => animation.cancel())
-      springTo(row, { translate: [`0 ${way}px`, "0 0"] })
+      springOn(springTo(row, { translate: [`0 ${way}px`, "0 0"] }), speed)
       if (steps[at]) {
         row.animate(
           { opacity: [1, 0.06, 0.06, 1], offset: [0, 0.09, 0.32, 1] },

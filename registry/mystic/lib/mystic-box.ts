@@ -62,7 +62,10 @@ export const ride = (box: Box, full: Box) =>
 
 /** The color as it appears on the page, also when the fill of a button is see-through. */
 function solidColor(element: Element) {
-  const context = document.createElement("canvas").getContext("2d")
+  const context = document.createElement("canvas").getContext("2d", {
+    // Read back from the graphics card, one pixel can hold up the whole page while the card is busy
+    willReadFrequently: true,
+  })
   if (!context) return getComputedStyle(element).backgroundColor
   const layers: string[] = []
   for (let at: Element | null = element; at; at = at.parentElement) {

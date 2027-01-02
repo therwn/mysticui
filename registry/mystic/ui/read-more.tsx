@@ -31,6 +31,7 @@ function ReadMore({
   const box = React.useRef<HTMLDivElement>(null)
   const text = React.useRef<HTMLDivElement>(null)
   const stop = React.useRef<() => void>(null)
+  const seen = React.useRef({ height: 0, at: 0, speed: 0 })
   const [open, setOpen] = React.useState(defaultOpen)
   /** Until it has been measured, there is more. That is why it was put in here. */
   const [long, setLong] = React.useState(true)
@@ -57,6 +58,9 @@ function ReadMore({
     const full = content.offsetHeight
     const to = next ? full : line * lines
     stop.current?.()
+    // Pressed again halfway, it goes on with the speed it has
+    const speed = area.dataset.moving === undefined ? 0 : seen.current.speed
+    seen.current = { height: from, at: performance.now(), speed }
     setOpen(next)
     onOpenChange?.(next)
     area.dataset.moving = ""
@@ -64,6 +68,13 @@ function ReadMore({
       area,
       (at) => {
         const height = from + (to - from) * at
+        const [last, now] = [seen.current, performance.now()]
+        if (now > last.at)
+          seen.current = {
+            height,
+            at: now,
+            speed: (height - last.height) / (now - last.at),
+          }
         area.style.height = `${height}px`
         // As much as is hidden dissolves, up to a good line. So no line is ever cut through
         area.style.setProperty(
@@ -75,7 +86,8 @@ function ReadMore({
         area.style.height = ""
         area.style.removeProperty("--soft")
         delete area.dataset.moving
-      }
+      },
+      to === from ? 0 : speed / (to - from)
     )
     // Whoever has read to the end would be left somewhere below
     if (!next && root.current && root.current.getBoundingClientRect().top < 0)

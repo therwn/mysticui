@@ -11,6 +11,7 @@ import {
   stepBackFrom,
 } from "@/lib/mystic-origin"
 import { scopeOf, type Scope } from "@/lib/mystic-scope"
+import { keepSpeed } from "@/lib/mystic-motion"
 import { ActionRow, type ActionRowProps } from "@/components/mystic/action-row"
 import { Button } from "@/components/mystic/button"
 import { fadeEdges, ScrollBar } from "@/components/mystic/list"
@@ -124,6 +125,7 @@ function DrawerContent({
   finalFocus,
   ...props
 }: DrawerContentProps) {
+  React.useEffect(keepSpeed, [])
   const { open, busy, side, onPress } = React.useContext(DrawerContext)
   const [scope, setScope] = React.useState<Scope>({})
   const [wasOpen, setWasOpen] = React.useState(false)

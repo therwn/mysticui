@@ -5,7 +5,13 @@ import { Collapsible } from "@base-ui/react/collapsible"
 import { useRender } from "@base-ui/react/use-render"
 
 import { cn } from "@/lib/utils"
-import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
+import {
+  keepSpeed,
+  prefersReducedMotion,
+  speedOf,
+  springOn,
+  springTo,
+} from "@/lib/mystic-motion"
 import { Button } from "@/components/mystic/button"
 import { Drawer, DrawerClose, DrawerContent } from "@/components/mystic/drawer"
 import {
@@ -152,6 +158,7 @@ function Sidebar({
   children,
   ...props
 }: SidebarProps) {
+  React.useEffect(keepSpeed, [])
   const context = React.useContext(SidebarContext)
   const { folded, away, wide, drawer, setDrawer } = context
   const gone = folded && away
@@ -752,9 +759,13 @@ function usePatch(
       // Written only once: the observer below would see it, and call this again
       if (piece.dataset.shown === undefined) piece.dataset.shown = ""
       if (moves && !prefersReducedMotion()) {
+        const speed = speedOf(slide)
         slide?.cancel()
         const way = seen - piece.getBoundingClientRect().top
-        slide = springTo(piece, { translate: [`0 ${way}px`, "0 0"] })
+        slide = springOn(
+          springTo(piece, { translate: [`0 ${way}px`, "0 0"] }),
+          speed
+        )
       }
       if (last !== target) reveal(target, last !== null)
       last = target

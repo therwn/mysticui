@@ -5,7 +5,13 @@ import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import type { VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
-import { prefersReducedMotion, shake, springTo } from "@/lib/mystic-motion"
+import {
+  prefersReducedMotion,
+  shake,
+  speedOf,
+  springOn,
+  springTo,
+} from "@/lib/mystic-motion"
 import { buttonVariants } from "@/components/mystic/button-variants"
 import { StatusIcon } from "@/components/mystic/status-icon"
 
@@ -215,6 +221,7 @@ function useStatusMotion(
     const from = last.current
     if (!button || status === undefined) return
 
+    const speed = speedOf(width.current)
     width.current?.cancel()
     const next = {
       status,
@@ -226,9 +233,10 @@ function useStatusMotion(
     if (prefersReducedMotion()) return
 
     if (from.width && Math.abs(from.width - next.width) > 0.5) {
-      width.current = springTo(button, {
-        width: [`${from.width}px`, `${next.width}px`],
-      })
+      width.current = springOn(
+        springTo(button, { width: [`${from.width}px`, `${next.width}px`] }),
+        speed
+      )
     }
     const icon = button.querySelector("[data-slot=button-icon]")
     if (icon && next.icon !== null) {

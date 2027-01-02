@@ -5,7 +5,12 @@ import { flushSync } from "react-dom"
 import { Autocomplete } from "@base-ui/react/autocomplete"
 
 import { cn } from "@/lib/utils"
-import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
+import {
+  prefersReducedMotion,
+  speedOf,
+  springOn,
+  springTo,
+} from "@/lib/mystic-motion"
 import { useTyping } from "@/lib/mystic-typing"
 import { fitOf, litPieces, wordsOf } from "@/lib/mystic-words"
 import { Button } from "@/components/mystic/button"
@@ -637,11 +642,20 @@ function useTravel(
       const ahead =
         parseFloat(getComputedStyle(row).translate.split(" ")[1]) || 0
       const way = before + ahead - row.offsetTop
-      row.getAnimations().forEach((animation) => {
-        if (!(animation instanceof CSSTransition)) animation.cancel()
-      })
+      const gliding = row
+        .getAnimations()
+        .filter((animation) => !(animation instanceof CSSTransition))
+      const speed = speedOf(...gliding)
+      gliding.forEach((animation) => animation.cancel())
       if (Math.abs(way) > 1) {
-        springTo(row, { translate: [`0 ${way}px`, "0 0"] }, { duration: 406 })
+        springOn(
+          springTo(
+            row,
+            { translate: [`0 ${way}px`, "0 0"] },
+            { duration: 406 }
+          ),
+          speed
+        )
       }
     })
   }, [listRef, level, state])

@@ -3,7 +3,14 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
+import {
+  arrivalOf,
+  goWith,
+  prefersReducedMotion,
+  speedOf,
+  springOn,
+  springTo,
+} from "@/lib/mystic-motion"
 import { ChevronDownIcon, type IconProps } from "@/components/mystic/icons"
 import { fadeEdges } from "@/components/mystic/list"
 
@@ -167,6 +174,7 @@ function useFieldSheet({
       settled.current = full
       return full
     }
+    const speed = speedOf(...moving.current)
     moving.current.forEach((animation) => animation.cancel())
     moving.current = []
     measure()
@@ -187,10 +195,13 @@ function useFieldSheet({
             row.offsetTop + row.offsetHeight > list.scrollTop &&
             row.offsetTop < list.scrollTop + list.clientHeight
         )
-        const grow = springTo(sheet, {
-          height: [`${from}px`, `${full}px`],
-          ...widths(widthFrom, element.offsetWidth),
-        })
+        const grow = springOn(
+          springTo(sheet, {
+            height: [`${from}px`, `${full}px`],
+            ...widths(widthFrom, element.offsetWidth),
+          }),
+          speed
+        )
         grow.onfinish = () => {
           // The rows of a Select stay the same, so it can follow the window again
           if (!searches) element.style.height = ""
@@ -205,7 +216,7 @@ function useFieldSheet({
         const stretch = widths(widthFrom, element.offsetWidth)
         moving.current = [
           grow,
-          ...(stretch ? [springTo(face, stretch)] : []),
+          ...(stretch ? [goWith(springTo(face, stretch), grow)] : []),
           ...(mark ? [mark] : []),
           ...rows.map((row, index) =>
             springTo(
@@ -224,13 +235,7 @@ function useFieldSheet({
 
     const home = face.offsetHeight
     // The list is gone early, and the sheet fades into the field once it has arrived
-    const leave = element.animate(
-      { opacity: [1, 0] },
-      { duration: 180, delay: 400, easing: "ease", fill: "both" }
-    )
-    leave.onfinish = () => gone()
-    moving.current = [
-      leave,
+    const shrink = springOn(
       springTo(
         sheet,
         {
@@ -239,10 +244,28 @@ function useFieldSheet({
         },
         { fill: "both" }
       ),
+      speed
+    )
+    const leave = element.animate(
+      { opacity: [1, 0] },
+      {
+        duration: 180,
+        delay: Math.max(400, arrivalOf(shrink) + 90),
+        easing: "ease",
+        fill: "both",
+      }
+    )
+    leave.onfinish = () => gone()
+    moving.current = [
+      leave,
+      shrink,
       list.animate({ opacity: [1, 0] }, { duration: 130, fill: "forwards" }),
     ]
     const stretch = widths(widthFrom, narrow)
-    if (stretch) moving.current.push(springTo(face, stretch, { fill: "both" }))
+    if (stretch)
+      moving.current.push(
+        goWith(springTo(face, stretch, { fill: "both" }), shrink)
+      )
     const mark = highlight?.animate(
       { opacity: 0 },
       { duration: 50, easing: "ease-out", fill: "forwards" }
@@ -275,6 +298,7 @@ function useFieldSheet({
     const from = sheet.getAnimations().length
       ? sheet.getBoundingClientRect().height
       : settled.current
+    const speed = speedOf(...moving.current)
     moving.current.forEach((animation) => animation.cancel())
     moving.current = []
     sheet.style.height = ""
@@ -282,7 +306,9 @@ function useFieldSheet({
     hold(element, full)
     settled.current = full
     if (Math.abs(from - full) < 1) return
-    moving.current = [springTo(sheet, { height: [`${from}px`, `${full}px`] })]
+    moving.current = [
+      springOn(springTo(sheet, { height: [`${from}px`, `${full}px`] }), speed),
+    ]
   }, [slot, popupRef])
 }
 

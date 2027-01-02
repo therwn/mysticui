@@ -46,7 +46,7 @@ export function readColor(words: string): string | null {
     return null
   const canvas = document.createElement("canvas")
   canvas.width = canvas.height = 1
-  const pen = canvas.getContext("2d")
+  const pen = canvas.getContext("2d", { willReadFrequently: true })
   if (!pen) return null
   pen.fillStyle = text
   pen.fillRect(0, 0, 1, 1)

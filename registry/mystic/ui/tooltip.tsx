@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
+import { keepSpeed } from "@/lib/mystic-motion"
 
 import { usePlace } from "@/components/mystic/popup"
 
@@ -75,6 +76,7 @@ function TooltipGroup({ children }: { children: React.ReactNode }) {
 }
 
 function Bubble({ handle }: { handle: Handle }) {
+  React.useEffect(keepSpeed, [])
   const [open, setOpen] = React.useState(false)
   const [trigger, setTrigger] = React.useState<Element | null>(null)
   const place = usePlace(open, trigger)

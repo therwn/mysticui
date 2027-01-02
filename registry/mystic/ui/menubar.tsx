@@ -4,6 +4,7 @@ import * as React from "react"
 import { Menubar as MenubarPrimitive } from "@base-ui/react/menubar"
 
 import { cn } from "@/lib/utils"
+import { keepSpeed } from "@/lib/mystic-motion"
 import { Menu, MenuContent, MenuTrigger } from "@/components/mystic/menu"
 
 type MenubarProps = Omit<React.ComponentProps<"div">, "aria-label"> & {
@@ -21,6 +22,7 @@ function Menubar({
   ref,
   ...props
 }: MenubarProps) {
+  React.useEffect(keepSpeed, [])
   const bar = React.useRef<HTMLDivElement>(null)
   React.useImperativeHandle(ref, () => bar.current!)
   const patch = React.useRef<HTMLSpanElement>(null)

@@ -328,6 +328,7 @@
       "title": "List parts",
       "description": "The sliding highlight, soft edges, thin scrollbar and check that lists and menus share. Installed along with them.",
       "registryDependencies": [
+        "@mystic/motion",
         "@mystic/theme"
       ],
       "files": [
@@ -1324,6 +1325,7 @@
       "registryDependencies": [
         "@mystic/icons",
         "@mystic/menu",
+        "@mystic/motion",
         "@mystic/tooltip"
       ],
       "type": "registry:ui",
@@ -1362,6 +1364,7 @@
         "@mystic/button",
         "@mystic/icons",
         "@mystic/list",
+        "@mystic/motion",
         "@mystic/rolling-number",
         "@mystic/scope"
       ],
@@ -2703,6 +2706,7 @@
       ],
       "registryDependencies": [
         "@mystic/choice",
+        "@mystic/motion",
         "@mystic/status-icon"
       ],
       "type": "registry:ui",
@@ -2839,6 +2843,7 @@
       ],
       "registryDependencies": [
         "@mystic/field",
+        "@mystic/motion",
         "@mystic/tooltip"
       ],
       "type": "registry:ui",
@@ -3060,6 +3065,7 @@
         "@mystic/action-row",
         "@mystic/button",
         "@mystic/list",
+        "@mystic/motion",
         "@mystic/origin",
         "@mystic/scope"
       ],
@@ -3237,7 +3243,8 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "@mystic/menu"
+        "@mystic/menu",
+        "@mystic/motion"
       ],
       "type": "registry:ui",
       "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/menubar.md",
@@ -3360,6 +3367,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "@mystic/motion",
         "@mystic/popup"
       ],
       "type": "registry:ui",
@@ -3398,6 +3406,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "@mystic/motion",
         "@mystic/popup"
       ],
       "type": "registry:ui",
@@ -3436,7 +3445,8 @@
       ],
       "registryDependencies": [
         "@mystic/theme",
-        "@mystic/icons"
+        "@mystic/icons",
+        "@mystic/motion"
       ],
       "type": "registry:ui",
       "docs": "Pick a surface on the root element: <html data-surface=\"layered\"> or \"deep\". Guide: https://mysticui.com/docs/accordion.md",
@@ -4726,6 +4736,7 @@
       "registryDependencies": [
         "@mystic/icons",
         "@mystic/marks",
+        "@mystic/motion",
         "@mystic/status-icon",
         "@mystic/words"
       ],

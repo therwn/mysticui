@@ -4,7 +4,12 @@ import * as React from "react"
 import { Field } from "@base-ui/react/field"
 
 import { cn } from "@/lib/utils"
-import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
+import {
+  prefersReducedMotion,
+  speedOf,
+  springOn,
+  springTo,
+} from "@/lib/mystic-motion"
 import { FieldMessage, useStatusMotion } from "@/components/mystic/field"
 
 /* What Checkbox, RadioGroup, ChoiceCards and Switch share. Not used on its own. */
@@ -145,6 +150,7 @@ function usePeg(
 ) {
   const last = React.useRef({ value, hole: null as Element | null })
   const seen = React.useRef<DOMRect>(null)
+  const moving = React.useRef<Animation>(null)
   const find = () =>
     group.current?.querySelector("[data-slot=radio-peg]") ?? null
 
@@ -157,10 +163,15 @@ function usePeg(
     if (!peg || from.value === value || prefersReducedMotion()) return
 
     if (from.value !== null && start) {
+      const speed = speedOf(moving.current)
+      moving.current?.cancel()
       const to = peg.getBoundingClientRect()
-      springTo(peg, {
-        translate: [`${start.x - to.x}px ${start.y - to.y}px`, "0px 0px"],
-      })
+      moving.current = springOn(
+        springTo(peg, {
+          translate: [`${start.x - to.x}px ${start.y - to.y}px`, "0px 0px"],
+        }),
+        speed
+      )
     } else {
       springTo(peg, {
         scale: [0.5, 1],

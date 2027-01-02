@@ -3,7 +3,12 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
+import {
+  prefersReducedMotion,
+  speedOf,
+  springOn,
+  springTo,
+} from "@/lib/mystic-motion"
 import { CopyButton } from "@/components/mystic/copy-button"
 import { ChevronRightIcon } from "@/components/mystic/icons"
 
@@ -291,6 +296,7 @@ function Fold({
     was.current = open
     const running = moving.current?.playState === "running"
     const from = running ? element.offsetHeight : open ? 0 : undefined
+    const speed = speedOf(moving.current)
     moving.current?.cancel()
     const full = element.offsetHeight
     const animation = springTo(
@@ -302,7 +308,7 @@ function Fold({
       },
       { fill: "both", ...(prefersReducedMotion() && { duration: 0 }) }
     )
-    moving.current = animation
+    moving.current = springOn(animation, speed)
     animation.onfinish = () => {
       if (open) animation.cancel()
       else setThere(false)

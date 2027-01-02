@@ -5,6 +5,7 @@ import { Field } from "@base-ui/react/field"
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 
 import { cn } from "@/lib/utils"
+import { keepSpeed } from "@/lib/mystic-motion"
 import { Check, Choice, ChoiceRow, markFill } from "@/components/mystic/choice"
 import { useFieldState, useFormReset } from "@/components/mystic/field"
 import { StatusIcon } from "@/components/mystic/status-icon"
@@ -49,6 +50,7 @@ function Switch({
   onCheckedChange,
   ...props
 }: SwitchProps) {
+  React.useEffect(keepSpeed, [])
   const { status, message } = useFieldState(name, ownStatus, ownMessage)
   const root = React.useRef<HTMLDivElement>(null)
   const [inner, setInner] = React.useState(defaultChecked)

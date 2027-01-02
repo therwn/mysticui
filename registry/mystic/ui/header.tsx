@@ -6,7 +6,7 @@ import { NavigationMenu } from "@base-ui/react/navigation-menu"
 import { useRender } from "@base-ui/react/use-render"
 
 import { cn } from "@/lib/utils"
-import { prefersReducedMotion } from "@/lib/mystic-motion"
+import { keepSpeed, prefersReducedMotion } from "@/lib/mystic-motion"
 import { Button } from "@/components/mystic/button"
 import {
   Drawer,
@@ -120,6 +120,7 @@ function Header({
   children,
   ...props
 }: HeaderProps) {
+  React.useEffect(keepSpeed, [])
   const [open, setOpen] = React.useState<string | null>(null)
   const [bar, setBar] = React.useState<HTMLElement | null>(null)
   const [words, setWords] = React.useState<HTMLElement | null>(null)

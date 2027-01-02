@@ -5,6 +5,7 @@ import { createPortal } from "react-dom"
 
 import { cn } from "@/lib/utils"
 import { scopeOf, type Scope } from "@/lib/mystic-scope"
+import { keepSpeed } from "@/lib/mystic-motion"
 import { CloseIcon } from "@/components/mystic/icons"
 import { fadeSides } from "@/components/mystic/list"
 import { RollingNumber } from "@/components/mystic/rolling-number"
@@ -41,6 +42,7 @@ function ActionBar({
   children: actions,
   className,
 }: ActionBarProps) {
+  React.useEffect(keepSpeed, [])
   const open = given > 0
   const guard = React.useRef<HTMLSpanElement>(null)
   const bar = React.useRef<HTMLDivElement>(null)

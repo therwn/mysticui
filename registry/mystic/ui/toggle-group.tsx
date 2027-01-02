@@ -7,6 +7,7 @@ import { Toggle } from "@base-ui/react/toggle"
 import { ToggleGroup as TogglesPrimitive } from "@base-ui/react/toggle-group"
 
 import { cn } from "@/lib/utils"
+import { keepSpeed } from "@/lib/mystic-motion"
 import { useFormReset } from "@/components/mystic/field"
 import { Tooltip, TooltipGroup } from "@/components/mystic/tooltip"
 
@@ -74,6 +75,7 @@ function OneOf<Value extends string>({
   ref,
   ...props
 }: Extract<ToggleGroupProps<Value>, { multiple?: false }>) {
+  React.useEffect(keepSpeed, [])
   const well = React.useRef<HTMLDivElement>(null)
   React.useImperativeHandle(ref, () => well.current!)
   const knob = React.useRef<HTMLSpanElement>(null)

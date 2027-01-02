@@ -4,7 +4,7 @@ import * as React from "react"
 import { Toast as ToastPrimitive } from "@base-ui/react/toast"
 
 import { cn } from "@/lib/utils"
-import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
+import { keepSpeed, prefersReducedMotion, springTo } from "@/lib/mystic-motion"
 import { Button } from "@/components/mystic/button"
 import { CloseIcon, InfoIcon } from "@/components/mystic/icons"
 import { StatusIcon } from "@/components/mystic/status-icon"
@@ -121,6 +121,7 @@ function Toaster({
   label = "Notifications",
   closeLabel = "Close",
 }: ToasterProps) {
+  React.useEffect(keepSpeed, [])
   // Runs after the provider below has started to listen
   React.useEffect(() => {
     const waiting = early ?? []

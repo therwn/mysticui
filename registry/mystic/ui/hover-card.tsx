@@ -4,6 +4,7 @@ import * as React from "react"
 import { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card"
 
 import { cn } from "@/lib/utils"
+import { keepSpeed } from "@/lib/mystic-motion"
 import { GrowingSheet, usePlace } from "@/components/mystic/popup"
 
 type Preview = {
@@ -80,6 +81,7 @@ function HoverCardGroup({ children }: { children: React.ReactNode }) {
 }
 
 function Sheet({ handle }: { handle: Handle }) {
+  React.useEffect(keepSpeed, [])
   const [open, setOpen] = React.useState(false)
   const [trigger, setTrigger] = React.useState<HTMLElement | null>(null)
   const place = usePlace(open, trigger)

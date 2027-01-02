@@ -4,7 +4,7 @@ import * as React from "react"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 
 import { cn } from "@/lib/utils"
-import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
+import { keepSpeed, prefersReducedMotion, springTo } from "@/lib/mystic-motion"
 import { fadeSides } from "@/components/mystic/list"
 
 type TabsProps = Omit<
@@ -64,6 +64,7 @@ function TabsList({
   onScroll,
   ...props
 }: TabsListProps) {
+  React.useEffect(keepSpeed, [])
   const well = React.useRef<HTMLDivElement>(null)
 
   React.useEffect(() => {

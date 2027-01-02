@@ -5,7 +5,12 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
 import { cn } from "@/lib/utils"
 import { mentionPieces, mentionsIn } from "@/lib/mystic-mentions"
-import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
+import {
+  prefersReducedMotion,
+  speedOf,
+  springOn,
+  springTo,
+} from "@/lib/mystic-motion"
 import { scopeOf, type Scope } from "@/lib/mystic-scope"
 import { fitOf, litPieces, wordsOf } from "@/lib/mystic-words"
 import {
@@ -477,11 +482,15 @@ function Rows({
       .getAnimations()
       .find((animation) => animation.id === "fit")
     const from = moving ? element.offsetHeight : height.current
+    const speed = speedOf(moving)
     moving?.cancel()
     const to = element.offsetHeight
     height.current = to
     if (!from || Math.abs(from - to) < 1 || prefersReducedMotion()) return
-    springTo(element, { height: [`${from}px`, `${to}px`] }, { id: "fit" })
+    springOn(
+      springTo(element, { height: [`${from}px`, `${to}px`] }, { id: "fit" }),
+      speed
+    )
   }, [found])
 
   React.useEffect(() => {

@@ -4,7 +4,15 @@ import * as React from "react"
 import { flushSync } from "react-dom"
 
 import { cn } from "@/lib/utils"
-import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
+import {
+  handSpeed,
+  keepSpeed,
+  prefersReducedMotion,
+  speedOf,
+  springOn,
+  springTo,
+  thrown,
+} from "@/lib/mystic-motion"
 import { GripIcon } from "@/components/mystic/icons"
 
 type SortableListProps<Item extends { id: string }> = Omit<
@@ -65,11 +73,15 @@ function SortableList<Item extends { id: string }>({
   ref,
   ...props
 }: SortableListProps<Item>) {
+  React.useEffect(keepSpeed, [])
   const list = React.useRef<HTMLUListElement>(null)
   const slot = React.useRef<HTMLLIElement>(null)
   React.useImperativeHandle(ref, () => list.current!)
   const lift = React.useRef<Lift>(null)
   const pointer = React.useRef(0)
+  const hand = React.useRef<ReturnType<typeof handSpeed>>(null)
+  /** How fast each row still moved when one was let go, in pixels per millisecond. */
+  const flung = React.useRef(new Map<string, number>())
   /** The press at the end of a drag is not one of its own. */
   const dragged = React.useRef(false)
   const frame = React.useRef(0)
@@ -105,9 +117,11 @@ function SortableList<Item extends { id: string }>({
     const fresh = tops.current.size === 0
     tops.current = new Map(moves.map(({ row, top }) => [row.dataset.id!, top]))
     for (const { row, seen, top } of moves) {
-      row.getAnimations().forEach((animation) => {
-        if (animation.id === "sort") animation.cancel()
-      })
+      const sorting = row
+        .getAnimations()
+        .filter((animation) => animation.id === "sort")
+      const speed = speedOf(...sorting)
+      sorting.forEach((animation) => animation.cancel())
       row.style.translate = row.style.transition = ""
       const rest = () => {
         row.style.zIndex = ""
@@ -120,13 +134,19 @@ function SortableList<Item extends { id: string }>({
           { id: "sort", duration: 220, easing: "ease-out" }
         )
       } else if (Math.abs(seen - top) < 0.5) rest()
-      else
-        springTo(
+      else {
+        const home = springTo(
           row,
           { translate: [`0 ${seen - top}px`, "0 0"] },
           { id: "sort" }
-        ).onfinish = rest
+        )
+        const own = flung.current.get(row.dataset.id!)
+        if (own) thrown(home, own, top - seen)
+        else springOn(home, speed)
+        home.onfinish = rest
+      }
     }
+    flung.current.clear()
     const back = rows.find((row) => row.dataset.id === focused.current)
     focused.current = null
     back
@@ -225,6 +245,7 @@ function SortableList<Item extends { id: string }>({
           ? end + give(y - end)
           : y
     row.style.translate = `0 ${top - tops[from]}px`
+    hand.current?.at(top + element.getBoundingClientRect().top)
     let to = from
     // A neighbour makes room as soon as the row covers half of it
     while (to > 0 && top < tops[to - 1] + heights[to - 1] / 2) to--
@@ -244,6 +265,12 @@ function SortableList<Item extends { id: string }>({
     const { from, to, rows } = hold
     // They stop where they are seen, and go on from there in the new order
     const shifts = rows.map(shiftOf)
+    rows.forEach((row) => {
+      const speed = speedOf(...row.getAnimations())?.translate?.speed[1]
+      if (speed) flung.current.set(row.dataset.id!, speed)
+    })
+    const own = hold.grab === null ? 0 : hand.current?.end()
+    if (own) flung.current.set(hold.id, own)
     rows.forEach((row, index) => {
       row.style.transition = "none"
       row.style.translate = `0 ${shifts[index]}px`
@@ -316,6 +343,7 @@ function SortableList<Item extends { id: string }>({
         // Lifted with a press and then dragged after all
         if (lift.current) put(false)
         pick(id, start)
+        hand.current = handSpeed()
         const scroller = scrollerOf(row)
         const tick = () => {
           if (!lift.current) return

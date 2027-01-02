@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 import { plain } from "@/lib/mystic-words"
+import { keepSpeed } from "@/lib/mystic-motion"
 import { ChevronRightIcon, FileIcon } from "@/components/mystic/icons"
 import { FolderMark } from "@/components/mystic/marks"
 import { StatusIcon } from "@/components/mystic/status-icon"
@@ -69,6 +70,7 @@ function Tree({
   onKeyDown,
   ...props
 }: TreeProps) {
+  React.useEffect(keepSpeed, [])
   const root = React.useRef<HTMLDivElement>(null)
   const typed = React.useRef({ text: "", time: 0 })
   const [innerValue, setInnerValue] = React.useState(defaultValue)

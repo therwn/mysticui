@@ -3,7 +3,13 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
+import {
+  goWith,
+  handSpeed,
+  prefersReducedMotion,
+  springTo,
+  thrown,
+} from "@/lib/mystic-motion"
 import { StatusIcon } from "@/components/mystic/status-icon"
 
 type PullToRefreshProps = Omit<React.ComponentProps<"div">, "onError"> & {
@@ -65,6 +71,7 @@ function PullToRefresh({
     let pulling = false
     let busy = false
     let depth = 0
+    let hand = handSpeed()
     let alive = true
 
     const paint = (down: number) => {
@@ -75,16 +82,23 @@ function PullToRefresh({
       mark.style.opacity = String(Math.min(1, Math.max(0, (down - 12) / 20)))
       mark.style.setProperty("--mystic-reach", String(Math.min(1, down / FAR)))
     }
-    /** From where the finger left it to where it stays. */
-    const settle = (to: number) => {
+    /** From where the finger left it to where it stays. What still goes down goes on a little first. */
+    const settle = (to: number, speed = 0) => {
       const from = depth
       const opacity = mark.style.opacity
       paint(to)
       if (prefersReducedMotion() || from === to) return
-      springTo(content, { translate: [`0 ${from}px`, `0 ${to}px`] })
-      springTo(mark, {
-        translate: [`-50% ${from / 2 - 10}px`, `-50% ${to / 2 - 10}px`],
-      })
+      const page = thrown(
+        springTo(content, { translate: [`0 ${from}px`, `0 ${to}px`] }),
+        Math.max(speed, 0),
+        to - from
+      )
+      goWith(
+        springTo(mark, {
+          translate: [`-50% ${from / 2 - 10}px`, `-50% ${to / 2 - 10}px`],
+        }),
+        page
+      )
       mark.animate({ opacity: [opacity, mark.style.opacity] }, 200)
     }
 
@@ -106,27 +120,30 @@ function PullToRefresh({
         if (way < 6) return false
         pulling = true
         start.y = y
+        hand = handSpeed()
         content.getAnimations().forEach((animation) => animation.cancel())
         setState("pulling")
       }
       // It gives way at first and then less and less
       const pulled = Math.max(0, y - start.y)
       paint(140 * (1 - Math.exp(-pulled / 170)))
+      hand.at(depth)
       return true
     }
     const up = (counts: boolean) => {
       const enough = counts && pulling && depth >= FAR
       const was = pulling
+      const speed = counts ? hand.end() : 0
       start = null
       pulling = false
       if (!was) return
       if (!enough) {
-        settle(0)
+        settle(0, speed)
         setState("idle")
         return
       }
       busy = true
-      settle(REST)
+      settle(REST, speed)
       setState("loading")
       const end = (state: State) => {
         if (!alive) return

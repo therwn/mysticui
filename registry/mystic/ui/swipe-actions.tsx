@@ -3,7 +3,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { springAlong } from "@/lib/mystic-motion"
+import { handSpeed, rateOf, springAlong } from "@/lib/mystic-motion"
 
 type SwipeAction = {
   /** One word. */
@@ -79,7 +79,8 @@ function SwipeActions({
     )
   }
 
-  function glide(to: number, done?: () => void) {
+  /** `speed` is that of the hand that let go, in pixels per millisecond. */
+  function glide(to: number, done?: () => void, speed = 0) {
     const element = root.current
     if (!element) return
     stop.current?.()
@@ -92,7 +93,8 @@ function SwipeActions({
         // Swinging over at rest would show the other side for a moment
         paint(to === 0 && Math.sign(next) !== Math.sign(from) ? 0 : next)
       },
-      done
+      done,
+      rateOf(speed, to - from)
     )
   }
 
@@ -101,9 +103,10 @@ function SwipeActions({
     glide(0)
   })
 
-  function settle(side: Side | null) {
+  function settle(side: Side | null, speed = 0) {
     setOpen(side)
-    glide(side ? widthOf(side) * (side === "end" ? 1 : -1) : 0)
+    const to = side ? widthOf(side) * (side === "end" ? 1 : -1) : 0
+    glide(to, undefined, speed)
   }
 
   // Another row that opens closes this one, and so does a press anywhere else
@@ -139,7 +142,8 @@ function SwipeActions({
     const listen = new AbortController()
     const { signal } = listen
     let held = false
-    let last = { x: clientX, time: event.timeStamp, speed: 0 }
+    const hand = handSpeed()
+    hand.at(clientX, event.timeStamp)
 
     const move = (event: PointerEvent) => {
       if (event.pointerId !== pointerId) return
@@ -156,15 +160,7 @@ function SwipeActions({
         element.dataset.held = ""
         getSelection()?.removeAllRanges()
       }
-      const time = event.timeStamp - last.time
-      if (time > 0) {
-        const speed = (event.clientX - last.x) / time
-        last = {
-          x: event.clientX,
-          time: event.timeStamp,
-          speed: last.speed * 0.4 + speed * 0.6,
-        }
-      }
+      hand.at(event.clientX, event.timeStamp)
       const wanted = from + (rtl ? x : -x)
       const wide = widthOf(wanted < 0 ? "start" : "end")
       const far = Math.abs(wanted)
@@ -184,15 +180,15 @@ function SwipeActions({
       const list = side === "end" ? end : start
       if (event.type === "pointercancel" || !list.length) return settle(open)
       // A flick decides by itself, whatever way has been made
-      const idle = event.timeStamp - last.time > 80
-      const speed = (idle ? 0 : last.speed) * (rtl ? 1 : -1) * Math.sign(now)
+      const pace = hand.end(event.timeStamp) * (rtl ? 1 : -1)
+      const speed = pace * Math.sign(now)
       if (element.hasAttribute("data-full") && speed > -0.35) {
         const edge = side === "end" ? list[list.length - 1] : list[0]
         return run(edge)
       }
       const opens =
         speed > 0.35 || (speed > -0.35 && Math.abs(now) > widthOf(side) * OPENS)
-      settle(opens ? side : null)
+      settle(opens ? side : null, pace)
     }
     window.addEventListener("pointermove", move, { signal })
     window.addEventListener("pointerup", release, { signal })

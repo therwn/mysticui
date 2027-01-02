@@ -7,6 +7,7 @@ For a page that presents a company, a product or an event to people who do not k
 - **No two sections alike.** Each has the form its content needs: a large picture, two halves, a list over the full width. A number is shown as what it counts. Never the same row of three cards twice, and no small label above every title.
 - **Let them try it.** At least one section works, made from the components.
 - **Every section moves.** What it shows happens in front of one, also with prices, questions and contact, each in a way of its own. It starts when a good part is in view. What never ends in life, such as orders that come in, goes on, the rest can be played again or moved by hand. Titles and texts do not fade in.
+- **Motion from the product.** Things move as the product itself does: a lens finds its focus, a parcel is handed over. What would suit any other product is not there yet.
 - **First the cause, then the answer.** Something is pressed or arrives, and what follows comes out of that place: a night is lit, then the price counts. The scene answers too: the boat that was booked lies on the water.
 - **One thing stays.** It keeps its place or travels to its new one while the rest changes: the pressed picture becomes that of the next page, the picked days the head of the bill. It is one thing on the way, never two sizes that fade over each other, and passes below the navigation. What is new comes last.
 - **One large movement at a time.** It takes 0.5 to 0.8s, then there is a second or more to read. In a row the first takes its time and the others come faster.

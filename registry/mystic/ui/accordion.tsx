@@ -4,6 +4,7 @@ import * as React from "react"
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
 
 import { cn } from "@/lib/utils"
+import { keepSpeed } from "@/lib/mystic-motion"
 import { ChevronDownIcon } from "@/components/mystic/icons"
 
 type Level = 2 | 3 | 4 | 5 | 6
@@ -31,6 +32,7 @@ function Accordion({
   className,
   ...props
 }: AccordionProps) {
+  React.useEffect(keepSpeed, [])
   return (
     <LevelContext value={level}>
       <AccordionPrimitive.Root

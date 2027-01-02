@@ -4,7 +4,14 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 import { between, boxOf, cut, isOnPage, type Box } from "@/lib/mystic-box"
-import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
+import {
+  arrivalOf,
+  goWith,
+  prefersReducedMotion,
+  speedOf,
+  springOn,
+  springTo,
+} from "@/lib/mystic-motion"
 import { scopeOf, type Scope } from "@/lib/mystic-scope"
 
 type Place = Scope & { gap: number }
@@ -79,13 +86,18 @@ function GrowingSheet({
 
     // Wherever an unfinished motion has left it
     const start = !open || moving.current.length > 0 ? boxOf(panel, root) : null
+    const speed = speedOf(...moving.current)
     moving.current.forEach((animation) => animation.cancel())
     moving.current = []
     const play = (
       element: Element,
       keyframes: PropertyIndexedKeyframes,
       options?: KeyframeAnimationOptions
-    ) => moving.current.push(springTo(element, keyframes, options))
+    ) => {
+      const motion = springTo(element, keyframes, options)
+      moving.current.push(motion)
+      return motion
+    }
     const fade = (
       element: Element,
       keyframes: PropertyIndexedKeyframes,
@@ -111,9 +123,11 @@ function GrowingSheet({
       if (from) root.style.clipPath = behind(home, trayOf(from))
       else
         fade(root, { opacity: [0, 1] }, { duration: 120, easing: "ease-out" })
-      play(panel, between(small, full))
-      play(cover, { clipPath: [cut(small, full), cut(full, full)] })
-      moving.current[moving.current.length - 1].onfinish = rest
+      const grown = springOn(play(panel, between(small, full)), speed)
+      goWith(
+        play(cover, { clipPath: [cut(small, full), cut(full, full)] }),
+        grown
+      ).onfinish = rest
 
       const up = root.dataset.side === "top"
       const list = rows ? [...inner.querySelectorAll(rows)] : []
@@ -161,8 +175,11 @@ function GrowingSheet({
     const large = start ?? full
     const quick = { duration: 464, fill: "both" } as const
     root.style.clipPath = behind(small, trayOf(trigger))
-    play(panel, between(large, small), quick)
-    play(cover, { clipPath: [cut(large, full), cut(small, full)] }, quick)
+    const shrunk = springOn(play(panel, between(large, small), quick), speed)
+    goWith(
+      play(cover, { clipPath: [cut(large, full), cut(small, full)] }, quick),
+      shrunk
+    )
     fade(
       inner,
       { opacity: [1, 0] },
@@ -172,7 +189,12 @@ function GrowingSheet({
     fade(
       root,
       { opacity: [1, 0] },
-      { duration: 100, delay: 300, fill: "both", easing: "ease" }
+      {
+        duration: 100,
+        delay: Math.max(300, arrivalOf(shrunk) + 50),
+        fill: "both",
+        easing: "ease",
+      }
     )
   }, [open, trigger, atPoint, rows])
 

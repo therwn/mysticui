@@ -5,7 +5,13 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Button, type ButtonProps } from "@/components/mystic/button"
 import { CopyMark } from "@/components/mystic/marks"
-import { prefersReducedMotion, shake, springTo } from "@/lib/mystic-motion"
+import {
+  prefersReducedMotion,
+  shake,
+  speedOf,
+  springOn,
+  springTo,
+} from "@/lib/mystic-motion"
 
 type CopyButtonProps = Omit<
   ButtonProps,
@@ -65,10 +71,11 @@ function CopyButton({
     const from = before.current
     before.current = null
     if (!words || from === null) return
+    const speed = speedOf(...words.getAnimations())
     for (const motion of words.getAnimations()) motion.cancel()
     const to = parseFloat(getComputedStyle(words).width)
     if (prefersReducedMotion() || Math.abs(from - to) < 0.5) return
-    springTo(words, { width: [`${from}px`, `${to}px`] })
+    springOn(springTo(words, { width: [`${from}px`, `${to}px`] }), speed)
   }, [state])
 
   React.useEffect(() => {

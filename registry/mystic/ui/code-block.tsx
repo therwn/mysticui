@@ -10,7 +10,12 @@ import {
   type CodeKind,
   type CodePiece,
 } from "@/lib/mystic-code"
-import { prefersReducedMotion, springTo } from "@/lib/mystic-motion"
+import {
+  prefersReducedMotion,
+  speedOf,
+  springOn,
+  springTo,
+} from "@/lib/mystic-motion"
 import { Button } from "@/components/mystic/button"
 import { CopyButton } from "@/components/mystic/copy-button"
 import { ChevronDownIcon } from "@/components/mystic/icons"
@@ -580,6 +585,7 @@ function useHeight(root: React.RefObject<HTMLDivElement | null>, size: string) {
       moving.current?.playState === "running"
         ? body.getBoundingClientRect().height
         : last.current?.height
+    const speed = speedOf(moving.current)
     moving.current?.cancel()
     moving.current = null
     const height = body.offsetHeight
@@ -587,9 +593,10 @@ function useHeight(root: React.RefObject<HTMLDivElement | null>, size: string) {
     last.current = { size, height }
     if (!changed || from === undefined || Math.abs(from - height) < 1) return
     if (prefersReducedMotion()) return
-    moving.current = springTo(body, {
-      height: [`${from}px`, `${height}px`],
-    })
+    moving.current = springOn(
+      springTo(body, { height: [`${from}px`, `${height}px`] }),
+      speed
+    )
   }, [root, size])
 }
 
